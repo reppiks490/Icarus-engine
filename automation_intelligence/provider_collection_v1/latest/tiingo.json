@@ -6,13 +6,13 @@
     "collected_operations": 10,
     "denied_operations": 0,
     "operations": 29,
-    "pending_pages": 2065,
+    "pending_pages": 2075,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 1
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-11-29T17:50:18.916501+00:00",
+  "completed_at_utc": "2026-11-30T00:10:28.623923+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
@@ -23,14 +23,19 @@
       ],
       "blocked": [
         {
-          "asset_specific": false,
-          "failure_code": "404",
-          "operation": "tiingo:get:/tiingo/daily"
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/tiingo/funds/{ticker}/metrics"
         },
         {
           "asset_specific": true,
-          "failure_code": "404",
-          "operation": "tiingo:get:/iex/{ticker}/prices"
+          "failure_code": "403",
+          "operation": "tiingo:get:/tiingo/funds/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/boats/{ticker}"
         },
         {
           "asset_specific": true,
@@ -40,36 +45,46 @@
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
+          "operation": "tiingo:get:/boats/{ticker}/prices"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
+          "operation": "tiingo:get:/tiingo/funds/{ticker}/metrics"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "tiingo:get:/tiingo/daily/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "tiingo:get:/tiingo/daily/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "tiingo:get:/tiingo/daily/{ticker}"
+          "operation": "tiingo:get:/iex/{ticker}/prices"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
           "operation": "tiingo:get:/tiingo/funds/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/distributions"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/tiingo/funds/{ticker}/metrics"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
         }
       ],
-      "collected_pages": 11,
-      "collected_rows": 28157,
+      "collected_pages": 8,
+      "collected_rows": 1,
       "credential_present": true,
       "endpoint_count": 29,
       "requests": 20,
@@ -77,16 +92,13 @@
       "status": "COLLECTED_PARTIAL",
       "substantive_work_performed": true,
       "verified_operations": [
-        "tiingo:get:/tiingo/crypto",
-        "tiingo:get:/tiingo/crypto/prices",
-        "tiingo:get:/tiingo/fundamentals/meta",
-        "tiingo:get:/tiingo/fx"
+        "tiingo:get:/tiingo/crypto/prices"
       ]
     }
   },
   "raw_payloads_public": false,
   "requests": 20,
-  "run_id": "providers-46291264008-1-tiingo",
+  "run_id": "providers-46326715286-1-tiingo",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-11-29T17:46:07.256126+00:00"
+  "started_at_utc": "2026-11-30T00:06:19.447517+00:00"
 }

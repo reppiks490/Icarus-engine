@@ -1,6 +1,6 @@
-# Data health — 2026-11-30 15:57 UTC
+# Data health — 2026-11-30 17:32 UTC
 
-**FAILING** 36 · **BLOCKED** 7 · **STALE** 3 · **DEGRADED** 3 · **OK** 37
+**FAILING** 36 · **BLOCKED** 7 · **STALE** 7 · **DEGRADED** 3 · **OK** 33
 
 ## Needs attention
 
@@ -40,7 +40,7 @@
 | feed:databento_zs_5m | FAILING | root not in CL_DATABENTO_ROOTS |
 | feed:databento_zt_5m | FAILING | root not in CL_DATABENTO_ROOTS |
 | feed:databento_zw_5m | FAILING | root not in CL_DATABENTO_ROOTS |
-| workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/46433849670 |
+| workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/46473754571 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/46433849664 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
 | provider:finnhub | BLOCKED | BLOCKED_AUTHENTICATION |
@@ -49,16 +49,20 @@
 | provider:tickstream | BLOCKED | no key reaches the runner |
 | provider:twelve | BLOCKED | BLOCKED |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:provider-exhaustive-collection.yml | STALE | last success 7.6 h ago (expected within 3 h) |
-| workflow:provider-supplemental-collection.yml | STALE | last success 5.4 h ago (expected within 3 h) |
-| workflow:provider-supplemental-promote.yml | STALE | last success 5.3 h ago (expected within 3 h) |
+| workflow:cl-lab.yml | STALE | last success 14.5 h ago (expected within 14 h) |
+| workflow:interrepo-peer-intelligence.yml | STALE | last success 2.1 h ago (expected within 1 h) |
+| workflow:native-provider-access.yml | STALE | last success 8.4 h ago (expected within 8 h) |
+| workflow:official-economic-events.yml | STALE | last success 9.1 h ago (expected within 8 h) |
+| workflow:provider-exhaustive-collection.yml | STALE | last success 9.2 h ago (expected within 3 h) |
+| workflow:provider-supplemental-collection.yml | STALE | last success 7.0 h ago (expected within 3 h) |
+| workflow:provider-supplemental-promote.yml | STALE | last success 6.9 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 29753 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:fmp | DEGRADED | dedicated fabric live (3 calls, 22 known rows); generic sampler blocked; 44 endpoints denied by plan |
 
 ## Delivering
 
-economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:eodhd, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:interrepo-peer-intelligence.yml, workflow:native-five-research.yml, workflow:native-provider-access.yml, workflow:official-economic-events.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
+economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:eodhd, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-five-research.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
 
 ## Order-book data
 

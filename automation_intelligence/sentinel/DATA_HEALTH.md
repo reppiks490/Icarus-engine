@@ -1,4 +1,4 @@
-# Data health — 2026-12-01 11:04 UTC
+# Data health — 2026-12-01 11:20 UTC
 
 **FAILING** 36 · **BLOCKED** 7 · **STALE** 4 · **DEGRADED** 3 · **OK** 36
 
@@ -49,10 +49,10 @@
 | provider:tickstream | BLOCKED | no key reaches the runner |
 | provider:twelve | BLOCKED | BLOCKED |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:native-five-research.yml | STALE | last success 4.7 h ago (expected within 3 h) |
-| workflow:official-economic-events.yml | STALE | last success 9.0 h ago (expected within 8 h) |
-| workflow:provider-supplemental-collection.yml | STALE | last success 11.4 h ago (expected within 3 h) |
-| workflow:provider-supplemental-promote.yml | STALE | last success 11.4 h ago (expected within 3 h) |
+| workflow:native-five-research.yml | STALE | last success 4.9 h ago (expected within 3 h) |
+| workflow:official-economic-events.yml | STALE | last success 9.3 h ago (expected within 8 h) |
+| workflow:provider-supplemental-collection.yml | STALE | last success 11.7 h ago (expected within 3 h) |
+| workflow:provider-supplemental-promote.yml | STALE | last success 11.6 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 7447 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:fmp | DEGRADED | dedicated fabric live (3 calls, 22 known rows); generic sampler blocked; 41 endpoints denied by plan |

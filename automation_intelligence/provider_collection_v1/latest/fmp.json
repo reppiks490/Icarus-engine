@@ -1,94 +1,56 @@
 {
   "catalog": {
-    "asset_datasets_collected": 0,
+    "asset_datasets_collected": 1,
     "asset_templates": 109,
     "assets": 6771,
-    "collected_operations": 3,
-    "denied_operations": 41,
+    "collected_operations": 4,
+    "denied_operations": 39,
     "operations": 230,
-    "pending_pages": 2034,
+    "pending_pages": 2064,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 0
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-01T10:54:20.540808+00:00",
+  "completed_at_utc": "2026-12-02T09:01:35.527651+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
   "providers": {
     "fmp": {
-      "archive_status": [],
+      "archive_status": [
+        "ENCRYPTED_AES256_GCM"
+      ],
       "blocked": [
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/etf/asset-exposure"
+          "operation": "fmp:get:/levered-discounted-cash-flow"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/income-statement"
+          "operation": "fmp:get:/market-capitalization"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/technical-indicators/williams"
+          "operation": "fmp:get:/market-capitalization-batch"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/income-statement-as-reported"
+          "operation": "fmp:get:/financial-growth"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/etf/country-weightings"
+          "operation": "fmp:get:/news/crypto"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/income-statement-growth"
-        },
-        {
-          "asset_specific": false,
-          "failure_code": "402",
-          "operation": "fmp:get:/upgrades-downgrades-consensus-bulk"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/income-statement-ttm"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/etf/holdings"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/insider-trading/statistics"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/technical-indicators/wma"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/institutional-ownership/extract-analytics/holder"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/etf/info"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/institutional-ownership/symbol-positions-summary"
+          "operation": "fmp:get:/news/forex"
         },
         {
           "asset_specific": true,
@@ -98,43 +60,67 @@
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/key-executives"
+          "operation": "fmp:get:/news/press-releases"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/etf/sector-weightings"
+          "operation": "fmp:get:/financial-reports-json"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/key-metrics"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "400",
-          "operation": "fmp:get:/exchange-market-hours"
+          "operation": "fmp:get:/news/stock"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/key-metrics-ttm"
+          "operation": "fmp:get:/aftermarket-quote"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/owner-earnings"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/financial-reports-xlsx"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/price-target-consensus"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/aftermarket-quote"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/price-target-summary"
         }
       ],
-      "collected_pages": 0,
-      "collected_rows": 0,
+      "collected_pages": 4,
+      "collected_rows": 3982,
       "credential_present": true,
       "endpoint_count": 230,
       "requests": 20,
       "research_features": [],
-      "status": "BLOCKED",
-      "substantive_work_performed": false,
-      "verified_operations": []
+      "status": "COLLECTED_PARTIAL",
+      "substantive_work_performed": true,
+      "verified_operations": [
+        "fmp:get:/cryptocurrency-list",
+        "fmp:get:/forex-list",
+        "fmp:get:/index-list"
+      ]
     }
   },
   "raw_payloads_public": false,
   "requests": 20,
-  "run_id": "providers-46630247561-1-fmp",
+  "run_id": "providers-46845834387-1-fmp",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-01T10:50:12.865541+00:00"
+  "started_at_utc": "2026-12-02T08:57:26.850514+00:00"
 }

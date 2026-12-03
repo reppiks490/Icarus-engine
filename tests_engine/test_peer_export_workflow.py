@@ -1,17 +1,14 @@
-"""Replay completion events against the shipped peer-export workflow contract."""
+"""Contract checks for the shipped peer-export heartbeat."""
 
 from __future__ import annotations
 
-import ast
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 from datetime import datetime, timezone
 
-import pytest
 
 from tests_engine.test_interrepo_bridge import _commit_fixture, _fixture_root
 
@@ -21,51 +18,44 @@ WORKFLOW = ROOT / ".github/workflows/interrepo-peer-intelligence.yml"
 PRODUCERS = ("provider-exhaustive-collection", "native-five-research")
 
 
-def _workflow_run_publishes(name, conclusion="success", event="schedule", branch="main"):
+def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
-    trigger = text.split("  workflow_run:\n", 1)[1].split("  push:\n", 1)[0]
-    names_block = trigger.split("    workflows:\n", 1)[1].split("    types:", 1)[0]
-    names = [
-        ast.literal_eval(line.strip()[2:]) for line in names_block.splitlines()
-        if line.strip().startswith("- ")
-    ]
-    branch_filter = trigger.split("    branches: ", 1)[1].splitlines()[0]
-    branches = re.findall(r"[\w/-]+", branch_filter)
-    if name not in names or branch not in branches or "types: [completed]" not in trigger:
-        return False
 
-    condition = text.split("    if: >-\n", 1)[1].split("    runs-on:", 1)[0].strip()
-    values = {
-        "github.event_name": "workflow_run",
-        "github.event.workflow_run.conclusion": conclusion,
-        "github.event.workflow_run.event": event,
-    }
-    for field, value in sorted(values.items(), key=lambda item: -len(item[0])):
-        condition = condition.replace(field, repr(value))
-    condition = condition.replace("&&", " and ").replace("||", " or ")
-    expression = ast.parse(" ".join(condition.split()), mode="eval")
-    allowed = (ast.Expression, ast.BoolOp, ast.And, ast.Or, ast.Compare, ast.Eq, ast.NotEq, ast.Constant)
-    assert all(isinstance(node, allowed) for node in ast.walk(expression)), "Unrecognized dispatch expression"
-    return eval(compile(expression, str(WORKFLOW), "eval"), {"__builtins__": {}}, {})
+    # Immediate-refresh dependencies remain, but they are no longer the
+    # freshness clock.
+    assert "  workflow_run:\n" in text
+    for producer in PRODUCERS:
+        assert producer in text
+    assert "  push:\n" in text
+    assert "  schedule:\n" in text
+    assert "  workflow_dispatch:\n" in text
+
+    # Every entry point is chain-mode and dispatches a successor. A skipped
+    # job still consumes the single pending concurrency slot, which could
+    # strand the chain when the active run ends, so there must be no
+    # job-level skip.
+    assert "CHAIN_MODE: ${{ inputs.mode != 'single' }}" in text
+    assert "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain" in text
+    assert 'HEARTBEAT_SECONDS: "1200"' in text
+    assert 'MAX_REFRESHES: "15"' in text
+    assert "timeout-minutes: 350" in text
+    assert "actions: write" in text
+    assert "    if: >-" not in text
 
 
-@pytest.mark.parametrize("producer", PRODUCERS)
-def test_scheduled_successful_research_completion_publishes_real_revision_bound_packet(tmp_path, producer):
-    source = (ROOT / f".github/workflows/{producer}.yml").read_text(encoding="utf-8")
-    # Use the name emitted by the actual producer, including its MCP persistence.
-    name = source.splitlines()[0].removeprefix("name: ")
-    assert name == producer
-    assert "git add automation_intelligence/mcp_interface/events/" in source or (
-        'git add "automation_intelligence/mcp_interface/events/' in source
-    )
-    assert "git push origin HEAD:main" in source
-    assert "[skip ci]" in source
-    assert _workflow_run_publishes(name), "GITHUB_TOKEN receipt pushes need a completion dependency"
+def test_heartbeat_exporter_writes_real_revision_bound_packet(tmp_path) -> None:
+    for producer in PRODUCERS:
+        source = (ROOT / f".github/workflows/{producer}.yml").read_text(encoding="utf-8")
+        # Use the name emitted by the actual producer, including its MCP persistence.
+        name = source.splitlines()[0].removeprefix("name: ")
+        assert name == producer
+        assert "git push origin HEAD:main" in source
+        assert "[skip ci]" in source
 
     root = _fixture_root(tmp_path)
     head = _commit_fixture(root)
-    # The workflow drives this exporter from a heartbeat loop rather than a
-    # single named step, so exercise the shipped command directly with the same
+    # The heartbeat drives the exporter from a loop rather than a single named
+    # step, so exercise the shipped command directly with the same
     # revision-bound arguments.
     command = [
         sys.executable,
@@ -86,17 +76,3 @@ def test_scheduled_successful_research_completion_publishes_real_revision_bound_
     assert before <= datetime.fromisoformat(packet["observed_at"].replace("Z", "+00:00")) <= after
     assert packet["execution_authorized"] is False
     assert packet["production_decision_authorized"] is False
-
-
-@pytest.mark.parametrize("producer", PRODUCERS)
-@pytest.mark.parametrize("overrides", [
-    {"conclusion": "failure"}, {"conclusion": "cancelled"}, {"conclusion": "skipped"},
-    {"event": "push"}, {"event": "workflow_dispatch"}, {"branch": "research-branch"},
-])
-def test_unsuccessful_unscheduled_or_nonmain_research_completion_cannot_publish(producer, overrides):
-    assert not _workflow_run_publishes(producer, **overrides)
-
-
-def test_unrelated_successful_schedule_cannot_refresh_packet():
-    assert not _workflow_run_publishes("cl-federation-watch")
-

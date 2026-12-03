@@ -1,6 +1,6 @@
-# Data health — 2026-12-03 14:00 UTC
+# Data health — 2026-12-03 16:08 UTC
 
-**FAILING** 37 · **BLOCKED** 6 · **STALE** 3 · **DEGRADED** 4 · **OK** 36
+**FAILING** 37 · **BLOCKED** 6 · **STALE** 6 · **DEGRADED** 4 · **OK** 33
 
 ## Needs attention
 
@@ -49,9 +49,12 @@
 | provider:quiver | BLOCKED | no key reaches the runner |
 | provider:tickstream | BLOCKED | no key reaches the runner |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:cl-lab.yml | STALE | last success 26.0 h ago (expected within 14 h) |
-| workflow:provider-supplemental-collection.yml | STALE | last success 23.9 h ago (expected within 3 h) |
-| workflow:provider-supplemental-promote.yml | STALE | last success 23.9 h ago (expected within 3 h) |
+| workflow:databento-depth-corpus.yml | STALE | last success 27.0 h ago (expected within 26 h) |
+| workflow:official-economic-events.yml | STALE | last success 8.8 h ago (expected within 8 h) |
+| workflow:provider-exhaustive-collection.yml | STALE | last success 4.4 h ago (expected within 3 h) |
+| workflow:provider-supplemental-collection.yml | STALE | last success 26.0 h ago (expected within 3 h) |
+| workflow:provider-supplemental-promote.yml | STALE | last success 26.0 h ago (expected within 3 h) |
+| workflow:sec-edgar-data.yml | STALE | last success 4.7 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 112 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:fmp | DEGRADED | 3982 rows; 32 endpoints denied by plan |
@@ -59,11 +62,11 @@
 
 ## Delivering
 
-economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:eodhd, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-five-research.yml, workflow:native-provider-access.yml, workflow:official-economic-events.yml, workflow:provider-exhaustive-collection.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
+economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:eodhd, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-five-research.yml, workflow:native-provider-access.yml, workflow:tests.yml
 
 ## Order-book data
 
-Vaulted files: {'bars_primary': 33, 'bars_secondary': 2, 'bars_third': 1, 'corpus': 135, 'panel': 13, 'sweep': 10} (key: HKDF(DATABENTO_API_KEY)). Last vault decrypt/hash check: OK at 2026-12-02T12:03:18+00:00 with 0 failures. D1 status: {'D1-A': 'INSUFFICIENT_DATA', 'D1-B': 'INSUFFICIENT_DATA', 'days': 4}.
+Vaulted files: {'bars_primary': 33, 'bars_secondary': 2, 'bars_third': 1, 'corpus': 135, 'panel': 13, 'sweep': 10} (key: HKDF(DATABENTO_API_KEY)). Last vault decrypt/hash check: OK at 2026-12-03T16:08:42+00:00 with 0 failures. D1 status: {'D1-A': 'INSUFFICIENT_DATA', 'D1-B': 'INSUFFICIENT_DATA', 'days': 4}.
 
 | Budget | Cap | Spent | Left |
 |---|---|---|---|
@@ -79,7 +82,7 @@ Vaulted files: {'bars_primary': 33, 'bars_secondary': 2, 'bars_third': 1, 'corpu
 
 ## Research
 
-Champions: 0. Pulse variants: {'CANDLES': 'REJECTED', 'HA_HA_FILLS': 'ARTIFACT_REFERENCE', 'HA_REAL_FILLS': 'REJECTED'}. CL lab last run: 2026-12-02T12:02:47.891225+00:00.
+Champions: 0. Pulse variants: {'CANDLES': 'REJECTED', 'HA_HA_FILLS': 'ARTIFACT_REFERENCE', 'HA_REAL_FILLS': 'REJECTED'}. CL lab last run: 2026-12-03T16:08:06.471299+00:00.
 
 ## Coordination (Claude, ChatGPT, Atlas)
 

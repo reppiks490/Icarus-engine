@@ -314,6 +314,168 @@
       "status": "active"
     },
     {
+      "actor": "ChatGPT",
+      "branch": "chatgpt/trading-risk-numeric-20261203",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_futures/risk.py",
+        "tests_engine/test_risk_numeric_adversarial.py",
+        "tools/data_sentinel.py",
+        "tests/test_dormant_feed_health.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_futures/risk.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_risk_numeric_adversarial.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tools/data_sentinel.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "tests/test_dormant_feed_health.py",
+          "repo": "reppiks490/Icarus-engine"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#509",
+        "constraint:no-provider-spend",
+        "constraint:no-live-broker-arming"
+      ],
+      "goal": "Trading-only offline verification and risk-governor numeric fail-closed hardening. Preserve running engine, Codex, main worktree and no live execution.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T12:00:07Z",
+      "latest_summary": "Additional narrow Engine sentinel candidate fixes intentionally excluded Databento roots being mislabeled collection failures, while preserving old caches as STALE (not OK/live) and preserving spend guards. Existing cross-platform evidence path test repaired by POSIX serialization. 31 local tests passed; actual 54-entry canonical manifest replay changed 34 FAILING to 34 STALE, retained 20 OK, zero requests. Draft branch only; risk PR #509 remains under review.",
+      "latest_type": "CLAIM",
+      "model_family": "openai",
+      "phase": "offline-sentinel-qualification",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_futures/risk.py",
+        "tests_engine/test_risk_numeric_adversarial.py",
+        "tools/data_sentinel.py",
+        "tests/test_dormant_feed_health.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_futures/risk.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_risk_numeric_adversarial.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tools/data_sentinel.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "tests/test_dormant_feed_health.py",
+          "repo": "reppiks490/Icarus-engine"
+        }
+      ],
+      "session_id": "chatgpt-20261203-trading-risk-numeric-qualification",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "Codebuff",
+      "branch": "codebuff/peer-heartbeat-20261203",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "coordination/events/2026/12/03/codebuff-20261203-blocker-sweep/20261203T054500Z-update-eleven-refreshes-and-live-commands.json",
+        "coordination/handoffs/2026-12-03-codebuff-codex-handoff.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "coordination/events/2026/12/03/codebuff-20261203-blocker-sweep/20261203T054500Z-update-eleven-refreshes-and-live-commands.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "coordination/handoffs/2026-12-03-codebuff-codex-handoff.md",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "github:reppiks490/Icarus-engine#297@584c683e1ff67b40c59572130e00ab83f7133df1",
+        "github:reppiks490/Icarus#485@5eed06594c3556f027ecdd5c50b3ec7ad297cd7c",
+        "constraint:no-weakened-freshness-or-safety-gates"
+      ],
+      "goal": "Make Engine peer-packet freshness durable without weakening the 1800 s gate, clear the Icarus #485 conflict and CI blocker, and triage the remaining Engine PR queue.",
+      "home_repo": "reppiks490/Icarus-engine",
+      "last_event_at_utc": "2026-12-03T05:45:00Z",
+      "latest_summary": "Corrects the 05:35 event, which said the observed run 'is ten refreshes' \u2014 an eleventh packet commit (15cc7ae8) landed at 05:26:48Z, before that event's own timestamp. The pattern is now described as a snapshot that advances about every 20m03s rather than a fixed count. The pending-run example was also stale: three workflow_run attempts on afa360cf were replaced at 05:26:12/20/29, leaving 47042596233 pending, and the handoff now labels every ID as a snapshot and tells the next worker to fetch the current one. The live-verification checklist gained the exact commands to find the slot holder, the queued run, the successor, and the step-log markers, because gh workflow run prints no run ID. The unsafe 'induce a failure on a scratch branch' advice was replaced: the step dispatches --ref main into the same global concurrency group, so failure injection in this repository can replace the real pending successor; use a fork or a renamed copy with its own group. No code or workflow behavior changed in this correction.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "eleven-refreshes-and-live-commands",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261203-blocker-sweep",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Codebuff",
+      "branch": "codebuff/pc-owner-gate",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "coordination/handoffs/2026-12-03-pr485-pc-evidence.md",
+        "coordination/events/2026/12/03/codebuff-20261203-pc-owner-gate/20261203T092300Z-update-audit3-runbook.json"
+      ],
+      "declared_targets": [
+        {
+          "path": "coordination/handoffs/2026-12-03-pr485-pc-evidence.md",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "coordination/events/2026/12/03/codebuff-20261203-pc-owner-gate/20261203T092300Z-update-audit3-runbook.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "github:reppiks490/Icarus#485@5eed06594c3556f027ecdd5c50b3ec7ad297cd7c",
+        "constraint:owner-token-not-available",
+        "constraint:restart-requires-owner-approval",
+        "constraint:no-live-broker-arming"
+      ],
+      "goal": "Verify Freebuff's connection to the owner's PC and record the non-destructive PR #485 owner-PC checks from the owner-actions verification session, without stopping, replacing, or restarting the running engine.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-03T09:23:00Z",
+      "latest_summary": "Final audit corrections applied. The handoff is marked as the canonical current source, and checklist steps 8 and 14 now explicitly require replacing their stale capture path with current-nq-restart-capture-pc.json; the same path is used in the capture, apply and verify commands. The candidate setup was rerun on the rebuilt Python 3.10.11 environment with exit 0, and the exact native contract command still returns 2 passed, 1 skipped. The engine remained live and warm with 35 assets. The remaining actions are the owner token, the symlink-skip decision, and the restart approval; no capture, apply, launch or restart was performed.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "pc-evidence-final",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "coordination/handoffs/2026-12-03-pr485-pc-evidence.md",
+        "coordination/events/2026/12/03/codebuff-20261203-pc-owner-gate/20261203T092300Z-update-audit3-runbook.json"
+      ],
+      "reserved_targets": [
+        {
+          "path": "coordination/handoffs/2026-12-03-pr485-pc-evidence.md",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "coordination/events/2026/12/03/codebuff-20261203-pc-owner-gate/20261203T092300Z-update-audit3-runbook.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "session_id": "codebuff-20261203-pc-owner-gate",
+      "stale": false,
+      "status": "active"
+    },
+    {
       "actor": "ChatGPT / Codex",
       "branch": "codex/a200-probe-provider-scope-20261016",
       "cooperates_with": [],
@@ -1566,6 +1728,171 @@
       "status": "active"
     },
     {
+      "actor": "Codex",
+      "branch": "codex/pepe-review-receipt-hardening",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/pepe_review_receipts.py",
+        "tests_engine/test_pepe_review_receipts.py",
+        "docs/agent-handoffs/PEPE_REVIEW_RECEIPTS.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/pepe_review_receipts.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_pepe_review_receipts.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/agent-handoffs/PEPE_REVIEW_RECEIPTS.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "base:a21507b8b9bb46ec418a0a9b89fae448fb3eae96",
+        "constraint:no-live-broker-arming",
+        "constraint:no-external-live-connections",
+        "review:Sol-HIGH-and-MODERATE-fix-first"
+      ],
+      "goal": "Add fail-closed verification for Pepe reviewer accomplishment receipts in an isolated ICARUS branch. No external StarNet/Freebuff calls and no live runtime changes.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T07:47:00Z",
+      "latest_summary": "Added an exact pre-serialization JSON byte-size estimate using the strict bounded ASCII field contract; retained the value-length bound and canonical payload cap.",
+      "latest_type": "UPDATE",
+      "model_family": "codex",
+      "phase": "receipt-verification-sol-fixes",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261203-pepe-review-receipts",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Buffy (Codebuff)",
+      "branch": "freebuff/icarus-reliability-audit-and-claim",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
+        ".icarus_loop/state.json",
+        "tests_engine/test_omnivision_stage1_capability_profiles.py",
+        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
+        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
+        "docs/icarus-control-plane/HANDOFF_STATE.json",
+        "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
+        "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
+        "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint"
+      ],
+      "declared_targets": [
+        {
+          "path": "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".icarus_loop/state.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_omnivision_stage1_capability_profiles.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/HANDOFF_STATE.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "policy:live-execution-disabled",
+        "constraint:no-live-broker-arming"
+      ],
+      "goal": "Execute the OMNIVISION v2 Stage 1 extreme audit and durable checkpoint: synthetic capability profiles, 18 trust lanes, boundary security scan, full local verification, Python 3.10-3.13 matrix, performance guard, independent review, GO/NO-GO verdict, audit document, and .icarus_loop state.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T10:08:51Z",
+      "latest_summary": "Claim the remaining repo-addressable Task 9 scope: add synthetic Stage 1 capability-profile tests, audit all 18 trust lanes and execution boundaries, run full local verification and the Python 3.10-3.13 matrix, record measured performance guard data, produce the Stage 1 audit/checkpoint, and update the control-plane status only to the verdict the evidence supports. No provider collection, code-path mutation for execution, merge, deployment, or execution-authority change.",
+      "latest_type": "CLAIM",
+      "model_family": "codebuff",
+      "phase": "omnivision-stage1-checkpoint",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
+        ".icarus_loop/state.json",
+        "tests_engine/test_omnivision_stage1_capability_profiles.py",
+        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
+        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
+        "docs/icarus-control-plane/HANDOFF_STATE.json",
+        "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
+        "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
+        "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint"
+      ],
+      "reserved_targets": [
+        {
+          "path": "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".icarus_loop/state.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_omnivision_stage1_capability_profiles.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/HANDOFF_STATE.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "session_id": "freebuff-20261203-omnivision-stage1-checkpoint",
+      "stale": false,
+      "status": "active"
+    },
+    {
       "actor": "Icarus 1 / Codex",
       "branch": "icarus1/restart-readiness-20261020",
       "cooperates_with": [
@@ -2020,12 +2347,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 32,
+    "active": 37,
     "collisions": 0,
-    "stale": 32,
-    "terminal": 28
+    "stale": 34,
+    "terminal": 33
   },
-  "generated_at_utc": "2026-12-02T14:10:45.347436Z",
+  "generated_at_utc": "2026-12-03T12:00:53.814092Z",
   "owner_status": {
     "claude": {
       "active": false,
@@ -2355,6 +2682,59 @@
       "status": "complete"
     },
     {
+      "actor": "ChatGPT",
+      "branch": "chatgpt/external-compute-router-20261203",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "constraint:full-restart-held",
+        "constraint:live-broker-arming-disabled",
+        "constraint:no-unapproved-spend"
+      ],
+      "goal": "Implement isolated free-only external compute routing and verification without interrupting current workloads.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-03T07:40:42Z",
+      "latest_summary": "Isolated external source-CI lane implemented and verified: 22 Linux +22 Windows routing contracts and three real hosted Windows PR485 contracts, zero skips; exact lightweight local candidate installed. Release candidate scope; no production activation or system-wide migration.",
+      "latest_type": "COMPLETE",
+      "model_family": "gpt-6.2",
+      "phase": "external-compute-candidate-verified",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261203-external-compute-router",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "ChatGPT",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "constraint:full-restart-held",
+        "constraint:live-broker-arming-disabled"
+      ],
+      "goal": "Preserve verified native recovery evidence and identify remaining deployment gates without altering the production engine or Codebuff work.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-03T05:59:30Z",
+      "latest_summary": "Narrow documentation and read-only audit scope completed; release documentation claim. Full deployment is not complete or authorized.",
+      "latest_type": "COMPLETE",
+      "model_family": "gpt-6.2",
+      "phase": "handoff-complete-deployment-blocked",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261203-native-deployment-readiness",
+      "stale": false,
+      "status": "complete"
+    },
+    {
       "actor": "Codebuff",
       "branch": "main",
       "cooperates_with": [],
@@ -2380,6 +2760,37 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codebuff-20261202-pr-merge-train",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "Codebuff",
+      "branch": "codebuff/orbital-command-design",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "github:reppiks490/Icarus#508@8e4e68176281be4a74a7e720e74d3275deabf7fe",
+        "merged:reppiks490/Icarus@fce203485a176895a22dc5084a5b1fda9a739696",
+        "github:reppiks490/icarus-owner-actions#102@1bbe879",
+        "github:reppiks490/icarus-owner-actions#103@72954d8",
+        "github:reppiks490/Icarus#485 owner-gated, not touched",
+        "constraint:no-live-broker-arming",
+        "constraint:no-execution-authority"
+      ],
+      "goal": "Redesign the intelligence command console as a distinct orbital command deck without changing its DOM or JavaScript contract, execution authority, or the owner-gated #485 work.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T08:31:00Z",
+      "latest_summary": "The /command page is now a distinct orbital command deck and merged as fce20348 at 08:30:13Z after every exact-head check passed on 8e4e6817: engine 9m06s and 10m03s, Windows 20m28s and 23m00s, restart setup, and mobile. The final stylesheet is 161/161 braces and 525 lines. Every HTML id and form name, and the entire JavaScript contract, are unchanged; there are no inline styles, scripts, execution-authority changes, or safety-gate changes. Audit findings were fixed and re-verified: clipped button focus replaced with an inset ring, field border contrast raised to 3.51:1, 16px controls extended to every coarse-pointer tablet width, empty live regions collapsed to 1x1 while retaining aria-live/role=status, empty output frames hidden, section indices aligned 00-07, and desktop actions made to share rows. Claim #102 merged as 1bbe879 and the correcting UPDATE #103 merged as 72954d8.",
+      "latest_type": "COMPLETE",
+      "model_family": "codebuff",
+      "phase": "merged",
+      "pr": 508,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261203-orbital-command-design",
       "stale": false,
       "status": "complete"
     },
@@ -2770,6 +3181,59 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codex-20261120-cme-mdp-adapter",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "Codex",
+      "branch": "codex/pepe-native-workroom",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "source-a215@a21507b8b9bb46ec418a0a9b89fae448fb3eae96",
+        "constraint:no-live-broker-arming",
+        "constraint:no-external-live-connections",
+        "review:independent-re-review-required-before-merge"
+      ],
+      "goal": "Implement a native ICARUS Workroom dashboard view for the five Pepe roles, connecting rooms, annexes and leisure spaces using existing read-only contracts. Keep agent/provider live connections out of scope and preserve paper-only boundaries.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T07:48:06Z",
+      "latest_summary": "Completed and committed the scoped native, read-only ICARUS Workroom view on the isolated codex/pepe-native-workroom branch. Five connected-room schematics, annexes and leisure spaces render; all five room cards select their matching role inspector with synchronized ARIA state; inspectors expose distinct read-only dashboard routes and explicit limits. Status is fail-closed for missing/mismatched workspace identity and stale data. Unsigned/missing achievement receipts remain untrusted and no activity is invented. No runtime, external service, or trade mutation occurred. This completes the implementation checkpoint only; independent re-review remains required before merge or deployment.",
+      "latest_type": "COMPLETE",
+      "model_family": "codex",
+      "phase": "native-workroom-checkpoint",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261203-pepe-native-workroom",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "Buffy (Codebuff)",
+      "branch": "freebuff/icarus-reliability-audit-and-claim",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "policy:live-execution-disabled"
+      ],
+      "goal": "Close repo-addressable ICARUS reliability/control-plane gaps and verify them through the restored desktop/GitHub connection: H2/H3/F-001, OMNIVISION Stage 1 plan reconciliation, canonical bus publication, and Engine data-evidence refresh.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T10:00:00Z",
+      "latest_summary": "Closed the connection-dependent phase. The desktop was reachable and GitHub was authenticated as reppiks490. The Icarus branch was fast-forwarded 3768a747..3f2ee16a and then received docs-only commits ending d7498c2321bfb87efc8ad8976d7158f98ae0b041; the canonical bus held the session and CLAIM at aafe18d with updates c2a572d and 67a462c. H3 was externally demonstrated: 47069379605 succeeded while 47069412531 stayed queued, then 47069412531 succeeded. Code-head run 47069337858 passed engine and Windows (09:11:20Z), with overall red only from the pre-existing mobile Expo drift. Engine data-health at 078316fe was observed; NEXUS was found in-repo and its focused run is 20 passed, 1 skipped, 21 collected; AION/DAEDALUS defects were revalidated and persist. No merge, deployment, provider collection, or execution authority.",
+      "latest_type": "COMPLETE",
+      "model_family": "codebuff",
+      "phase": "connection-enabled-closeout",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "freebuff-20261203-parallel-expansion",
       "stale": false,
       "status": "complete"
     }

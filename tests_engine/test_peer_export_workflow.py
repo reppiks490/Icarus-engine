@@ -48,6 +48,10 @@ def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     first_export_at = text.index("\n          refresh_packet 1\n")
     assert dispatch_at < first_export_at
     assert dispatch_at < text.index("uses: actions/checkout@v4")
+    # It must be the *first* step, not merely before checkout: any setup step
+    # inserted ahead of it reintroduces the strandable window this closes.
+    first_step = text.split("\n    steps:\n", 1)[1].lstrip().splitlines()[0]
+    assert first_step.startswith("- name: Queue the successor heartbeat"), first_step
     # Scope the retry assertion to the queue step: "for attempt in 1 2 3" alone
     # also matches the push loop's "1 2 3 4 5" prefix, so it would keep passing
     # if the dispatch retry were deleted.
@@ -57,12 +61,18 @@ def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     assert "Successor dispatch attempt ${attempt} failed" in queue_step
     assert "sleep $((attempt * 5))" in queue_step
     assert 'echo "DISPATCHED=0" >> "$GITHUB_ENV"' in queue_step
-    assert 'if [ "$CHAIN_MODE" = "true" ] && [ "${DISPATCHED:-0}" != "1" ]; then' in text
+    guard_at = text.index('if [ "$CHAIN_MODE" = "true" ] && [ "${DISPATCHED:-0}" != "1" ]; then')
+    # The guard must run before the first export; placing it afterwards would
+    # export twice in chain mode and still satisfy the substring checks.
+    assert guard_at < first_export_at
     assert 'HEARTBEAT_SECONDS: "1200"' in text
     assert 'MAX_REFRESHES: "15"' in text
     assert "timeout-minutes: 350" in text
     assert "actions: write" in text
-    assert "    if: >-" not in text
+    # No job-level condition may skip the export job, which would consume the
+    # single pending concurrency slot without replacing the chain. Step-level
+    # conditions are indented eight spaces; four spaces is the job level.
+    assert "\n    if:" not in text
 
 
 def test_heartbeat_exporter_writes_real_revision_bound_packet(tmp_path) -> None:

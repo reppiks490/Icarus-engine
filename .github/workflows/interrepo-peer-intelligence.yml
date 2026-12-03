@@ -2,14 +2,45 @@ name: interrepo-peer-intelligence
 
 # The consumer's federation contract requires the peer packet's observed_at to
 # be no more than 1800 s old. GitHub fired the previous */10 schedule only a
-# handful of times per day, and workflow_run events without a scheduled
-# upstream left multi-hour holes. This workflow therefore owns its own clock:
-# each run refreshes on a 20-minute heartbeat and dispatches its same-repo
-# successor with workflow_dispatch, which GITHUB_TOKEN is documented to start
-# even though ordinary token-authored push events are suppressed. The schedule
-# below is restart insurance for a broken chain, not the freshness source.
+# handful of times per day, and scheduled-only workflow_run events left
+# multi-hour holes. This workflow therefore owns its own clock: each run
+# refreshes on a 20-minute heartbeat and dispatches its same-repo successor
+# with workflow_dispatch, which GITHUB_TOKEN is documented to start even though
+# ordinary token-authored push events are suppressed. Every entry point is
+# chain-mode, so an event-triggered run that replaces the queued successor
+# still dispatches its own replacement. The schedule is restart insurance.
 on:
+  workflow_run:
+    workflows:
+      - "automation-durability-watchdog"
+      - "restored-five-durability-watchdog"
+      - "restored-five-native-liveness"
+      # Actions-authored MCP receipts do not trigger downstream push workflows.
+      # Observe the successful scheduled producers after all receipts persist.
+      - "provider-exhaustive-collection"
+      - "native-five-research"
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "automation_intelligence/restored_five_native/control_plane.json"
+      - "automation_intelligence/agent_fabric/**/heartbeat.json"
+      - "automation_intelligence/agent_fabric/**/finalization_state.json"
+      - "automation_intelligence/flow/heartbeat.json"
+      - "automation_intelligence/flow/finalization_state.json"
+      - "automation_intelligence/mcp_interface/contract.json"
+      - "automation_intelligence/mcp_interface/icarus_consumer_contract.json"
+      - "icarus_engine/interrepo_bridge.py"
+      - "tools/export_peer_intelligence.py"
+      - ".github/workflows/interrepo-peer-intelligence.yml"
+      # CL 2026-10-04: GitHub fires this repo's 5-10 minute crons only 6-12 times a day,
+      # so cron alone cannot hold the consumer's 1800 s freshness window. External
+      # lane pushes refresh the packet; Actions-authored pushes use workflow_run above.
+      - "automation_intelligence/mcp_interface/events/**"
+      - "automation_intelligence/mcp_interface/research_runs/**"
   schedule:
+    # Restart insurance for a broken chain. The heartbeat below is the clock.
     - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
@@ -33,6 +64,10 @@ concurrency:
 
 jobs:
   export:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'schedule')
     runs-on: ubuntu-latest
     # 15 refreshes at 20 minutes plus checkout/export overhead stays under the
     # six-hour job ceiling. The successor is already queued behind this run.
@@ -40,7 +75,7 @@ jobs:
     env:
       HEARTBEAT_SECONDS: "1200"
       MAX_REFRESHES: "15"
-      CHAIN_MODE: ${{ github.event_name == 'schedule' || inputs.mode == 'chain' }}
+      CHAIN_MODE: ${{ inputs.mode != 'single' }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4

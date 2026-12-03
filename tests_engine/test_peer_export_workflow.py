@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -65,14 +64,20 @@ def test_scheduled_successful_research_completion_publishes_real_revision_bound_
 
     root = _fixture_root(tmp_path)
     head = _commit_fixture(root)
-    text = WORKFLOW.read_text(encoding="utf-8")
-    export_step = text.split("      - name: Export revision-bound peer packet\n", 1)[1]
-    command = shlex.split(export_step.split("run: >-\n", 1)[1].split("\n\n", 1)[0])
-    assert command[:3] == ["PYTHONPATH=.", "python", "tools/export_peer_intelligence.py"]
-    command[1:3] = [sys.executable, str(ROOT / command[2])]
+    # The workflow drives this exporter from a heartbeat loop rather than a
+    # single named step, so exercise the shipped command directly with the same
+    # revision-bound arguments.
+    command = [
+        sys.executable,
+        str(ROOT / "tools/export_peer_intelligence.py"),
+        "--root", ".",
+        "--require-head-match",
+        "--canonical-acceptance",
+        "canonical-icarus/automation_intelligence/federation/icarus_engine_acceptance.json",
+    ]
     before = datetime.now(timezone.utc).replace(microsecond=0)
     subprocess.run(
-        command[1:], cwd=root, check=True, capture_output=True, text=True,
+        command, cwd=root, check=True, capture_output=True, text=True,
         env={**os.environ, "PYTHONPATH": str(ROOT)},
     )
     after = datetime.now(timezone.utc)

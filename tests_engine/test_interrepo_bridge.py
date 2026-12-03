@@ -351,11 +351,17 @@ def test_peer_export_contract_and_workflow_are_research_only():
     assert "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain" in workflow
     assert 'HEARTBEAT_SECONDS: "1200"' in workflow
     assert 'MAX_REFRESHES: "15"' in workflow
-    # Single-slot concurrency keeps one pending successor. Event-triggered
-    # single runs would replace it and break the chain, so the heartbeat and
-    # the restart schedule are the only entry points.
-    assert "workflow_run:" not in workflow
-    assert "\n  push:" not in workflow
+    # Every entry point is chain-mode, so a producer completion that replaces
+    # the queued successor still dispatches its own replacement. The original
+    # scheduled-producer dependency remains as an immediate-refresh path.
+    assert "workflow_run:" in workflow
+    assert "automation-durability-watchdog" in workflow
+    assert "restored-five-durability-watchdog" in workflow
+    assert "restored-five-native-liveness" in workflow
+    assert "github.event.workflow_run.conclusion == 'success'" in workflow
+    assert "github.event.workflow_run.event == 'schedule'" in workflow
+    assert '"automation_intelligence/mcp_interface/events/**"' in workflow
+    assert '"automation_intelligence/mcp_interface/research_runs/**"' in workflow
     assert "permissions:\n  contents: write\n  actions: write" in workflow
 
 def test_peer_exporter_writes_exact_deterministic_packet(tmp_path):

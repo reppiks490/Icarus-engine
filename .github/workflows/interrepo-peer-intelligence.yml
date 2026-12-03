@@ -158,17 +158,26 @@ jobs:
             return 1
           }
 
-          refresh_packet 1
-
           if [ "$CHAIN_MODE" = "true" ]; then
-            # Queue the successor before the long sleep loop so a crash later in
-            # this run still leaves a replacement waiting on the concurrency
-            # group. The dispatch is an explicit workflow_dispatch event, one of
-            # the two token-authored events GitHub still starts.
-            gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain
+            # Queue the successor before the first export, not merely before the
+            # long sleep loop. A transient checkout/pytest/export/push failure in
+            # iteration 1 would otherwise end this run with nothing waiting and
+            # let the unchanged 1800 s consumer bound lapse until the throttled
+            # schedule fires again. The dispatch is an explicit workflow_dispatch
+            # event, one of the two token-authored events GitHub still starts.
+            if ! gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain; then
+              echo "Successor dispatch failed; exporting once before failing visibly." >&2
+              refresh_packet 1
+              exit 1
+            fi
             echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=1"
           else
             echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=0"
+          fi
+
+          refresh_packet 1
+
+          if [ "$CHAIN_MODE" != "true" ]; then
             exit 0
           fi
 

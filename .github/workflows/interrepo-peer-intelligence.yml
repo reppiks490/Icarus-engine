@@ -1,5 +1,14 @@
 name: interrepo-peer-intelligence
 
+# The consumer's federation contract requires the peer packet's observed_at to
+# be no more than 1800 s old. GitHub fired the previous */10 schedule only a
+# handful of times per day, and scheduled-only workflow_run events left
+# multi-hour holes. This workflow therefore owns its own clock: each run
+# refreshes on a 20-minute heartbeat and dispatches its same-repo successor
+# with workflow_dispatch, which GITHUB_TOKEN is documented to start even though
+# ordinary token-authored push events are suppressed. Every entry point is
+# chain-mode, so an event-triggered run that replaces the queued successor
+# still dispatches its own replacement. The schedule is restart insurance.
 on:
   workflow_run:
     workflows:
@@ -31,11 +40,21 @@ on:
       - "automation_intelligence/mcp_interface/events/**"
       - "automation_intelligence/mcp_interface/research_runs/**"
   schedule:
-    - cron: "*/10 * * * *"
+    # Restart insurance for a broken chain. The heartbeat below is the clock.
+    - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "chain keeps refreshing and dispatches a successor; single exports once"
+        type: choice
+        options:
+          - chain
+          - single
+        default: chain
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: interrepo-peer-intelligence
@@ -50,6 +69,13 @@ jobs:
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'schedule')
     runs-on: ubuntu-latest
+    # 15 refreshes at 20 minutes plus checkout/export overhead stays under the
+    # six-hour job ceiling. The successor is already queued behind this run.
+    timeout-minutes: 350
+    env:
+      HEARTBEAT_SECONDS: "1200"
+      MAX_REFRESHES: "15"
+      CHAIN_MODE: ${{ inputs.mode != 'single' }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -73,64 +99,88 @@ jobs:
       - name: Install peer-export test dependency
         run: python -m pip install pytest
 
-      - name: Refresh main before verification and packet export
-        run: git pull --rebase origin main
-
-      - name: Verify peer packet implementation
-        run: python -m pytest tests_engine/test_interrepo_bridge.py -q
-
-      - name: Export revision-bound peer packet
-        run: >-
-          PYTHONPATH=. python tools/export_peer_intelligence.py
-          --root .
-          --require-head-match
-          --canonical-acceptance
-          canonical-icarus/automation_intelligence/federation/icarus_engine_acceptance.json
-
-      - name: Stage only the peer packet
+      - name: Refresh peer packet on a self-sustaining heartbeat
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add automation_intelligence/interrepo/latest.json
-          if git diff --cached --quiet; then
-            echo "PEER_PACKET_NO_CHANGE=1" >> "$GITHUB_ENV"
-            exit 0
-          fi
-          staged="$(git diff --cached --name-only)"
-          if [ "$staged" != "automation_intelligence/interrepo/latest.json" ]; then
-            echo "Refusing out-of-scope peer packet mutation:" >&2
-            printf '%s\n' "$staged" >&2
-            exit 1
-          fi
-          echo "PEER_PACKET_NO_CHANGE=0" >> "$GITHUB_ENV"
 
-      - name: Commit peer packet
-        if: env.PEER_PACKET_NO_CHANGE != '1'
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "federation: refresh Icarus peer intelligence [skip ci]"
+          refresh_packet() {
+            local iteration="$1"
+            echo "PEER_HEARTBEAT_REFRESH=${iteration}"
 
-          pushed=0
-          for attempt in 1 2 3 4 5; do
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
               echo "Peer-packet rebase conflict; refusing unsafe automatic resolution." >&2
-              exit 1
+              return 1
             fi
-            if git push origin HEAD:main; then
-              pushed=1
-              break
+
+            python -m pytest tests_engine/test_interrepo_bridge.py -q
+
+            PYTHONPATH=. python tools/export_peer_intelligence.py \
+              --root . \
+              --require-head-match \
+              --canonical-acceptance \
+              canonical-icarus/automation_intelligence/federation/icarus_engine_acceptance.json
+
+            git add automation_intelligence/interrepo/latest.json
+            if git diff --cached --quiet; then
+              echo "Peer packet export produced no change; a heartbeat requires a fresh observed_at." >&2
+              return 1
             fi
-            if [ "$attempt" -lt 5 ]; then
-              sleep $((attempt * 2))
+
+            staged="$(git diff --cached --name-only)"
+            if [ "$staged" != "automation_intelligence/interrepo/latest.json" ]; then
+              echo "Refusing out-of-scope peer packet mutation:" >&2
+              printf '%s\n' "$staged" >&2
+              return 1
             fi
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "federation: heartbeat Icarus peer intelligence [skip ci]"
+
+            local attempt
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "Peer-packet rebase conflict; refusing unsafe automatic resolution." >&2
+                return 1
+              fi
+              if git push origin HEAD:main; then
+                return 0
+              fi
+              if [ "$attempt" -lt 5 ]; then
+                sleep $((attempt * 2))
+              fi
+            done
+
+            echo "Failed to persist peer packet after 5 optimistic push attempts." >&2
+            return 1
+          }
+
+          refresh_packet 1
+
+          if [ "$CHAIN_MODE" = "true" ]; then
+            # Queue the successor before the long sleep loop so a crash later in
+            # this run still leaves a replacement waiting on the concurrency
+            # group. The dispatch is an explicit workflow_dispatch event, one of
+            # the two token-authored events GitHub still starts.
+            gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain
+            echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=1"
+          else
+            echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=0"
+            exit 0
+          fi
+
+          iteration=2
+          while [ "$iteration" -le "$MAX_REFRESHES" ]; do
+            sleep "$HEARTBEAT_SECONDS"
+            refresh_packet "$iteration"
+            iteration=$((iteration + 1))
           done
 
-          if [ "$pushed" -ne 1 ]; then
-            echo "Failed to persist peer packet after 5 optimistic push attempts." >&2
-            exit 1
-          fi
+          echo "PEER_HEARTBEAT_CHAIN_WINDOW_COMPLETE=1"

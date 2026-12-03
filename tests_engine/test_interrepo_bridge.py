@@ -341,17 +341,28 @@ def test_peer_export_contract_and_workflow_are_research_only():
     assert "canonical-icarus/automation_intelligence/federation/icarus_engine_acceptance.json" in workflow
     assert "automation_intelligence/interrepo/latest.json" in workflow
     assert "git add automation_intelligence/interrepo/latest.json" in workflow
-    assert 'cron: "*/10 * * * *"' in workflow
+    # GitHub fired the former */10 cron only a handful of times per day, so the
+    # producer owns its clock: a 20-minute heartbeat self-dispatches its
+    # successor, and the schedule is restart insurance rather than the source
+    # of freshness. The consumer's 1800 s bound is unchanged.
+    assert 'cron: "17 0,6,12,18 * * *"' in workflow
+    assert "workflow_dispatch:" in workflow
+    assert "actions: write" in workflow
+    assert "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain" in workflow
+    assert 'HEARTBEAT_SECONDS: "1200"' in workflow
+    assert 'MAX_REFRESHES: "15"' in workflow
+    # Every entry point is chain-mode, so a producer completion that replaces
+    # the queued successor still dispatches its own replacement. The original
+    # scheduled-producer dependency remains as an immediate-refresh path.
     assert "workflow_run:" in workflow
     assert "automation-durability-watchdog" in workflow
     assert "restored-five-durability-watchdog" in workflow
     assert "restored-five-native-liveness" in workflow
     assert "github.event.workflow_run.conclusion == 'success'" in workflow
     assert "github.event.workflow_run.event == 'schedule'" in workflow
-    # Event-driven refresh: lane event pushes must also re-export the packet (cron is throttled).
     assert '"automation_intelligence/mcp_interface/events/**"' in workflow
     assert '"automation_intelligence/mcp_interface/research_runs/**"' in workflow
-    assert "permissions:\n  contents: write" in workflow
+    assert "permissions:\n  contents: write\n  actions: write" in workflow
 
 def test_peer_exporter_writes_exact_deterministic_packet(tmp_path):
     root = _fixture_root(tmp_path)

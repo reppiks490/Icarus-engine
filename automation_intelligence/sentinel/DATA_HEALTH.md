@@ -1,6 +1,6 @@
-# Data health — 2026-12-02 22:05 UTC
+# Data health — 2026-12-03 01:10 UTC
 
-**FAILING** 37 · **BLOCKED** 6 · **STALE** 7 · **DEGRADED** 3 · **OK** 33
+**FAILING** 37 · **BLOCKED** 6 · **STALE** 5 · **DEGRADED** 3 · **OK** 35
 
 ## Needs attention
 
@@ -49,20 +49,18 @@
 | provider:quiver | BLOCKED | no key reaches the runner |
 | provider:tickstream | BLOCKED | no key reaches the runner |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:native-five-research.yml | STALE | last success 10.7 h ago (expected within 3 h) |
-| workflow:native-provider-access.yml | STALE | last success 18.4 h ago (expected within 8 h) |
-| workflow:official-economic-events.yml | STALE | last success 19.6 h ago (expected within 8 h) |
-| workflow:provider-exhaustive-collection.yml | STALE | last success 12.9 h ago (expected within 3 h) |
-| workflow:provider-supplemental-collection.yml | STALE | last success 8.0 h ago (expected within 3 h) |
-| workflow:provider-supplemental-promote.yml | STALE | last success 7.9 h ago (expected within 3 h) |
-| workflow:sec-edgar-data.yml | STALE | last success 13.1 h ago (expected within 3 h) |
+| workflow:native-provider-access.yml | STALE | last success 21.4 h ago (expected within 8 h) |
+| workflow:official-economic-events.yml | STALE | last success 22.6 h ago (expected within 8 h) |
+| workflow:provider-exhaustive-collection.yml | STALE | last success 16.0 h ago (expected within 3 h) |
+| workflow:provider-supplemental-collection.yml | STALE | last success 11.1 h ago (expected within 3 h) |
+| workflow:provider-supplemental-promote.yml | STALE | last success 11.0 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 112 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:fmp | DEGRADED | 3982 rows; 39 endpoints denied by plan |
 
 ## Delivering
 
-economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:eodhd, provider:fred, provider:massive, provider:tiingo, provider:twelve, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:tests.yml
+economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:eodhd, provider:fred, provider:massive, provider:tiingo, provider:twelve, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-five-research.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
 
 ## Order-book data
 

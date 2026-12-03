@@ -35,17 +35,29 @@ def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     # strand the chain when the active run ends, so there must be no
     # job-level skip.
     assert "CHAIN_MODE: ${{ inputs.mode != 'single' }}" in text
-    assert "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain" in text
-    assert "for attempt in 1 2 3" in text
-    # The successor must be queued before the first export. Dispatching only
-    # after it leaves a failed first export with no replacement waiting, and
-    # the unchanged 1800 s consumer bound can then lapse until the next
-    # (demonstrably throttled) schedule.
-    dispatch_at = text.index(
-        "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain"
+    dispatch = (
+        "gh workflow run interrepo-peer-intelligence.yml "
+        "--repo \"$GITHUB_REPOSITORY\" --ref main -f mode=chain"
     )
+    assert dispatch in text
+    # The successor must be queued before the first export and before any
+    # checkout/setup step, so a failed checkout, Python install, or export still
+    # leaves a replacement waiting instead of lapsing the unchanged 1800 s
+    # consumer bound until the next (demonstrably throttled) schedule fires.
+    dispatch_at = text.index(dispatch)
     first_export_at = text.index("\n          refresh_packet 1\n")
     assert dispatch_at < first_export_at
+    assert dispatch_at < text.index("uses: actions/checkout@v4")
+    # Scope the retry assertion to the queue step: "for attempt in 1 2 3" alone
+    # also matches the push loop's "1 2 3 4 5" prefix, so it would keep passing
+    # if the dispatch retry were deleted.
+    queue_step_at = text.index("- name: Queue the successor heartbeat before setup can fail")
+    queue_step = text[queue_step_at:text.index("- name: Check out main", queue_step_at)]
+    assert "for attempt in 1 2 3; do" in queue_step
+    assert "Successor dispatch attempt ${attempt} failed" in queue_step
+    assert "sleep $((attempt * 5))" in queue_step
+    assert 'echo "DISPATCHED=0" >> "$GITHUB_ENV"' in queue_step
+    assert 'if [ "$CHAIN_MODE" = "true" ] && [ "${DISPATCHED:-0}" != "1" ]; then' in text
     assert 'HEARTBEAT_SECONDS: "1200"' in text
     assert 'MAX_REFRESHES: "15"' in text
     assert "timeout-minutes: 350" in text

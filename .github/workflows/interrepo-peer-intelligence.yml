@@ -73,6 +73,37 @@ jobs:
       MAX_REFRESHES: "15"
       CHAIN_MODE: ${{ inputs.mode != 'single' }}
     steps:
+      - name: Queue the successor heartbeat before setup can fail
+        # The chain must survive a failed checkout, Python install, or export.
+        # gh is preinstalled on hosted runners, and an explicit --repo needs no
+        # local checkout. A dispatch failure is recorded rather than raised here,
+        # so the export step can still refresh once and then fail visibly.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          if [ "$CHAIN_MODE" != "true" ]; then
+            echo "DISPATCHED=0" >> "$GITHUB_ENV"
+            echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=0"
+            exit 0
+          fi
+          dispatched=0
+          for attempt in 1 2 3; do
+            if gh workflow run interrepo-peer-intelligence.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=chain; then
+              dispatched=1
+              break
+            fi
+            echo "Successor dispatch attempt ${attempt} failed; retrying." >&2
+            sleep $((attempt * 5))
+          done
+          if [ "$dispatched" = "1" ]; then
+            echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=1"
+            echo "DISPATCHED=1" >> "$GITHUB_ENV"
+          else
+            echo "DISPATCHED=0" >> "$GITHUB_ENV"
+            echo "Successor dispatch failed after 3 attempts; exporting once before failing visibly." >&2
+          fi
+
       - name: Check out main
         uses: actions/checkout@v4
         with:
@@ -158,30 +189,13 @@ jobs:
             return 1
           }
 
-          if [ "$CHAIN_MODE" = "true" ]; then
-            # Queue the successor before the first export, not merely before the
-            # long sleep loop. A transient checkout/pytest/export/push failure in
-            # iteration 1 would otherwise end this run with nothing waiting and
-            # let the unchanged 1800 s consumer bound lapse until the throttled
-            # schedule fires again. The dispatch is an explicit workflow_dispatch
-            # event, one of the two token-authored events GitHub still starts.
-            dispatched=0
-            for attempt in 1 2 3; do
-              if gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain; then
-                dispatched=1
-                break
-              fi
-              echo "Successor dispatch attempt ${attempt} failed; retrying." >&2
-              sleep $((attempt * 5))
-            done
-            if [ "$dispatched" != "1" ]; then
-              echo "Successor dispatch failed after 3 attempts; exporting once before failing visibly." >&2
-              refresh_packet 1
-              exit 1
-            fi
-            echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=1"
-          else
-            echo "PEER_HEARTBEAT_SUCCESSOR_QUEUED=0"
+          if [ "$CHAIN_MODE" = "true" ] && [ "${DISPATCHED:-0}" != "1" ]; then
+            # The first step already retried the dispatch. If it still failed,
+            # refresh once so consumers get one final packet, then fail visibly;
+            # the schedule and cl-federation-watch remain the recovery paths.
+            echo "Successor dispatch failed; exporting once before failing visibly." >&2
+            refresh_packet 1
+            exit 1
           fi
 
           refresh_packet 1

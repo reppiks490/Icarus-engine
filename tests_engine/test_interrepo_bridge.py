@@ -348,7 +348,10 @@ def test_peer_export_contract_and_workflow_are_research_only():
     assert 'cron: "17 0,6,12,18 * * *"' in workflow
     assert "workflow_dispatch:" in workflow
     assert "actions: write" in workflow
-    assert "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain" in workflow
+    assert (
+        "gh workflow run interrepo-peer-intelligence.yml "
+        "--repo \"$GITHUB_REPOSITORY\" --ref main -f mode=chain"
+    ) in workflow
     assert 'HEARTBEAT_SECONDS: "1200"' in workflow
     assert 'MAX_REFRESHES: "15"' in workflow
     # Every entry point is chain-mode, so a producer completion that replaces

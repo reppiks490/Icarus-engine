@@ -36,6 +36,7 @@ def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     # job-level skip.
     assert "CHAIN_MODE: ${{ inputs.mode != 'single' }}" in text
     assert "gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain" in text
+    assert "for attempt in 1 2 3" in text
     # The successor must be queued before the first export. Dispatching only
     # after it leaves a failed first export with no replacement waiting, and
     # the unchanged 1800 s consumer bound can then lapse until the next

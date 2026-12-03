@@ -165,8 +165,17 @@ jobs:
             # let the unchanged 1800 s consumer bound lapse until the throttled
             # schedule fires again. The dispatch is an explicit workflow_dispatch
             # event, one of the two token-authored events GitHub still starts.
-            if ! gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain; then
-              echo "Successor dispatch failed; exporting once before failing visibly." >&2
+            dispatched=0
+            for attempt in 1 2 3; do
+              if gh workflow run interrepo-peer-intelligence.yml --ref main -f mode=chain; then
+                dispatched=1
+                break
+              fi
+              echo "Successor dispatch attempt ${attempt} failed; retrying." >&2
+              sleep $((attempt * 5))
+            done
+            if [ "$dispatched" != "1" ]; then
+              echo "Successor dispatch failed after 3 attempts; exporting once before failing visibly." >&2
               refresh_packet 1
               exit 1
             fi

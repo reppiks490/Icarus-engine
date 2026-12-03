@@ -64,10 +64,6 @@ concurrency:
 
 jobs:
   export:
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'schedule')
     runs-on: ubuntu-latest
     # 15 refreshes at 20 minutes plus checkout/export overhead stays under the
     # six-hour job ceiling. The successor is already queued behind this run.

@@ -315,73 +315,153 @@
     },
     {
       "actor": "ChatGPT",
+      "branch": "codex/six-firms-icarus-20261203",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/mffu_policy.py",
+        "icarus_engine/connections-ui.js",
+        "tests_engine/test_mffu_policy.py",
+        "coordination/events/2026/12/03/chatgpt-20261203-mffu-execution-gateway/20261203T195100Z-update-mffu-rule-gates.json"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/mffu_policy.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/connections-ui.js",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_policy.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/events/2026/12/03/chatgpt-20261203-mffu-execution-gateway/20261203T195100Z-update-mffu-rule-gates.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#513@da9110e5d66fcaee3760c9ac36ed20fdcd971639",
+        "github-run:47189596015",
+        "github-run:47189596090",
+        "github-run:47189596177",
+        "github-run:47189596071",
+        "github-run:47189596311",
+        "github-run:47189596242",
+        "external:ninjatrader-sdk-and-account-owner-e2e",
+        "constraint:no-live-broker-arming"
+      ],
+      "goal": "Continue the MFFU/NinjaTrader integration on Icarus PR #513 by implementing and verifying the missing order-lifecycle contract and owner-account fail-closed gates; do not enable live broker arming or claim account readiness without actual account/SDK end-to-end evidence.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T19:51:00Z",
+      "latest_summary": "Updated MFFU public rule preview from current official plan/news/instrument/conduct sources; added fail-closed projected exposure checks for existing positions/orders, mini-equivalent aggregate caps, micro metal caps, restricted roots, required order side and mini/micro hedge aliases; expanded the owner panel to display plan risk, limits and blocked gates. Pushed commit da9110e to PR #513. Hosted exact-head Actions are running; Vercel preview status is failing.",
+      "latest_type": "WAITING",
+      "model_family": "openai",
+      "phase": "current-rule-preview-and-exposure-gates",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261203-mffu-execution-gateway",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "ChatGPT",
+      "branch": "chatgpt/mffu-strategy-seam-20261203",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/emulator.py",
+        "icarus_engine/shadow_twin.py",
+        "icarus_engine/runtime.py",
+        "tests_engine/test_mffu_strategy_routing.py",
+        "coordination/events/2026/12/03/chatgpt-20261203-mffu-strategy-seam/20261203t221300z-update-private-emulator-observer.json"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/emulator.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/shadow_twin.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/runtime.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_strategy_routing.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/events/2026/12/03/chatgpt-20261203-mffu-strategy-seam/20261203t221300z-update-private-emulator-observer.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#514@f805e85122f61788c120b104c9dc43dd33615c87",
+        "github-run:47214869238",
+        "github-run:47214870478"
+      ],
+      "goal": "Wire ICARUS strategy decisions into an explicit order-intent boundary that can be consumed by the separately claimed MFFU NinjaTrader gateway, with paper-safe defaults and focused regression coverage. Do not implement broker routes or enable live arming.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T22:13:00Z",
+      "latest_summary": "Exact-head CI on PR #514 found the existing MirroredEmulator mutator-inventory assertion rejects a new public setter. Renamed the observer setter to a private API on Emulator and MirroredEmulator, updated AssetRunner and tests; new exact-head CI is now running.",
+      "latest_type": "UPDATE",
+      "model_family": "openai",
+      "phase": "exact-head-regression-repair",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261203-mffu-strategy-seam",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "ChatGPT",
       "branch": "chatgpt/trading-risk-numeric-20261203",
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "icarus_futures/risk.py",
-        "tests_engine/test_risk_numeric_adversarial.py",
-        "tools/data_sentinel.py",
-        "tests/test_dormant_feed_health.py"
+        "tests/test_journal.py",
+        "tests/test_journal_acceptance.py"
       ],
       "declared_targets": [
         {
-          "path": "icarus_futures/risk.py",
-          "repo": "reppiks490/Icarus"
+          "path": "tests/test_journal.py",
+          "repo": "reppiks490/icarus-causal-router"
         },
         {
-          "path": "tests_engine/test_risk_numeric_adversarial.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tools/data_sentinel.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests/test_dormant_feed_health.py",
-          "repo": "reppiks490/Icarus-engine"
+          "path": "tests/test_journal_acceptance.py",
+          "repo": "reppiks490/icarus-causal-router"
         }
       ],
       "dependencies": [
-        "pr:reppiks490/Icarus#509",
-        "constraint:no-provider-spend",
-        "constraint:no-live-broker-arming"
+        "pr:reppiks490/Icarus#510@e7cfba770d8958828425af88a18a51d474f8a6d3",
+        "pr:reppiks490/Icarus#511@b34cf015cc14225201f2d021232eaa9028b1869f",
+        "pr:reppiks490/icarus-causal-router#12@9108fe29f974d598cbc8c4a03ed924ca22ba2657",
+        "constraint:no-live-broker-arming",
+        "constraint:no-runtime-restart",
+        "constraint:no-provider-spend"
       ],
       "goal": "Trading-only offline verification and risk-governor numeric fail-closed hardening. Preserve running engine, Codex, main worktree and no live execution.",
       "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-03T12:00:07Z",
-      "latest_summary": "Additional narrow Engine sentinel candidate fixes intentionally excluded Databento roots being mislabeled collection failures, while preserving old caches as STALE (not OK/live) and preserving spend guards. Existing cross-platform evidence path test repaired by POSIX serialization. 31 local tests passed; actual 54-entry canonical manifest replay changed 34 FAILING to 34 STALE, retained 20 OK, zero requests. Draft branch only; risk PR #509 remains under review.",
-      "latest_type": "CLAIM",
+      "last_event_at_utc": "2026-12-03T12:38:35Z",
+      "latest_summary": "Owner requests whole relevant ICARUS Arsenal routing for all continuing trading engineering. Used verified registry/query, Superpowers, local isolated ML/test runtime and Remote Desktop Commander, GitHub native source/CI, coordination bus, and two bounded public synthetic free Nemotron calls (reported cost 0; first truncated). Completed 247 federation tests, 38 subtests, 4 skips; published three new isolated drafts: journal integrity #510 (23 tests), shadow chronology #511 (43 tests), causal-router Windows fixture #12 (50 full tests). Prior two PRs #509 and Engine #299 passed all 10 reported hosted jobs. New exact-head CI running; independent reviews outstanding. No live execution, spending, engine restart, creative work, or merge.",
+      "latest_type": "HANDOFF",
       "model_family": "openai",
-      "phase": "offline-sentinel-qualification",
+      "phase": "arsenal-trading-ci-and-review",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_futures/risk.py",
-        "tests_engine/test_risk_numeric_adversarial.py",
-        "tools/data_sentinel.py",
-        "tests/test_dormant_feed_health.py"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_futures/risk.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_risk_numeric_adversarial.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tools/data_sentinel.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests/test_dormant_feed_health.py",
-          "repo": "reppiks490/Icarus-engine"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "chatgpt-20261203-trading-risk-numeric-qualification",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -456,23 +536,11 @@
       "model_family": "codebuff",
       "phase": "pc-evidence-final",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "coordination/handoffs/2026-12-03-pr485-pc-evidence.md",
-        "coordination/events/2026/12/03/codebuff-20261203-pc-owner-gate/20261203T092300Z-update-audit3-runbook.json"
-      ],
-      "reserved_targets": [
-        {
-          "path": "coordination/handoffs/2026-12-03-pr485-pc-evidence.md",
-          "repo": "reppiks490/icarus-owner-actions"
-        },
-        {
-          "path": "coordination/events/2026/12/03/codebuff-20261203-pc-owner-gate/20261203T092300Z-update-audit3-runbook.json",
-          "repo": "reppiks490/icarus-owner-actions"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codebuff-20261203-pc-owner-gate",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -1773,6 +1841,225 @@
       "status": "active"
     },
     {
+      "actor": "Codex",
+      "branch": "codex/six-firms-icarus-20261203",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/account_connections.py",
+        "icarus_engine/connections-ui.js",
+        "icarus_engine/propfirm-dashboard-status.js",
+        "icarus_engine/propfirm-rules.json",
+        "icarus_engine/server.py",
+        "icarus_engine/mffu_ninjatrader_bridge.py",
+        "integration/mffu-ninjatrader-addon",
+        "docs/integrations/MFFU.md",
+        "coordination/owner_status.json"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/account_connections.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/connections-ui.js",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/propfirm-dashboard-status.js",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/propfirm-rules.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "integration/mffu-ninjatrader-addon",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/integrations/MFFU.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/owner_status.json",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "external:friend-owned-MFFU-account-and-platform-credentials",
+        "external:platform-account-specific-current-rules",
+        "external:live-account-owner-explicit-arm-confirmation"
+      ],
+      "goal": "Implement and qualify six new prop-firm panels excluding Topstep ProjectX: Apex, Lucid Trading, My Funded Futures, GOAT, Tradeify, and Take Profit Trader. Build exact account-status, credential, policy, risk and margin surfaces only where official platform/API access permits; rule violations and unsupported API scopes remain fail-closed.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T16:00:00Z",
+      "latest_summary": "Owner reprioritized MFFU as the first of the six-firm effort and conditionally authorized broker arming only after MFFU is fully integrated, accessible, and verified. Scope is narrowed to MFFU first: supported owner-device credential onboarding through MFFU's supported trading platform, fresh connection/account/position status, exact program-specific rules and size-aware risk controls, dashboard identity/status, and a fail-closed order path that cannot arm until all runtime/account/policy gates pass. Do not collect a friend's credentials in the owner's session or trade an account operated by a different person.",
+      "latest_type": "UPDATE",
+      "model_family": "gpt-6.2",
+      "phase": "mffu-native-bridge-and-account-policy",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261203-six-propfirm-integration",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Codex",
+      "branch": "codex/pepe-native-workroom",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "tests_engine/test_starnet_layout.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "tests_engine/test_starnet_layout.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "candidate-head:bcc7c48e61ba8f53224bbc1f5a8f6d946bd6a8d8",
+        "authentic-worker-event-provider-required",
+        "live-runtime-remains-untouched"
+      ],
+      "goal": "Add focused contract coverage for selecting the sanitized full StarNet export through ICARUS_STARNET_BUILD_EXPORT in the isolated native workroom candidate.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-03T15:57:29Z",
+      "latest_summary": "Source audit confirms Workroom explicitly reports no authenticated worker queue or StarNet run feed; role cards are static and no achievements show without authenticated independent-review receipts. Its only fetch is GET /api/starnet-layout; GET /api/agent is recipe/paste-pack data, not running-agent telemetry. No FreeBuff-specific tool/connector is exposed in this session. Saved full campus file remains unchanged at 81,860 bytes with SHA-256 d81fc1d77b78529b60b6af5c16b8cebb92b607c55dfd03b07816fb99f18a59f2.",
+      "latest_type": "HEARTBEAT",
+      "model_family": "openai",
+      "phase": "worker-feed-source-audit",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261203-starnet-env-export-test",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Buffy (Codebuff)",
+      "branch": "freebuff/vercel-edge",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "app.py",
+        "requirements.txt",
+        "vercel.json",
+        ".vercelignore",
+        ".python-version",
+        "docs/VERCEL.md",
+        "tests_engine/test_vercel_edge.py",
+        "coordination/events/2026/12/03/freebuff-20261203-connectivity-parallel"
+      ],
+      "declared_targets": [
+        {
+          "path": "app.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "requirements.txt",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "vercel.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".vercelignore",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".python-version",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/VERCEL.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_vercel_edge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/events/2026/12/03/freebuff-20261203-connectivity-parallel",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "policy:live-execution-disabled",
+        "constraint:no-live-broker-arming",
+        "constraint:no-unrequested-code-push"
+      ],
+      "goal": "Verify Freebuff can reach the owner's computer and continue non-conflicting ICARUS work in parallel: local runtime reachability, Vercel edge completion, existing Freebuff reliability-branch status, and canonical coordination publication.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T01:34:09Z",
+      "latest_summary": "The requested publication completed. Vercel edge commit bbf26e34 was pushed to origin/freebuff/vercel-edge after explicit staging, a clean secret scan, and 18 passing focused tests. Coordination PR #109 merged at b65acf9. The post-merge bus failure was then repaired in PR #110 at f3d341b by qualifying two cross-repository events and normalizing one invalid UTC timestamp; coordination-fabric runs 47244414577 (Python 3.11/3.12/3.13) and coordination-maintenance 47244414469 both succeeded. Canonical validation is now 477 events, 74 sessions, 32 summaries, valid=true. No Vercel deployment, engine change, live broker arming, or Icarus main merge was performed.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "publication-verified",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "app.py",
+        "requirements.txt",
+        "vercel.json",
+        ".vercelignore",
+        ".python-version",
+        "docs/VERCEL.md",
+        "tests_engine/test_vercel_edge.py",
+        "coordination/events/2026/12/03/freebuff-20261203-connectivity-parallel"
+      ],
+      "reserved_targets": [
+        {
+          "path": "app.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "requirements.txt",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "vercel.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".vercelignore",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".python-version",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/VERCEL.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_vercel_edge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "coordination/events/2026/12/03/freebuff-20261203-connectivity-parallel",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "session_id": "freebuff-20261203-connectivity-parallel",
+      "stale": false,
+      "status": "active"
+    },
+    {
       "actor": "Buffy (Codebuff)",
       "branch": "freebuff/icarus-reliability-audit-and-claim",
       "cooperates_with": [],
@@ -1838,58 +2125,11 @@
       "model_family": "codebuff",
       "phase": "omnivision-stage1-checkpoint",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
-        ".icarus_loop/state.json",
-        "tests_engine/test_omnivision_stage1_capability_profiles.py",
-        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
-        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
-        "docs/icarus-control-plane/HANDOFF_STATE.json",
-        "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
-        "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
-        "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint"
-      ],
-      "reserved_targets": [
-        {
-          "path": "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": ".icarus_loop/state.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_omnivision_stage1_capability_profiles.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/HANDOFF_STATE.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
-          "repo": "reppiks490/icarus-owner-actions"
-        },
-        {
-          "path": "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint",
-          "repo": "reppiks490/icarus-owner-actions"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "freebuff-20261203-omnivision-stage1-checkpoint",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -2347,12 +2587,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 37,
+    "active": 42,
     "collisions": 0,
-    "stale": 34,
+    "stale": 41,
     "terminal": 33
   },
-  "generated_at_utc": "2026-12-03T12:00:53.814092Z",
+  "generated_at_utc": "2026-12-04T01:34:38.381143Z",
   "owner_status": {
     "claude": {
       "active": false,

@@ -470,43 +470,80 @@
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "app.py",
-        "tests_engine/test_vercel_edge.py",
-        "docs/VERCEL.md"
+        "icarus_mobile_gateway/store.py",
+        "icarus_mobile_gateway/server.py",
+        "icarus_mobile_gateway/browser_observer.py",
+        "tests_engine/test_mobile_browser_observer.py",
+        "docs/PRIVATE_BROWSER_OBSERVER.md"
       ],
       "declared_targets": [
         {
-          "path": "app.py",
+          "path": "icarus_mobile_gateway/store.py",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "tests_engine/test_vercel_edge.py",
+          "path": "icarus_mobile_gateway/server.py",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "docs/VERCEL.md",
+          "path": "icarus_mobile_gateway/browser_observer.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mobile_browser_observer.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/PRIVATE_BROWSER_OBSERVER.md",
           "repo": "reppiks490/Icarus"
         }
       ],
       "dependencies": [
-        "pr:reppiks490/Icarus#521@386efd34953f4089a10a264f42f1e64e81e48df4",
-        "github-run:47268857776",
-        "constraint:no-live-broker-arming",
-        "constraint:no-runtime-restart"
+        "pr:reppiks490/Icarus#529",
+        "github-run:47373240738",
+        "constraint:no-runtime-restart",
+        "constraint:no-live-broker-arming"
       ],
       "goal": "Repair Vercel deployment independently of MFFU work with a credential-free preview portal and tests",
       "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-04T04:51:00Z",
-      "latest_summary": "PR #520 merged 721c51f24e65 after 22 successful jobs and one conditional skip; Vercel exact production READY and health 200. PR #521 published cloud hardening, 15 regression failures reproduced then 33 tests passed Windows. CI 47268857776 two jobs success and two running at last check; Vercel combined status rate-limited, not code-build failure. Updated project preview skip command based on last successful SHA, 8 shell assertions passed; API accepted but settings readback omits field, natural deployment validation outstanding. PC disk fell to 0.99 GB then recovered to 3.17 GB after npm cache removal, old unused Puppeteer browser cache 705 MB removed, Delivery Optimization cleanup successful; uv prune/pip purge no further measurable recovery, full uv cache referenced by live process so preserved. RAM 0.62 GB available of 15.75 at last check; active Codex/Freebuff/ChatGPT/ICARUS browser and engine preserved. Supervisor recorded deliberate stop 22:37 CT, another session restarted PID 9880; last supervisor healthy, direct all-asset warmup not verified. No live arming, no private data deletion, no pagefile modification.",
-      "latest_type": "HANDOFF",
+      "last_event_at_utc": "2026-12-04T16:19:50Z",
+      "latest_summary": "Owner requested retry. Two lightweight RDC commands succeeded; at 10:19:28 CT disk free 690413568 bytes (658 MiB), RAM available 990624 KiB (~0.94 GiB), supervisor healthy PID 17916 at 16:19:32Z; not independent HTTP verification. Largest single process working sets Codex 2148 MiB, ChatGPT 967, engine Python 780, Defender 603, terminal 420. Downloaded Blender ZIP 387 MiB and saved ICARUS archive 156 MiB identified, neither removed. Follow-up archive inspection rejected by RDC safety preflight timeout; nothing executed. #529 mobile and restart jobs passed, Linux/Windows still running. No data deletion, runtime modification, or live authority changes.",
+      "latest_type": "UPDATE",
       "model_family": "chatgpt",
-      "phase": "cloud-hardening-resource-recovery",
+      "phase": "remote-access-retry",
       "pr": null,
-      "reclaimable": true,
-      "reserved_paths": [],
-      "reserved_targets": [],
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_mobile_gateway/store.py",
+        "icarus_mobile_gateway/server.py",
+        "icarus_mobile_gateway/browser_observer.py",
+        "tests_engine/test_mobile_browser_observer.py",
+        "docs/PRIVATE_BROWSER_OBSERVER.md"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_mobile_gateway/store.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_mobile_gateway/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_mobile_gateway/browser_observer.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mobile_browser_observer.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/PRIVATE_BROWSER_OBSERVER.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
       "session_id": "chatgpt-20261204-vercel-portal-repair",
-      "stale": true,
+      "stale": false,
       "status": "active"
     },
     {
@@ -629,28 +666,11 @@
       "model_family": "codebuff",
       "phase": "fabric-realization",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_engine/subsystem_realization.py",
-        "icarus_engine/brain.py",
-        ".github/workflows/test.yml"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_engine/subsystem_realization.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_engine/brain.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": ".github/workflows/test.yml",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codebuff-20261204-fabric-realization",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -2708,7 +2728,7 @@
     "stale": 44,
     "terminal": 34
   },
-  "generated_at_utc": "2026-12-04T09:00:40.842044Z",
+  "generated_at_utc": "2026-12-04T16:20:38.002781Z",
   "owner_status": {
     "claude": {
       "active": false,

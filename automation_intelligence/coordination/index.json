@@ -465,6 +465,51 @@
       "status": "active"
     },
     {
+      "actor": "ChatGPT",
+      "branch": "chatgpt/vercel-portal-repair-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "app.py",
+        "tests_engine/test_vercel_edge.py",
+        "docs/VERCEL.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "app.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_vercel_edge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/VERCEL.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#521@386efd34953f4089a10a264f42f1e64e81e48df4",
+        "github-run:47268857776",
+        "constraint:no-live-broker-arming",
+        "constraint:no-runtime-restart"
+      ],
+      "goal": "Repair Vercel deployment independently of MFFU work with a credential-free preview portal and tests",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T04:51:00Z",
+      "latest_summary": "PR #520 merged 721c51f24e65 after 22 successful jobs and one conditional skip; Vercel exact production READY and health 200. PR #521 published cloud hardening, 15 regression failures reproduced then 33 tests passed Windows. CI 47268857776 two jobs success and two running at last check; Vercel combined status rate-limited, not code-build failure. Updated project preview skip command based on last successful SHA, 8 shell assertions passed; API accepted but settings readback omits field, natural deployment validation outstanding. PC disk fell to 0.99 GB then recovered to 3.17 GB after npm cache removal, old unused Puppeteer browser cache 705 MB removed, Delivery Optimization cleanup successful; uv prune/pip purge no further measurable recovery, full uv cache referenced by live process so preserved. RAM 0.62 GB available of 15.75 at last check; active Codex/Freebuff/ChatGPT/ICARUS browser and engine preserved. Supervisor recorded deliberate stop 22:37 CT, another session restarted PID 9880; last supervisor healthy, direct all-asset warmup not verified. No live arming, no private data deletion, no pagefile modification.",
+      "latest_type": "HANDOFF",
+      "model_family": "chatgpt",
+      "phase": "cloud-hardening-resource-recovery",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261204-vercel-portal-repair",
+      "stale": true,
+      "status": "active"
+    },
+    {
       "actor": "Codebuff",
       "branch": "codebuff/peer-heartbeat-20261203",
       "cooperates_with": [],
@@ -540,6 +585,116 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codebuff-20261203-pc-owner-gate",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Codebuff",
+      "branch": "codebuff/fabric-realization-20261204",
+      "cooperates_with": [
+        "codebuff-20261204-federation-index"
+      ],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/subsystem_realization.py",
+        "icarus_engine/brain.py",
+        ".github/workflows/test.yml"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/subsystem_realization.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/brain.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "github:reppiks490/Icarus#523@0fee846b",
+        "github:reppiks490/Icarus#522",
+        "github:reppiks490/icarus-owner-actions#121",
+        "constraint:no-live-broker-arming",
+        "constraint:execution_authorized_false"
+      ],
+      "goal": "Make the realization of all 52 ICARUS brain subsystems explicit and evidence-backed, and enforce the contract in CI without changing execution authority.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T06:36:20Z",
+      "latest_summary": "The whole-fabric realization contract is implemented on Icarus PR #523 (head 0fee846b) and awaiting review. origin/main registers 53 subsystems, not 52: omnigenesis was added by another merge. The pinned baseline and token scan were replaced by one reviewed EVIDENCE manifest plus REGISTRY_ONLY_REASONS: 47 referenced (46 with test evidence, psi without), 6 registry-only (aegis, ascension, helios-prime, infrastructure, janus, prometheus), 0 unexplained. athena/argus/daedalus and supermesh-x were repointed to their real modules after audit; pantheon faculties now point at pantheon/faculties.py. Brain rows, brain UI and summary counts derive from the same audit; CI runs subsystem_realization --check before the engine suite; malformed manifests are drift, not tracebacks. Focused tests pass locally; engine checks were pending at publish time and Vercel is rate-limited by the known 24-hour quota.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "fabric-realization",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_engine/subsystem_realization.py",
+        "icarus_engine/brain.py",
+        ".github/workflows/test.yml"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_engine/subsystem_realization.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/brain.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codebuff-20261204-fabric-realization",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "Codebuff",
+      "branch": "codebuff/restart-safety-hardening-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "docs/agent-handoffs/2026-12-04-restart-safety-hardening.md",
+        "icarus_engine/restart_defaults.py",
+        "icarus_engine/workspace_tools.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "docs/agent-handoffs/2026-12-04-restart-safety-hardening.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/restart_defaults.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/workspace_tools.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "github:reppiks490/Icarus#516@515a3331aaab7fc4149079033a529c35188c0745",
+        "github:reppiks490/Icarus#518@4849dda19f59e69dfb0dd61cbb8408154aa2a0cf",
+        "github:reppiks490/icarus-owner-actions#112@1a8d58e648546fde9941c0c6eccd1d725d24f6bc",
+        "github:reppiks490/Icarus#485@5eed06594c3556f027ecdd5c50b3ec7ad297cd7c"
+      ],
+      "goal": "Document and publish the restart-safety hardening for the PR #485 owner gate so Codex and other workers can review, reproduce and continue it.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T05:04:00Z",
+      "latest_summary": "Supersedes the factual claims in events 20261204T042200Z and 20261204T045800Z about Icarus #518 and main. #518 merged as 4849dda1 at 03:34:05Z; main now carries app.py, requirements.txt and vercel.json and its Vercel deployment succeeded at 04:35:11Z. Icarus #516 is ready for review at head 515a3331; its branch is 7 commits behind main, so its own preview tree still lacks the edge, and the latest Vercel status is a 24-hour build rate limit rather than a build failure. All 12 GitHub Actions checks passed on the code head c748357e; later documentation commits re-run the matrix. Checklist PR #112 merged as 1a8d58e6.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "restart-safety-hardening",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261204-restart-safety-hardening",
       "stale": true,
       "status": "active"
     },
@@ -1949,6 +2104,82 @@
       "status": "active"
     },
     {
+      "actor": "Codex",
+      "branch": "codex/mffu-device-lifecycle-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/runtime.py",
+        "icarus_engine/emulator.py",
+        "icarus_engine/mffu_ninjatrader_bridge.py",
+        "icarus_engine/server.py",
+        "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+        "tests_engine/test_mffu_ninjatrader_bridge.py",
+        "tests_engine/test_mffu_order_lifecycle.py",
+        "tests_engine/test_mffu_strategy_routing.py",
+        "docs/integrations/MFFU.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/runtime.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/emulator.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_order_lifecycle.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_strategy_routing.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/integrations/MFFU.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#513@b852ed32234118f5f4080670132260b87871da06",
+        "pr:reppiks490/Icarus#514@3dd13eca18987844d4ecd494979fa4c2c1fffeb5",
+        "policy:live-broker-arming-disabled",
+        "external:account-owner-device-NinjaTrader-SDK-and-account-E2E",
+        "external:exact-account-program-agreement-and-margin-qualification"
+      ],
+      "goal": "Complete the owner-operated MFFU/NinjaTrader order-lifecycle integration for a later credential setup on the account owner's own dedicated device. Implement order intent submission, cancel/change/flatten lifecycle, acknowledgements and fill reconciliation with fail-closed policy gates. Keep live broker arming disabled until exact plan/rules/margin qualification, NinjaTrader SDK and account-owner end-to-end verification, and explicit owner authorization. Do not receive or store MFFU credentials or facilitate a shared-device/account operation.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T02:59:52.807Z",
+      "latest_summary": "Narrow current work to MFFU only per owner direction. Keep order-route integration fail-closed; add the chat-history reliability requirement and explicitly deferred all-Icarus audit to the MFFU handoff document. Do not work on Pepe StarNet or unrelated subsystem repairs in this phase.",
+      "latest_type": "UPDATE",
+      "model_family": "gpt-6.2",
+      "phase": "mffu-order-lifecycle-integration",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261204-mffu-device-lifecycle",
+      "stale": true,
+      "status": "active"
+    },
+    {
       "actor": "Buffy (Codebuff)",
       "branch": "freebuff/vercel-edge",
       "cooperates_with": [],
@@ -2010,125 +2241,10 @@
       "model_family": "codebuff",
       "phase": "publication-verified",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "app.py",
-        "requirements.txt",
-        "vercel.json",
-        ".vercelignore",
-        ".python-version",
-        "docs/VERCEL.md",
-        "tests_engine/test_vercel_edge.py",
-        "coordination/events/2026/12/03/freebuff-20261203-connectivity-parallel"
-      ],
-      "reserved_targets": [
-        {
-          "path": "app.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "requirements.txt",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "vercel.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": ".vercelignore",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": ".python-version",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/VERCEL.md",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_vercel_edge.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "coordination/events/2026/12/03/freebuff-20261203-connectivity-parallel",
-          "repo": "reppiks490/icarus-owner-actions"
-        }
-      ],
-      "session_id": "freebuff-20261203-connectivity-parallel",
-      "stale": false,
-      "status": "active"
-    },
-    {
-      "actor": "Buffy (Codebuff)",
-      "branch": "freebuff/icarus-reliability-audit-and-claim",
-      "cooperates_with": [],
-      "coordination_mode": "independent",
-      "declared_paths": [
-        "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
-        ".icarus_loop/state.json",
-        "tests_engine/test_omnivision_stage1_capability_profiles.py",
-        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
-        "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
-        "docs/icarus-control-plane/HANDOFF_STATE.json",
-        "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
-        "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
-        "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint"
-      ],
-      "declared_targets": [
-        {
-          "path": "docs/audits/2026-09-24-omnivision-v2-stage1-trust-substrate-audit.md",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": ".icarus_loop/state.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_omnivision_stage1_capability_profiles.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.md",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/GAP_AND_GOAL_REGISTRY.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/HANDOFF_STATE.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus-control-plane/INTEGRATION_MANIFEST.json",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "coordination/sessions/freebuff-20261203-omnivision-stage1-checkpoint.json",
-          "repo": "reppiks490/icarus-owner-actions"
-        },
-        {
-          "path": "coordination/events/2026/12/03/freebuff-20261203-omnivision-stage1-checkpoint",
-          "repo": "reppiks490/icarus-owner-actions"
-        }
-      ],
-      "dependencies": [
-        "policy:live-execution-disabled",
-        "constraint:no-live-broker-arming"
-      ],
-      "goal": "Execute the OMNIVISION v2 Stage 1 extreme audit and durable checkpoint: synthetic capability profiles, 18 trust lanes, boundary security scan, full local verification, Python 3.10-3.13 matrix, performance guard, independent review, GO/NO-GO verdict, audit document, and .icarus_loop state.",
-      "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-03T10:08:51Z",
-      "latest_summary": "Claim the remaining repo-addressable Task 9 scope: add synthetic Stage 1 capability-profile tests, audit all 18 trust lanes and execution boundaries, run full local verification and the Python 3.10-3.13 matrix, record measured performance guard data, produce the Stage 1 audit/checkpoint, and update the control-plane status only to the verdict the evidence supports. No provider collection, code-path mutation for execution, merge, deployment, or execution-authority change.",
-      "latest_type": "CLAIM",
-      "model_family": "codebuff",
-      "phase": "omnivision-stage1-checkpoint",
-      "pr": null,
       "reclaimable": true,
       "reserved_paths": [],
       "reserved_targets": [],
-      "session_id": "freebuff-20261203-omnivision-stage1-checkpoint",
+      "session_id": "freebuff-20261203-connectivity-parallel",
       "stale": true,
       "status": "active"
     },
@@ -2587,12 +2703,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 42,
+    "active": 45,
     "collisions": 0,
-    "stale": 41,
-    "terminal": 33
+    "stale": 44,
+    "terminal": 34
   },
-  "generated_at_utc": "2026-12-04T01:34:38.381143Z",
+  "generated_at_utc": "2026-12-04T09:00:40.842044Z",
   "owner_status": {
     "claude": {
       "active": false,
@@ -3449,6 +3565,34 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codex-20261203-pepe-native-workroom",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "Buffy (Codebuff)",
+      "branch": "freebuff/icarus-reliability-audit-and-claim",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "policy:live-execution-disabled",
+        "constraint:no-live-broker-arming",
+        "constraint:no-provider-collection",
+        "constraint:no-merge-or-deploy"
+      ],
+      "goal": "Execute the OMNIVISION v2 Stage 1 extreme audit and durable checkpoint: synthetic capability profiles, 18 trust lanes, boundary security scan, full local verification, Python 3.10-3.13 matrix, performance guard, independent review, GO/NO-GO verdict, audit document, and .icarus_loop state.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T02:46:41Z",
+      "latest_summary": "Completed the OMNIVISION v2 Stage 1 trust-substrate audit and durable checkpoint with verdict GO_STAGE2_PLAN. Added nine synthetic capability-profile tests and a table-driven ISO-8601 compatibility test module; repaired the CI matrix (declared bridge/ml extras, Python 3.13 exception-type compatibility, Python 3.10 ISO parsing, a single full-suite run with --durations=20 under a 30-minute bound). Audited all 18 trust lanes and execution boundaries, wrote the audit and .icarus_loop/state.json, and pinned the S1-CAP-003 knowledge-time leak with an executable validity-time-only as_of test. Both final matrix runs passed all four Python versions; the last was 47250869927 at 8e75a807. No provider collection, merge, deployment, live broker arming, or execution-authority change.",
+      "latest_type": "COMPLETE",
+      "model_family": "codebuff",
+      "phase": "omnivision-stage1-checkpoint",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "freebuff-20261203-omnivision-stage1-checkpoint",
       "stale": false,
       "status": "complete"
     },

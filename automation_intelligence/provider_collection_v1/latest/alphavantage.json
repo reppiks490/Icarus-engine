@@ -12,7 +12,7 @@
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-05T01:18:41.589891+00:00",
+  "completed_at_utc": "2026-12-05T09:45:02.360484+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
@@ -21,39 +21,44 @@
       "archive_status": [
         "ENCRYPTED_AES256_GCM"
       ],
-      "blocked": [
-        {
-          "asset_specific": false,
-          "failure_code": "403",
-          "operation": "alphavantage:get:TIME_SERIES_INTRADAY"
-        },
-        {
-          "asset_specific": false,
-          "failure_code": "403",
-          "operation": "alphavantage:get:NEWS_SENTIMENT"
-        },
-        {
-          "asset_specific": false,
-          "failure_code": "403",
-          "operation": "alphavantage:get:OVERVIEW"
-        }
-      ],
-      "collected_pages": 2,
-      "collected_rows": 1,
+      "blocked": [],
+      "collected_pages": 5,
+      "collected_rows": 165,
       "credential_present": true,
       "endpoint_count": 28,
       "requests": 5,
-      "research_features": [],
+      "research_features": [
+        {
+          "features": {
+            "close": {
+              "maximum": 779.09,
+              "mean": 757.5234999999997,
+              "minimum": 689.81,
+              "samples": 100,
+              "standard_deviation": 17.1985044916702
+            },
+            "volume": {
+              "maximum": 151413318.0,
+              "mean": 47206241.29,
+              "minimum": 18685018.0,
+              "samples": 100,
+              "standard_deviation": 18777645.097473796
+            }
+          },
+          "operation": "alphavantage:get:TIME_SERIES_DAILY"
+        }
+      ],
       "status": "COLLECTED_PARTIAL",
       "substantive_work_performed": true,
       "verified_operations": [
-        "alphavantage:get:GLOBAL_QUOTE"
+        "alphavantage:get:CONGRESS_TRADES",
+        "alphavantage:get:TIME_SERIES_DAILY"
       ]
     }
   },
   "raw_payloads_public": false,
   "requests": 5,
-  "run_id": "supplemental-47460352677-alphavantage",
+  "run_id": "supplemental-47505735543-alphavantage",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-05T01:17:49.378154+00:00"
+  "started_at_utc": "2026-12-05T09:44:09.995177+00:00"
 }

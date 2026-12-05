@@ -466,84 +466,115 @@
     },
     {
       "actor": "ChatGPT",
-      "branch": "chatgpt/vercel-portal-repair-20261204",
+      "branch": "chatgpt/mffu-durable-readback-20261204",
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "icarus_mobile_gateway/store.py",
-        "icarus_mobile_gateway/server.py",
-        "icarus_mobile_gateway/browser_observer.py",
-        "tests_engine/test_mobile_browser_observer.py",
-        "docs/PRIVATE_BROWSER_OBSERVER.md"
+        "icarus_engine/mffu_receipt_audit.py",
+        "tests_engine/test_mffu_receipt_audit.py",
+        ".github/workflows/mffu-receipt-audit.yml"
       ],
       "declared_targets": [
         {
-          "path": "icarus_mobile_gateway/store.py",
+          "path": "icarus_engine/mffu_receipt_audit.py",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "icarus_mobile_gateway/server.py",
+          "path": "tests_engine/test_mffu_receipt_audit.py",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "icarus_mobile_gateway/browser_observer.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_mobile_browser_observer.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/PRIVATE_BROWSER_OBSERVER.md",
+          "path": ".github/workflows/mffu-receipt-audit.yml",
           "repo": "reppiks490/Icarus"
         }
       ],
       "dependencies": [
-        "pr:reppiks490/Icarus#529",
-        "github-run:47373240738",
-        "constraint:no-runtime-restart",
+        "pr:reppiks490/Icarus#530@d9ee61e08cb11da463654e509b654d72cc95c7ea",
         "constraint:no-live-broker-arming"
       ],
-      "goal": "Repair Vercel deployment independently of MFFU work with a credential-free preview portal and tests",
+      "goal": "Continue Codex MFFU implementation without changing existing local worktree or enabling order execution; durable account-scoped readback, duplicate conflict detection and tests.",
       "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-04T16:19:50Z",
-      "latest_summary": "Owner requested retry. Two lightweight RDC commands succeeded; at 10:19:28 CT disk free 690413568 bytes (658 MiB), RAM available 990624 KiB (~0.94 GiB), supervisor healthy PID 17916 at 16:19:32Z; not independent HTTP verification. Largest single process working sets Codex 2148 MiB, ChatGPT 967, engine Python 780, Defender 603, terminal 420. Downloaded Blender ZIP 387 MiB and saved ICARUS archive 156 MiB identified, neither removed. Follow-up archive inspection rejected by RDC safety preflight timeout; nothing executed. #529 mobile and restart jobs passed, Linux/Windows still running. No data deletion, runtime modification, or live authority changes.",
-      "latest_type": "UPDATE",
-      "model_family": "chatgpt",
-      "phase": "remote-access-retry",
+      "last_event_at_utc": "2026-12-04T21:03:00.536Z",
+      "latest_summary": "Owner requests cooperation with two running Codex sessions. Read-only local inspection found preview-fix worktrees e35ebcc and 4a55350, both unpublished, overlapping UI/AddOn repair. Avoid all their paths; isolated additive offline receipt audit from fully green #530 head. No local mutations, no order transport, no live arming.",
+      "latest_type": "CLAIM",
+      "model_family": "gpt-6.2",
+      "phase": "parallel-codex-receipt-audit",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_mobile_gateway/store.py",
-        "icarus_mobile_gateway/server.py",
-        "icarus_mobile_gateway/browser_observer.py",
-        "tests_engine/test_mobile_browser_observer.py",
-        "docs/PRIVATE_BROWSER_OBSERVER.md"
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261204-mffu-lifecycle-continuation",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "ChatGPT",
+      "branch": "chatgpt/vercel-portal-repair-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "Install-ICARUS.cmd",
+        "Start-ICARUS.cmd",
+        "Start-All-35.cmd",
+        "Verify-ICARUS.cmd",
+        "independent-windows/setup.py",
+        "independent-windows/test_setup.py",
+        "README-INDEPENDENT-WINDOWS.txt",
+        ".github/workflows/independent-windows-distribution.yml"
       ],
-      "reserved_targets": [
+      "declared_targets": [
         {
-          "path": "icarus_mobile_gateway/store.py",
+          "path": "Install-ICARUS.cmd",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "icarus_mobile_gateway/server.py",
+          "path": "Start-ICARUS.cmd",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "icarus_mobile_gateway/browser_observer.py",
+          "path": "Start-All-35.cmd",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "tests_engine/test_mobile_browser_observer.py",
+          "path": "Verify-ICARUS.cmd",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "docs/PRIVATE_BROWSER_OBSERVER.md",
+          "path": "independent-windows/setup.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "independent-windows/test_setup.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "README-INDEPENDENT-WINDOWS.txt",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": ".github/workflows/independent-windows-distribution.yml",
           "repo": "reppiks490/Icarus"
         }
       ],
+      "dependencies": [
+        "constraint:no-mffu",
+        "constraint:no-live-broker-arming",
+        "github-run:47396989467",
+        "github-run:47396989219"
+      ],
+      "goal": "Repair Vercel deployment independently of MFFU work with a credential-free preview portal and tests",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T18:24:00Z",
+      "latest_summary": "Published full original-source archive branch distribution/independent-windows-paper-20261204 exact head 332c261801b9edb5f4088f17fb4b1c60a9aa6690 based on documented paper runtime a21507b8b9bb46ec418a0a9b89fae448fb3eae96. Compare shows only 8 added installer/test/readme/workflow files, no existing original code modified. Local owner token grants existing input/chart/preset editing. Fresh private workspace; no broker bridge, MFFU integration, credentials or private journals transferred. Initial 6 assets with 35 option. Windows contract CI 47396989467 and existing tests 47396989219 started; no actual recipient install or visual comparison yet. Full source archive via exact GitHub commit; Python dependency wheels fetched on install. No PC changes.",
+      "latest_type": "HANDOFF",
+      "model_family": "chatgpt",
+      "phase": "independent-paper-source-distribution",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "chatgpt-20261204-vercel-portal-repair",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -2200,6 +2231,43 @@
       "status": "active"
     },
     {
+      "actor": "Codex",
+      "branch": "codex/mffu-device-lifecycle-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/mffu_ninjatrader_bridge.py",
+        "tests_engine/test_mffu_ninjatrader_bridge.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "review:independent-code-review-20261204-medium"
+      ],
+      "goal": "Advance MFFU PR #517 toward account-owner trading readiness with execution disabled until all source, lifecycle, control, reconciliation, SDK and owner Simulation gates are verified.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T16:39:46Z",
+      "latest_summary": "Independent code review found that a rejected non-Simulation snapshot leaves the last Simulation snapshot/session visible until heartbeat expiry (up to five seconds). Invalidate the session immediately before rejecting a Live/unknown account mode and test clearing of snapshot, token, commands, and lifecycle projection.",
+      "latest_type": "UPDATE",
+      "model_family": "openai",
+      "phase": "independent-review-fix",
+      "pr": 517,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261204-mffu-owner-readiness",
+      "stale": true,
+      "status": "active"
+    },
+    {
       "actor": "Buffy (Codebuff)",
       "branch": "freebuff/vercel-edge",
       "cooperates_with": [],
@@ -2723,12 +2791,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 45,
+    "active": 47,
     "collisions": 0,
-    "stale": 44,
-    "terminal": 34
+    "stale": 47,
+    "terminal": 35
   },
-  "generated_at_utc": "2026-12-04T16:20:38.002781Z",
+  "generated_at_utc": "2026-12-05T17:29:07.314324Z",
   "owner_status": {
     "claude": {
       "active": false,
@@ -3167,6 +3235,31 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codebuff-20261203-orbital-command-design",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "Buffy (Codebuff)",
+      "branch": "codebuff/repair-mffu-targets-20261205",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "constraint:no-validator-weakening"
+      ],
+      "goal": "Unblock the owner-actions coordination gate without weakening the validator: qualify the one live event whose two-repo declaration carries unqualified paths, and record why the two 2026-10-16 terminal orphan events need no edit.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-05T17:08:20Z",
+      "latest_summary": "The MFFU PLAN now carries the three repo-qualified Icarus targets its sibling events already implied, so validate and compile pass on the branch without any validator change. Local validate reported 537 events before this receipt (538 after), 81 sessions, 33 summaries; the contract matrix is green on 3.11, 3.12 and 3.13 in run 47545998384. The 2026-10-16 atlas-data-health-accuracy pair stays untouched and accepted under the 58c37e2 terminal-receipt orphan rule. Reservations released.",
+      "latest_type": "COMPLETE",
+      "model_family": "codebuff",
+      "phase": "coordination-record-repair",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261205-bus-target-repair",
       "stale": false,
       "status": "complete"
     },

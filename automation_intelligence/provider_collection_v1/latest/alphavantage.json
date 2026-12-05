@@ -3,16 +3,16 @@
     "asset_datasets_collected": 0,
     "asset_templates": 0,
     "assets": 0,
-    "collected_operations": 10,
+    "collected_operations": 12,
     "denied_operations": 3,
     "operations": 28,
-    "pending_pages": 15,
+    "pending_pages": 13,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 0
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-04T18:18:57.142507+00:00",
+  "completed_at_utc": "2026-12-05T01:18:41.589891+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
@@ -21,69 +21,39 @@
       "archive_status": [
         "ENCRYPTED_AES256_GCM"
       ],
-      "blocked": [],
-      "collected_pages": 5,
-      "collected_rows": 7451,
+      "blocked": [
+        {
+          "asset_specific": false,
+          "failure_code": "403",
+          "operation": "alphavantage:get:TIME_SERIES_INTRADAY"
+        },
+        {
+          "asset_specific": false,
+          "failure_code": "403",
+          "operation": "alphavantage:get:NEWS_SENTIMENT"
+        },
+        {
+          "asset_specific": false,
+          "failure_code": "403",
+          "operation": "alphavantage:get:OVERVIEW"
+        }
+      ],
+      "collected_pages": 2,
+      "collected_rows": 1,
       "credential_present": true,
       "endpoint_count": 28,
       "requests": 5,
-      "research_features": [
-        {
-          "features": {
-            "close": {
-              "maximum": 1.1679,
-              "mean": 1.1331360000000004,
-              "minimum": 1.0817,
-              "samples": 100,
-              "standard_deviation": 0.023631083428399986
-            }
-          },
-          "operation": "alphavantage:get:FX_DAILY"
-        },
-        {
-          "features": {
-            "close": {
-              "maximum": 124720.09,
-              "mean": 22667.59720458347,
-              "minimum": 0.05,
-              "samples": 5985,
-              "standard_deviation": 31307.73364001529
-            },
-            "volume": {
-              "maximum": 212195781011.71082,
-              "mean": 21112363295.041332,
-              "minimum": 0.0,
-              "samples": 5985,
-              "standard_deviation": 35022113916.06594
-            }
-          },
-          "operation": "alphavantage:get:DIGITAL_CURRENCY_DAILY"
-        },
-        {
-          "features": {
-            "value": {
-              "maximum": 337.511,
-              "mean": 92.93812673992672,
-              "minimum": 9.7,
-              "samples": 1365,
-              "standard_deviation": 91.66940979133844
-            }
-          },
-          "operation": "alphavantage:get:CPI"
-        }
-      ],
+      "research_features": [],
       "status": "COLLECTED_PARTIAL",
       "substantive_work_performed": true,
       "verified_operations": [
-        "alphavantage:get:CPI",
-        "alphavantage:get:DIGITAL_CURRENCY_DAILY",
-        "alphavantage:get:FX_DAILY"
+        "alphavantage:get:GLOBAL_QUOTE"
       ]
     }
   },
   "raw_payloads_public": false,
   "requests": 5,
-  "run_id": "supplemental-47396189533-alphavantage",
+  "run_id": "supplemental-47460352677-alphavantage",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-04T18:18:04.551778+00:00"
+  "started_at_utc": "2026-12-05T01:17:49.378154+00:00"
 }

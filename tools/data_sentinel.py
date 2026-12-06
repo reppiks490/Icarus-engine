@@ -109,7 +109,12 @@ def providers(root: Path, now: datetime) -> list[dict]:
     dedicated = fabric.get("providers") or {}
     dedicated_age = _receipt_age_h(fabric.get("generated_at"), now)
     dedicated_fresh = dedicated_age is not None and 0 <= dedicated_age <= WORKFLOWS["external-data-fabric.yml"]
-    for path in sorted((root / AI / "provider_collection_v1" / "latest").glob("*.json")):
+    latest = root / AI / "provider_collection_v1" / "latest"
+    paths = sorted(latest.glob("*.json")) if latest.is_dir() else []
+    if not paths:
+        out.append(dict(source="provider:receipts", verdict="UNKNOWN",
+                        why="no provider receipts present", rows=0, age_h=None))
+    for path in paths:
         d = _load(path) or {}
         name = path.stem
         p = (d.get("providers") or {}).get(name, {})
@@ -149,9 +154,16 @@ def providers(root: Path, now: datetime) -> list[dict]:
 
 
 def cl_feeds(root: Path, now: datetime) -> list[dict]:
-    d = _load(root / AI / "cl_lab" / "feeds_manifest.json") or {}
+    d = _load(root / AI / "cl_lab" / "feeds_manifest.json")
+    if d is None:
+        return [dict(source="feed:manifest", verdict="UNKNOWN",
+                     why="feeds manifest missing or unreadable", rows=0, age_h=None)]
+    feeds = d.get("feeds") or {}
+    if not feeds:
+        return [dict(source="feed:manifest", verdict="UNKNOWN",
+                     why="feeds manifest declares no feeds", rows=0, age_h=None)]
     out = []
-    for name, f in sorted((d.get("feeds") or {}).items()):
+    for name, f in sorted(feeds.items()):
         integ = f.get("integrity") or {}
         ok = f.get("status") == "ok"
         out.append(dict(source=f"feed:{name}", verdict="OK" if ok else "FAILING",
@@ -163,20 +175,33 @@ def cl_feeds(root: Path, now: datetime) -> list[dict]:
 
 def manifests(root: Path, now: datetime) -> list[dict]:
     out = []
-    sec = _load(root / AI / "cl_lab" / "sec_edgar_manifest.json") or {}
-    out.append(dict(source="sec_edgar", verdict="BLOCKED" if sec.get("error") else "OK",
-                    why=(sec.get("error") or f"{sec.get('filing_rows', 0)} filings")[:200],
-                    rows=sec.get("filing_rows", 0), age_h=_age_h(sec.get("generated_at"), now)))
-    ev = _load(root / AI / "cl_lab" / "economic_events_manifest.json") or {}
-    out.append(dict(source="economic_events", verdict="OK" if ev.get("current_events") else "DEGRADED",
-                    why=f"{ev.get('current_events', 0)} events, {ev.get('high_impact_current', 0)} high impact",
-                    rows=ev.get("current_events", 0), age_h=_age_h(ev.get("generated_at"), now)))
-    fred = _load(root / AI / "cl_lab" / "fred_alfred_manifest.json") or {}
-    series = fred.get("series") or {}
-    bad = [k for k, v in series.items() if v.get("status") != "ok"]
-    out.append(dict(source="fred_alfred", verdict="DEGRADED" if bad else ("OK" if series else "BLOCKED"),
-                    why=f"{len(series) - len(bad)}/{len(series)} series ok" + (f"; failing {bad[:5]}" if bad else ""),
-                    rows=sum(v.get("rows", 0) for v in series.values()), age_h=_age_h(fred.get("generated_at"), now)))
+    sec = _load(root / AI / "cl_lab" / "sec_edgar_manifest.json")
+    if sec is None:
+        out.append(dict(source="sec_edgar", verdict="UNKNOWN",
+                        why="SEC manifest missing or unreadable", rows=0, age_h=None))
+    else:
+        out.append(dict(source="sec_edgar", verdict="BLOCKED" if sec.get("error") else "OK",
+                        why=(sec.get("error") or f"{sec.get('filing_rows', 0)} filings")[:200],
+                        rows=sec.get("filing_rows", 0), age_h=_age_h(sec.get("generated_at"), now)))
+    ev = _load(root / AI / "cl_lab" / "economic_events_manifest.json")
+    if ev is None:
+        out.append(dict(source="economic_events", verdict="UNKNOWN",
+                        why="economic-events manifest missing or unreadable", rows=0, age_h=None))
+    else:
+        out.append(dict(source="economic_events", verdict="OK" if ev.get("current_events") else "DEGRADED",
+                        why=f"{ev.get('current_events', 0)} events, {ev.get('high_impact_current', 0)} high impact",
+                        rows=ev.get("current_events", 0), age_h=_age_h(ev.get("generated_at"), now)))
+    fred = _load(root / AI / "cl_lab" / "fred_alfred_manifest.json")
+    if fred is None:
+        out.append(dict(source="fred_alfred", verdict="UNKNOWN",
+                        why="FRED manifest missing or unreadable", rows=0, age_h=None))
+    else:
+        series = fred.get("series") or {}
+        bad = [k for k, v in series.items() if v.get("status") != "ok"]
+        out.append(dict(source="fred_alfred", verdict="DEGRADED" if bad else ("OK" if series else "BLOCKED"),
+                        why=f"{len(series) - len(bad)}/{len(series)} series ok" + (f"; failing {bad[:5]}" if bad else ""),
+                        rows=sum(v.get("rows", 0) for v in series.values()),
+                        age_h=_age_h(fred.get("generated_at"), now)))
     return out
 
 
@@ -211,7 +236,8 @@ def research(root: Path) -> dict:
 
 def workflows(repo: str | None, token: str | None, now: datetime) -> list[dict]:
     if not (repo and token):
-        return []
+        return [dict(source="workflow:health", verdict="UNKNOWN",
+                     why="workflow health not checked: no repository/token")]
     out = []
     for wf, stale_h in WORKFLOWS.items():
         url = f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=5"

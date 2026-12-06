@@ -2,6 +2,7 @@ from pathlib import Path
 
 from icarus_engine.federation_watch_policy import (
     cron_runs_per_day,
+    crons_from_text,
     load_policy,
     scheduled_runs_per_day,
     workflow_crons,
@@ -88,6 +89,25 @@ def test_weekly_cron_marks_delivery_unknown_not_ungated(tmp_path):
     assert row["cadence_unknown"] is True
     assert row["delivery_floor_24h"] is None
     assert "UNKNOWN" in row["source"]
+
+
+def test_live_icarus_schedule_block_derives_four_runs_and_floor_two():
+    # Verbatim `schedule:` block read live from
+    # reppiks490/Icarus@main:.github/workflows/live-engine-federation-gate.yml
+    # on 2026-12-06. Keep it byte-identical to what the live read returned.
+    block = (Path(__file__).parent / "fixtures/live_engine_federation_gate_schedule.txt").read_text(
+        encoding="utf-8")
+    assert crons_from_text(block) == ["17 */6 * * *"]
+    assert cron_runs_per_day("17 */6 * * *") == 4
+
+    policy = load_policy(ROOT, remote_texts={"canonical_gate": block})
+    row = policy["delivery"]["canonical_gate"]
+    assert row["schedule_derivation"] == "remote"
+    assert row["schedule_fallback_reason"] is None
+    assert row["cadence_unknown"] is False
+    assert row["expected_runs_24h"] == 4
+    assert row["delivery_floor_24h"] == 2
+    assert "reppiks490/Icarus@main" in row["source"]
 
 
 def test_workflow_crons_and_derivation_are_read_from_the_named_file():

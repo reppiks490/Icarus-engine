@@ -1,0 +1,29 @@
+{
+  "at_utc": "2026-12-06T00:00:00Z",
+  "category": "REPAIR",
+  "created_by": "Buffy",
+  "event_id": "20261206T000000Z-cl-fail-closed-watch-305-302",
+  "evidence": [
+    "New regression tests fail against the pre-change main code in a separate git-archive worktree and pass with this changeset.",
+    "cl_lab/watch.py now consumes icarus_engine/federation_watch_policy.py and returns UNKNOWN/RED for missing, stale, future, naive, and below-floor inputs.",
+    "sync_issue() closes the federation health issue only on GREEN with no reasons; UNKNOWN and partial verdicts remain open.",
+    "tools/check_mcp_event_contract.py exits nonzero without a comparison base and treats tools/, cl_lab/, and .github/workflows/ as critical.",
+    "tools/data_sentinel.py reports missing SEC/economic/FRED manifests, feed manifests, provider receipts, and unchecked workflows as UNKNOWN rather than OK.",
+    "No execution, trading, promotion, or production decision authority is granted; no issue was closed or commented on."
+  ],
+  "execution_authorized": false,
+  "origin": "fix/cl-fail-closed-verdicts",
+  "paths": [
+    "icarus_engine/federation_watch_policy.py",
+    "cl_lab/watch.py",
+    "tools/check_mcp_event_contract.py",
+    "tools/data_sentinel.py"
+  ],
+  "production_decision_authorized": false,
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "HIGH",
+  "source": "FLOW_AUTOMATION",
+  "status": "IMPLEMENTED",
+  "summary": "Fail-closed federation monitoring: a shared freshness/delivery policy table now drives cl_lab.watch, stale or missing successes and below-floor scheduled delivery cannot be GREEN, issue closure requires fully-evidenced GREEN, provenance gating fails without a base and covers tools/cl_lab/workflows, and data_sentinel no longer renders absent inputs as OK.",
+  "surface": "System Intelligence / Federation health and provenance gates"
+}

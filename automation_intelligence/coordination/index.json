@@ -750,6 +750,101 @@
       "status": "active"
     },
     {
+      "actor": "Codebuff",
+      "branch": "codebuff/source-integrity-20261204",
+      "cooperates_with": [
+        "codebuff-20261204-fabric-realization",
+        "codebuff-20261204-federation-index",
+        "codebuff-20261204-restart-safety-hardening"
+      ],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "docs/agent-handoffs/2026-12-04-source-integrity-handoff.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "docs/agent-handoffs/2026-12-04-source-integrity-handoff.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "constraint:no-live-broker-arming",
+        "constraint:execution_authorized_false"
+      ],
+      "goal": "Make the soundness of every ICARUS source line explicit, evidence-backed and CI-enforced across all seven packages, the tooling and both test suites, without changing execution authority.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T17:35:00Z",
+      "latest_summary": "Head 6ae69e7e at this update: rebased onto main 18ba53a4, re-verified, handoff corrected. The coordinating process rebased the branch while the handoff was being written and moved this worktree to the new tip. Content survived exactly: git diff between the pre-rebase head and the new head is empty for every path this session touched. On the new head dd56635f I re-ran the gate (CONFORMANT, 0 errors, 98 warnings, 735 files, javascript ok, 2 vendored findings suppressed) and the 16-file suite (326 passed, 1 skipped in 55.26s), then corrected three claims in the handoff that only became false with the rebase. Every commit after it is documentation only; git diff 6ae69e7e..ab230cb4 over Python, JavaScript, YAML and JSON prints nothing.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "source-integrity",
+      "pr": 525,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261204-source-integrity",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Codebuff",
+      "branch": "codebuff/utf8-io-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/source_text_io.py",
+        "tests_engine/test_source_text_encoding.py",
+        "tests_engine/test_external_execution_archive_audit.py",
+        "icarus_engine/trainers/artifact.py",
+        "studies/2026-09-27-slot01/posthoc_newey_west.py",
+        "studies/2026-09-27-slot01/run_study.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/source_text_io.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_source_text_encoding.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_external_execution_archive_audit.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/trainers/artifact.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "studies/2026-09-27-slot01/posthoc_newey_west.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "studies/2026-09-27-slot01/run_study.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#524@7ac423aa",
+        "constraint:execution_authorized_false"
+      ],
+      "goal": "Eliminate locale-dependent text I/O across every non-reserved production package and enforce the invariant with a fail-closed AST test.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T08:44:53Z",
+      "latest_summary": "PR #524 final head 7ac423aa has 19/19 code checks passing. The gate is 73 cases; the tree scan is 0 across all declared roots including studies/; and the raw-data admission matrix now executes 268 tests including all 11 archive-audit tests instead of only importing them. Final scanner work added control-flow joins, function binding at definition points, dict-alias mutation invalidation, narrowed mutation policy, explicit Path reassignment handling, and fail-closed empty roots. Only Vercel remains red due account-level build rate limiting.",
+      "latest_type": "UPDATE",
+      "model_family": "codebuff",
+      "phase": "final-ci-green",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261204-utf8-io",
+      "stale": true,
+      "status": "active"
+    },
+    {
       "actor": "ChatGPT / Codex",
       "branch": "codex/a200-probe-provider-scope-20261016",
       "cooperates_with": [],
@@ -2791,12 +2886,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 47,
+    "active": 49,
     "collisions": 0,
-    "stale": 47,
-    "terminal": 35
+    "stale": 49,
+    "terminal": 36
   },
-  "generated_at_utc": "2026-12-06T13:35:23.936875Z",
+  "generated_at_utc": "2026-12-06T21:29:17.465604Z",
   "owner_status": {
     "claude": {
       "active": false,
@@ -3235,6 +3330,34 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codebuff-20261203-orbital-command-design",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "Freebuff",
+      "branch": "codebuff/federation-index-20261204",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "pr:reppiks490/Icarus#522@534910903e1ff4d71c150f6f4275fcf833874907",
+        "pr:reppiks490/icarus-owner-actions#120",
+        "policy:no-live-broker-arming",
+        "policy:execution-authorized-false"
+      ],
+      "goal": "Implement and verify one deterministic, fail-closed capability index for the entire ICARUS federation: local engine, mobile gateway, hosted edge, paper bridge, 32-root asset graph, and declared satellite mesh. Enforce cross-surface read-only, upstream-parity, authority-monotonicity and import-isolation invariants without touching reserved paths or granting execution authority.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-04T05:57:06Z",
+      "latest_summary": "Published the deterministic federation capability index on Icarus PR #522. It composes the 32-root asset graph with six transport surfaces (engine, mobile gateway server, mobile gateway upstream contract, hosted edge, paper bridge, bridge MCP) and the declared six-node/five-lane mesh. Twenty-three fail-closed invariants pin route/tool/repository/ceiling/endpoint inventories, require every protected gateway route to sit after session validation, verify webhook and pairing secrets as AST calls, and reject literal True execution authority or broker imports in transport planes. The main tests workflow now runs the gate.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "verified-transport-asset-mesh-contract",
+      "pr": "reppiks490/Icarus#522@534910903e1ff4d71c150f6f4275fcf833874907",
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codebuff-20261204-federation-index",
       "stale": false,
       "status": "complete"
     },

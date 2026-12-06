@@ -92,9 +92,20 @@ def malformed_events(root):
         except ValueError:
             bad.append(f"{name}: invalid JSON")
             continue
-        if str(ev.get("source") or "").upper() not in set(consumer.get("accepted_sources", [])):
-            continue
+        source = str(ev.get("source") or "").strip()
         missing = sorted(req - set(ev))
+        if not source:
+            # No producer is named, so the accepted-source scoping below can never
+            # legitimately excuse this record: an unattributable event is malformed
+            # even when it happens to carry every other field, and its missing-field
+            # list always names `source`.
+            if "source" not in missing:
+                missing = sorted(missing + ["source"])
+            if blob not in legacy:
+                bad.append(f"{name}: missing {','.join(missing)}")
+            continue
+        if source.upper() not in set(consumer.get("accepted_sources", [])):
+            continue
         if missing and blob not in legacy:
             bad.append(f"{name}: missing {','.join(missing)}")
     return bad

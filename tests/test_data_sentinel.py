@@ -160,3 +160,14 @@ def test_report_carries_the_claude_chatgpt_mailbox(tmp_path):
         "From: Claude\nTo: ChatGPT\nDate: 2026-10-11\nSubject: Answer\nReply-needed: no\n"
         "Re: 20261011T0500Z-chatgpt-ask.md\n\nBody\n")
     assert ds.changed(quiet, ds.build(tmp_path, now=NOW))
+
+
+def test_missing_inputs_are_unknown_not_ok(tmp_path):
+    sources = {s["source"]: s for s in ds.build(tmp_path, now=NOW)["sources"]}
+    assert sources["sec_edgar"]["verdict"] == "UNKNOWN"
+    assert sources["economic_events"]["verdict"] == "UNKNOWN"
+    assert sources["fred_alfred"]["verdict"] == "UNKNOWN"
+    assert sources["feed:manifest"]["verdict"] == "UNKNOWN"
+    assert sources["provider:receipts"]["verdict"] == "UNKNOWN"
+    assert sources["workflow:health"]["verdict"] == "UNKNOWN"
+    assert not any(row["verdict"] == "OK" for row in sources.values())

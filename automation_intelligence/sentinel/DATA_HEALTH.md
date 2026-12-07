@@ -1,6 +1,6 @@
-# Data health — 2026-12-07 05:21 UTC
+# Data health — 2026-12-07 08:06 UTC
 
-**FAILING** 37 · **BLOCKED** 6 · **STALE** 5 · **DEGRADED** 5 · **OK** 33
+**FAILING** 37 · **BLOCKED** 7 · **STALE** 6 · **DEGRADED** 4 · **OK** 32
 
 ## Needs attention
 
@@ -48,21 +48,22 @@
 | provider:intrinio | BLOCKED | no key reaches the runner |
 | provider:quiver | BLOCKED | no key reaches the runner |
 | provider:tickstream | BLOCKED | no key reaches the runner |
+| provider:twelve | BLOCKED | BLOCKED |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:native-provider-access.yml | STALE | last success 8.3 h ago (expected within 8 h) |
-| workflow:official-economic-events.yml | STALE | last success 8.8 h ago (expected within 8 h) |
-| workflow:provider-exhaustive-collection.yml | STALE | last success 5.7 h ago (expected within 3 h) |
-| workflow:provider-supplemental-collection.yml | STALE | last success 4.8 h ago (expected within 3 h) |
-| workflow:provider-supplemental-promote.yml | STALE | last success 4.7 h ago (expected within 3 h) |
+| workflow:native-five-research.yml | STALE | last success 3.4 h ago (expected within 3 h) |
+| workflow:native-provider-access.yml | STALE | last success 11.1 h ago (expected within 8 h) |
+| workflow:official-economic-events.yml | STALE | last success 11.6 h ago (expected within 8 h) |
+| workflow:provider-exhaustive-collection.yml | STALE | last success 8.5 h ago (expected within 3 h) |
+| workflow:provider-supplemental-collection.yml | STALE | last success 7.5 h ago (expected within 3 h) |
+| workflow:provider-supplemental-promote.yml | STALE | last success 7.5 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 165 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
-| provider:eodhd | DEGRADED | 2510 rows; 1 endpoints denied by plan |
-| provider:fmp | DEGRADED | 3982 rows; 10 endpoints denied by plan |
-| provider:twelve | DEGRADED | 5318 rows; 1 endpoints denied by plan |
+| provider:eodhd | DEGRADED | dedicated fabric live (11 calls, 2510 known rows); generic sampler blocked; 1 endpoints denied by plan |
+| provider:fmp | DEGRADED | 15 rows; 8 endpoints denied by plan |
 
 ## Delivering
 
-economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-five-research.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
+economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
 
 ## Order-book data
 

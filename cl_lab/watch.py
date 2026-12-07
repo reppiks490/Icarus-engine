@@ -170,11 +170,25 @@ def assess(state, now=None, policy=None):
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
-    policy = policy or load_policy(".")
+    if policy is None:
+        policy = load_policy(".")
+    if not isinstance(policy, dict):
+        return "UNKNOWN", ["federation policy is not an object"]
+    components = policy.get("components")
+    if not isinstance(components, dict):
+        return "UNKNOWN", ["federation policy components unavailable"]
     reasons = []
     statuses = []
+    for key in ("canonical_gate", "engine_event_contract", "engine_tests"):
+        if key not in components:
+            statuses.append("unknown")
+            reasons.append(f"{key}: required policy component missing")
 
-    for key, row in (policy.get("components") or {}).items():
+    for key, row in components.items():
+        if not isinstance(row, dict):
+            statuses.append("unknown")
+            reasons.append(f"{key}: policy component is not an object")
+            continue
         if key == "peer_packet" or row.get("mode") == "input":
             # Input rows (the peer packet) are checked by their own rule below.
             continue

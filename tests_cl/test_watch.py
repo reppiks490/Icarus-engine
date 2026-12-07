@@ -261,3 +261,12 @@ def test_nonfinite_policy_bounds_are_unknown():
         for key in ("canonical_gate", "peer_packet"):
             policy = {"components": {**CLEAN_POLICY["components"], key: {"max_age_s": bound}}, "delivery": {}}
             assert watch.assess(_state(), now=NOW, policy=policy)[0] == "UNKNOWN"
+
+
+def test_missing_required_policy_components_are_unknown():
+    for key in ("canonical_gate", "engine_event_contract", "engine_tests"):
+        policy = {"components": {k: v for k, v in CLEAN_POLICY["components"].items() if k != key}, "delivery": {}}
+        verdict, reasons = watch.assess(_state(), now=NOW, policy=policy)
+        assert verdict == "UNKNOWN"
+        assert any(key in reason for reason in reasons)
+    assert watch.assess(_state(), now=NOW, policy={})[0] == "UNKNOWN"

@@ -64,10 +64,17 @@ def packet_age(root, now):
         d = json.load(open(os.path.join(root, PEER), encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    if not isinstance(d, dict):
+        return None
     for k in ("observed_at", "generated_at", "exported_at", "at_utc"):
         if isinstance(d.get(k), str):
-            t = datetime.fromisoformat(d[k].replace("Z", "+00:00"))
-            return round((now - t).total_seconds(), 1)
+            try:
+                t = datetime.fromisoformat(d[k].replace("Z", "+00:00"))
+                return round((now - t).total_seconds(), 1)
+            except (TypeError, ValueError):
+                # Naive timestamps make the subtraction raise; an unparseable
+                # stamp is unknown age, never a fresh packet.
+                return None
     return None
 
 
@@ -77,25 +84,56 @@ def malformed_events(root):
         consumer = json.load(open(os.path.join(root, "automation_intelligence/mcp_interface/icarus_consumer_contract.json")))
     except (OSError, ValueError):
         return ["contract unreadable"]
-    req = set(producer.get("required_fields") or [])
+    req = {f for f in (producer.get("required_fields") or []) if isinstance(f, str)}
     legacy = {s.lower() for s in consumer.get("event_validation", {}).get("legacy_relaxed_blob_shas", [])}
     bad = []
+    if not req:
+        # A producer contract with no required fields silently disables every
+        # field check, so its absence is itself a finding.
+        bad.append("producer contract: required_fields missing or empty")
+    accepted = {s.strip().upper() for s in (consumer.get("accepted_sources") or [])
+                if isinstance(s, str) and s.strip()}
+    if not accepted:
+        # Without an accepted-source list every named-source event is skipped,
+        # which would turn the whole scan into a no-op.
+        bad.append("consumer contract: accepted_sources missing or empty")
     d = os.path.join(root, EVENTS)
-    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+    if not os.path.isdir(d):
+        bad.append(f"events directory missing: {EVENTS}")
+        return bad
+    for name in sorted(os.listdir(d)):
         if not name.endswith(".json"):
             continue
         p = os.path.join(d, name)
-        raw = open(p, "rb").read()
+        try:
+            raw = open(p, "rb").read()
+        except OSError:
+            bad.append(f"{name}: unreadable")
+            continue
         blob = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
         try:
             ev = json.loads(raw)
         except ValueError:
             bad.append(f"{name}: invalid JSON")
             continue
-        if str(ev.get("source") or "").upper() not in set(consumer.get("accepted_sources", [])):
+        if not isinstance(ev, dict):
+            bad.append(f"{name}: invalid event shape")
             continue
+        source = str(ev.get("source") or "").strip()
         missing = sorted(req - set(ev))
-        if missing and blob not in legacy:
+        if not source:
+            # No producer is named, so the accepted-source scoping below can never
+            # legitimately excuse this record: an unattributable event is malformed
+            # even when it happens to carry every other field, and its missing-field
+            # list always names `source`.
+            if "source" not in missing:
+                missing = sorted(missing + ["source"])
+            if blob not in legacy:
+                bad.append(f"{name}: missing {','.join(missing)}")
+            continue
+        if source.upper() not in accepted:
+            continue
+        if req and missing and blob not in legacy:
             bad.append(f"{name}: missing {','.join(missing)}")
     return bad
 
@@ -109,7 +147,13 @@ def assess(state):
         elif r["conclusion"] != "success":
             reasons.append(f"{key}: {r['conclusion']} ({r['at']}, {r['sha']})")
     age = state.get("peer_packet_age_s")
-    if age is None or age > FRESH_S:
+    if age is None:
+        reasons.append("peer packet: missing or unreadable")
+    elif age < 0:
+        # A future-dated packet would otherwise pass every freshness bound
+        # until wall-clock time caught up with it.
+        reasons.append(f"peer packet timestamp is {-age:.1f} s in the future")
+    elif age > FRESH_S:
         reasons.append(f"peer packet age {age} s exceeds {FRESH_S} s")
     if state.get("malformed_events"):
         reasons.append(f"{len(state['malformed_events'])} malformed custom-agent event(s)")

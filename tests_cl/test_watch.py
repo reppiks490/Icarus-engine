@@ -270,3 +270,30 @@ def test_missing_required_policy_components_are_unknown():
         assert verdict == "UNKNOWN"
         assert any(key in reason for reason in reasons)
     assert watch.assess(_state(), now=NOW, policy={})[0] == "UNKNOWN"
+
+
+def test_subsecond_future_is_red():
+    future = {**OK, "at": "2026-10-04T12:00:00.000001Z"}
+    assert watch.assess(_state(canonical_gate=future), now=NOW, policy=CLEAN_POLICY)[0] == "RED"
+
+
+def test_subsecond_stale_is_red():
+    stale = {**OK, "at": "2026-10-04T09:59:59.999999Z"}
+    assert watch.assess(_state(canonical_gate=stale), now=NOW, policy=CLEAN_POLICY)[0] == "RED"
+
+
+def test_required_workflow_cannot_be_reclassified_as_input():
+    policy = {"components": {**CLEAN_POLICY["components"],
+              "engine_tests": {"mode": "input", "max_age_s": 7200}}, "delivery": {}}
+    assert watch.assess(_state(engine_tests=None), now=NOW, policy=policy)[0] == "UNKNOWN"
+
+
+def test_invalid_delivery_policy_returns_unknown():
+    for delivery in ([], "invalid", {"bad": None}, {"bad": []}):
+        policy = {**CLEAN_POLICY, "delivery": delivery}
+        assert watch.assess(_state(), now=NOW, policy=policy)[0] == "UNKNOWN"
+
+
+def test_invalid_state_returns_unknown():
+    for state in (None, [], "invalid"):
+        assert watch.assess(state, now=NOW, policy=CLEAN_POLICY)[0] == "UNKNOWN"

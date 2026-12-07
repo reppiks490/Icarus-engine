@@ -1,0 +1,22 @@
+{
+  "event_id": "20261207T081229Z-chatgpt-pr309-numeric-policy",
+  "at_utc": "2026-12-07T08:12:29.454255+00:00",
+  "category": "REPAIR",
+  "status": "IMPLEMENTED",
+  "severity": "HIGH",
+  "summary": "Reject nonfinite and inconsistent evidence and missing required federation policy components; restore same-changeset provenance on PR 309.",
+  "surface": "System Intelligence / Federation health monitors",
+  "source": "CHATGPT_REMEDIATION",
+  "paths": [
+    "cl_lab/watch.py",
+    "tests_cl/test_watch.py"
+  ],
+  "evidence": [
+    "Prior corrective commit 2763075de882d76443124037348ce6b02d1566d2 was read back byte-for-byte.",
+    "Actual tests_cl/test_watch.py: 19 passed in the isolated exact-source tree after the missing-policy regression failed on the prior head.",
+    "No market provider, live broker, execution authority, or deployment was invoked."
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "execution_authorized": false,
+  "production_decision_authorized": false
+}

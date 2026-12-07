@@ -20,29 +20,12 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from icarus_engine.federation_watch_policy import load_sentinel_policy
+from icarus_engine.timeutil import parse_aware_utc
 from tools import coordination
 
 AI = Path("automation_intelligence")
 OUT = AI / "sentinel"
-
-# Workflows whose latest conclusion is part of the verdict, and how stale (hours) a success may get.
-WORKFLOWS = {
-    "provider-exhaustive-collection.yml": 3,
-    "provider-supplemental-collection.yml": 3,
-    "provider-supplemental-promote.yml": 3,
-    "native-provider-access.yml": 8,
-    "external-data-fabric.yml": 80,          # weekdays only
-    "cl-lab.yml": 14,
-    "databento-depth-corpus.yml": 26,
-    "cl-depth-sweep.yml": 26,
-    "databento-depth-research-context.yml": 26,
-    "depth-vault.yml": 26,
-    "sec-edgar-data.yml": 3,
-    "official-economic-events.yml": 8,
-    "native-five-research.yml": 3,
-    "interrepo-peer-intelligence.yml": 1,
-    "tests.yml": 9999,
-}
 
 
 def _now() -> datetime:
@@ -50,15 +33,11 @@ def _now() -> datetime:
 
 
 def _age_h(stamp: str | None, now: datetime) -> float | None:
-    if not stamp:
+    """Age in hours for an unambiguous timestamp, else None (fail closed)."""
+    at = parse_aware_utc(stamp)
+    if at is None:
         return None
-    try:
-        t = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    if t.tzinfo is None:
-        t = t.replace(tzinfo=timezone.utc)
-    return round((now - t).total_seconds() / 3600, 1)
+    return round((now - at).total_seconds() / 3600, 1)
 
 
 def _load(path: Path):
@@ -69,16 +48,9 @@ def _load(path: Path):
 
 
 def _receipt_age_h(stamp, now: datetime) -> float | None:
-    """Unrounded age of a timezone-bound receipt; unknown time is not delivery proof."""
-    if not isinstance(stamp, str):
-        return None
-    try:
-        at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    if at.tzinfo is None:
-        return None
-    return (now - at).total_seconds() / 3600
+    """Unrounded age of a receipt; unknown time is not delivery proof."""
+    at = parse_aware_utc(stamp)
+    return None if at is None else (now - at).total_seconds() / 3600
 
 
 def _fabric_rows(provider: dict) -> int:
@@ -103,12 +75,15 @@ def _fabric_rows(provider: dict) -> int:
     return total
 
 
-def providers(root: Path, now: datetime) -> list[dict]:
+def providers(root: Path, now: datetime, policy: dict | None = None) -> list[dict]:
     out = []
+    policy = policy or load_sentinel_policy()
     fabric = _load(root / AI / "cl_lab" / "external_data_fabric.json") or {}
     dedicated = fabric.get("providers") or {}
     dedicated_age = _receipt_age_h(fabric.get("generated_at"), now)
-    dedicated_fresh = dedicated_age is not None and 0 <= dedicated_age <= WORKFLOWS["external-data-fabric.yml"]
+    fabric_bound = policy["external-data-fabric"]["max_age_h"]
+    dedicated_fresh = (dedicated_age is not None and fabric_bound is not None
+                       and 0 <= dedicated_age <= fabric_bound)
     latest = root / AI / "provider_collection_v1" / "latest"
     paths = sorted(latest.glob("*.json")) if latest.is_dir() else []
     if not paths:
@@ -234,12 +209,14 @@ def research(root: Path) -> dict:
                 pulse_forward=pulse.get("forward"))
 
 
-def workflows(repo: str | None, token: str | None, now: datetime) -> list[dict]:
+def workflows(repo: str | None, token: str | None, now: datetime,
+              policy: dict | None = None) -> list[dict]:
     if not (repo and token):
         return [dict(source="workflow:health", verdict="UNKNOWN",
                      why="workflow health not checked: no repository/token")]
     out = []
-    for wf, stale_h in WORKFLOWS.items():
+    for row in (policy or load_sentinel_policy()).values():
+        wf, stale_h = row["workflow"], row["max_age_h"]
         url = f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=5"
         req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
                                                    "Accept": "application/vnd.github+json"})
@@ -257,10 +234,13 @@ def workflows(repo: str | None, token: str | None, now: datetime) -> list[dict]:
         age = _age_h(ok[0]["updated_at"], now) if ok else None
         if last.get("conclusion") != "success":
             verdict, why = "FAILING", f"latest run {last.get('conclusion')}: {last.get('html_url')}"
-        elif age is not None and age > stale_h:
+        elif age is None:
+            verdict, why = "UNKNOWN", "last success timestamp missing, naive or unparseable"
+        elif stale_h is not None and age > stale_h:
             verdict, why = "STALE", f"last success {age} h ago (expected within {stale_h} h)"
         else:
-            verdict, why = "OK", f"last success {age} h ago"
+            bound = "" if stale_h is not None else " (no freshness bound: event-driven)"
+            verdict, why = "OK", f"last success {age} h ago{bound}"
         out.append(dict(source=f"workflow:{wf}", verdict=verdict, why=why, age_h=age))
     return out
 
@@ -270,7 +250,9 @@ ORDER = {"FAILING": 0, "BLOCKED": 1, "STALE": 2, "DEGRADED": 3, "UNKNOWN": 4, "O
 
 def build(root: Path, repo: str | None = None, token: str | None = None, now: datetime | None = None) -> dict:
     now = now or _now()
-    sources = providers(root, now) + cl_feeds(root, now) + manifests(root, now) + workflows(repo, token, now)
+    policy = load_sentinel_policy()
+    sources = (providers(root, now, policy) + cl_feeds(root, now) + manifests(root, now)
+               + workflows(repo, token, now, policy))
     sources.sort(key=lambda s: (ORDER.get(s["verdict"], 9), s["source"]))
     counts: dict[str, int] = {}
     for s in sources:

@@ -4,10 +4,12 @@
 Reads current state only (never repairs, never relaxes a check):
   * latest completed run on main of the canonical gate (Icarus live-engine-federation-gate)
     and of this repo's brain-federation-contract and tests workflows;
-  * peer packet age (automation_intelligence/interrepo/latest.json) vs the 1800 s window;
+  * peer packet age (automation_intelligence/interrepo/latest.json) vs the peer_packet
+    bound in the shared policy table (CL_WATCH_PEER_PACKET_MAX_AGE_S);
   * custom-agent events missing contract.json required fields (minus exact legacy blobs);
-  * scheduled-run delivery over 24 h, with floors derived from the committed schedules in
-    ``.github/workflows`` and the shared bounds in ``icarus_engine.federation_watch_policy``.
+  * successful scheduled-run delivery over 24 h, with floors derived from the canonical
+    gate's remote schedule in reppiks490/Icarus@main and from the committed schedules in
+    ``.github/workflows``; attempts are reported beside successes.
 With --issue it opens one "[CL] Federation health" issue when not GREEN, updates it when the
 reasons change, and closes it only on a fully-evidenced GREEN (no reasons). Writes the JSON only
 when the verdict or reasons change. Missing, stale, future, naive or unreadable inputs are never
@@ -16,14 +18,17 @@ reported as GREEN.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
+import math
 import os
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
 from icarus_engine.federation_watch_policy import load_policy
+from icarus_engine.timeutil import parse_aware_utc
 
 API = "https://api.github.com"
 ENGINE = "reppiks490/Icarus-engine"
@@ -31,7 +36,6 @@ CANON = "reppiks490/Icarus"
 ISSUE_TITLE = "[CL] Federation health"
 PEER = "automation_intelligence/interrepo/latest.json"
 EVENTS = "automation_intelligence/mcp_interface/events"
-FRESH_S = 1800
 
 
 def _api(path, token=None, method="GET", body=None):
@@ -57,28 +61,49 @@ def latest_main_run(repo, workflow, token=None):
     return None
 
 
-def scheduled_runs_24h(repo, workflow, token=None, now=None):
-    now = now or datetime.now(timezone.utc)
-    stamp = datetime.fromtimestamp(now.timestamp() - 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def _run_total(path, token):
     try:
-        d = _api(f"/repos/{repo}/actions/workflows/{workflow}/runs?event=schedule&created=>{stamp}&per_page=1", token)
-        total = d.get("total_count")
+        d = _api(path, token)
+        total = d.get("total_count") if isinstance(d, dict) else None
         return total if isinstance(total, int) and not isinstance(total, bool) else None
     except (urllib.error.HTTPError, OSError, ValueError, AttributeError, TypeError):
         return None
 
 
-def _age_s(stamp, now):
-    """Age in seconds for a timezone-bound ISO timestamp, else None (fail closed)."""
-    if not isinstance(stamp, str) or not stamp.strip():
-        return None
+def scheduled_runs_24h(repo, workflow, token=None, now=None):
+    """Attempted and successful schedule-triggered runs in the last 24 h.
+
+    Only the successful count may satisfy a delivery floor: queued, failed and
+    cancelled runs are attempts, never delivery.
+    """
+    now = now or datetime.now(timezone.utc)
+    stamp = datetime.fromtimestamp(now.timestamp() - 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    base = f"/repos/{repo}/actions/workflows/{workflow}/runs?event=schedule&created=>{stamp}&per_page=1"
+    return {"attempted": _run_total(base, token),
+            "succeeded": _run_total(base + "&status=success", token)}
+
+
+def remote_workflow_text(repo, path, ref="main", token=None):
+    """Workflow YAML text from a sibling repository, or (None, reason)."""
     try:
-        t = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    except ValueError:
+        d = _api(f"/repos/{repo}/contents/{path}?ref={ref}", token)
+    except (urllib.error.HTTPError, OSError, ValueError, AttributeError, TypeError) as exc:
+        return None, f"{type(exc).__name__}: {exc}"
+    content = d.get("content") if isinstance(d, dict) else None
+    if not isinstance(content, str) or not content.strip():
+        return None, "contents response carried no content"
+    try:
+        return base64.b64decode(content).decode("utf-8"), None
+    except (ValueError, TypeError, UnicodeDecodeError) as exc:
+        return None, f"contents payload is not base64 UTF-8: {exc}"
+
+
+def _age_s(stamp, now):
+    """Age in seconds for an unambiguous timestamp, else None (fail closed)."""
+    t = parse_aware_utc(stamp)
+    if t is None:
         return None
-    if t.tzinfo is None or t.utcoffset() is None:
-        return None
-    return round((now - t).total_seconds(), 1)
+    return (now - t).total_seconds()
 
 
 def packet_age(root, now):
@@ -135,16 +160,44 @@ def malformed_events(root):
     return bad
 
 
+def _finite_numeric(value):
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and (not isinstance(value, float) or math.isfinite(value)))
+
+
 def assess(state, now=None, policy=None):
     """Return (verdict, reasons); GREEN requires every input present and fresh."""
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
-    policy = policy or load_policy(".")
+    if not isinstance(state, dict):
+        return "UNKNOWN", ["federation state is not an object"]
+    if policy is None:
+        policy = load_policy(".")
+    if not isinstance(policy, dict):
+        return "UNKNOWN", ["federation policy is not an object"]
+    components = policy.get("components")
+    if not isinstance(components, dict):
+        return "UNKNOWN", ["federation policy components unavailable"]
     reasons = []
     statuses = []
+    for key in ("canonical_gate", "engine_event_contract", "engine_tests"):
+        if key not in components:
+            statuses.append("unknown")
+            reasons.append(f"{key}: required policy component missing")
 
-    for key, row in (policy.get("components") or {}).items():
+    for key, row in components.items():
+        if not isinstance(row, dict):
+            statuses.append("unknown")
+            reasons.append(f"{key}: policy component is not an object")
+            continue
+        if key in ("canonical_gate", "engine_event_contract", "engine_tests") and row.get("mode") == "input":
+            statuses.append("unknown")
+            reasons.append(f"{key}: required workflow cannot be an input-only component")
+            continue
+        if key == "peer_packet" or row.get("mode") == "input":
+            # Input rows (the peer packet) are checked by their own rule below.
+            continue
         r = state.get(key)
         if not isinstance(r, dict):
             statuses.append("unknown")
@@ -167,26 +220,31 @@ def assess(state, now=None, policy=None):
         elif age < 0:
             statuses.append("fail")
             reasons.append(f"{key}: last success timestamp is {-age:.0f}s in the future")
-        elif not isinstance(bound, (int, float)) or isinstance(bound, bool) or bound <= 0:
+        elif not _finite_numeric(bound) or bound <= 0:
             statuses.append("unknown")
             reasons.append(f"{key}: no freshness bound configured")
         elif age > bound:
             statuses.append("fail")
             reasons.append(f"{key}: last success is {age:.0f}s old (limit {bound}s)")
 
+    peer_row = (policy.get("components") or {}).get("peer_packet")
+    peer_bound = peer_row.get("max_age_s") if isinstance(peer_row, dict) else None
     age = state.get("peer_packet_age_s")
     if age is None:
         statuses.append("unknown")
         reasons.append("peer packet: missing or unreadable timestamp")
-    elif not isinstance(age, (int, float)) or isinstance(age, bool):
+    elif not _finite_numeric(age):
         statuses.append("unknown")
         reasons.append("peer packet: non-numeric age")
     elif age < 0:
         statuses.append("fail")
         reasons.append(f"peer packet timestamp is {-age:.1f} s in the future")
-    elif age > FRESH_S:
+    elif not _finite_numeric(peer_bound) or peer_bound <= 0:
+        statuses.append("unknown")
+        reasons.append("peer packet: no freshness bound configured")
+    elif age > peer_bound:
         statuses.append("fail")
-        reasons.append(f"peer packet age {age} s exceeds {FRESH_S} s")
+        reasons.append(f"peer packet age {age} s exceeds {peer_bound} s")
 
     bad = state.get("malformed_events")
     if bad is None:
@@ -204,25 +262,51 @@ def assess(state, now=None, policy=None):
         reasons.append(f"{len(bad)} malformed custom-agent event(s)")
 
     counts = state.get("scheduled_runs_24h")
-    for key, row in (policy.get("delivery") or {}).items():
+    delivery = policy.get("delivery")
+    if not isinstance(delivery, dict):
+        statuses.append("unknown")
+        reasons.append("delivery policy unavailable or malformed")
+        delivery = {}
+    for key, row in delivery.items():
+        if not isinstance(row, dict):
+            statuses.append("unknown")
+            reasons.append(f"delivery {key}: policy row is not an object")
+            continue
         if row.get("mode") == "chained":
             statuses.append("unknown")
             reasons.append(f"delivery {key}: chained workflow_dispatch delivery is UNKNOWN; "
                            "schedule-triggered runs do not measure it")
             continue
+        if row.get("cadence_unknown"):
+            statuses.append("unknown")
+            reasons.append(f"delivery {key}: scheduled cadence not derivable from "
+                           f"{row.get('schedule_source') or 'the committed workflow'}; "
+                           "delivery is UNKNOWN")
+            continue
         floor = row.get("delivery_floor_24h")
-        if floor is None:
+        if not isinstance(floor, int) or isinstance(floor, bool) or floor < 0:
+            statuses.append("unknown")
+            reasons.append(f"delivery {key}: no delivery floor configured")
             continue
         value = counts.get(key) if isinstance(counts, dict) else None
-        if value is None:
+        if not isinstance(value, dict):
             statuses.append("unknown")
-            reasons.append(f"delivery {key}: scheduled-run count unavailable")
-        elif not isinstance(value, int) or isinstance(value, bool):
+            reasons.append(f"delivery {key}: attempted/successful scheduled-run counts unavailable")
+            continue
+        attempted, succeeded = value.get("attempted"), value.get("succeeded")
+        if not isinstance(succeeded, int) or isinstance(succeeded, bool):
             statuses.append("unknown")
-            reasons.append(f"delivery {key}: scheduled-run count is not an integer")
-        elif value < floor:
+            reasons.append(f"delivery {key}: successful scheduled-run count unavailable "
+                           f"(attempted {attempted if isinstance(attempted, int) and not isinstance(attempted, bool) else 'unknown'})")
+        elif (not isinstance(attempted, int) or isinstance(attempted, bool)
+              or attempted < 0 or succeeded < 0 or succeeded > attempted):
+            statuses.append("unknown")
+            reasons.append(f"delivery {key}: inconsistent attempted/successful counts")
+        elif succeeded < floor:
             statuses.append("fail")
-            reasons.append(f"delivery {key}: {value} scheduled runs in 24h below floor {floor}")
+            reasons.append(f"delivery {key}: {succeeded} successful scheduled runs in 24h below "
+                           f"floor {floor} (attempted "
+                           f"{attempted if isinstance(attempted, int) and not isinstance(attempted, bool) else 'unknown'})")
 
     verdict = "RED" if "fail" in statuses else ("UNKNOWN" if "unknown" in statuses else "GREEN")
     return verdict, reasons
@@ -230,7 +314,19 @@ def assess(state, now=None, policy=None):
 
 def collect(root=".", token=None, now=None):
     now = now or datetime.now(timezone.utc)
-    policy = load_policy(root)
+    catalogue = load_policy(root)
+    remote_texts, remote_errors = {}, {}
+    for key, row in (catalogue.get("delivery") or {}).items():
+        remote = row.get("schedule_remote")
+        if not isinstance(remote, dict):
+            continue
+        text, error = remote_workflow_text(remote["repo"], remote["path"],
+                                          remote.get("ref", "main"), token)
+        if text is None:
+            remote_errors[key] = error or "remote workflow content unavailable"
+        else:
+            remote_texts[key] = text
+    policy = load_policy(root, remote_texts=remote_texts, remote_errors=remote_errors)
     counts = {key: scheduled_runs_24h(row["repo"], row["workflow"], token, now=now)
               for key, row in (policy.get("delivery") or {}).items()}
     st = dict(checked_at=now.isoformat(), lane="CL",
@@ -239,6 +335,12 @@ def collect(root=".", token=None, now=None):
               engine_tests=latest_main_run(ENGINE, "tests.yml", token),
               peer_packet_age_s=packet_age(root, now), malformed_events=malformed_events(root),
               scheduled_runs_24h=counts, policy=policy, execution_authorized=False)
+    st["schedule_derivation"] = {
+        key: {k: row.get(k) for k in ("schedule_derivation", "schedule_source",
+                                      "schedule_fallback_reason", "cadence_unknown",
+                                      "expected_runs_24h")}
+        for key, row in (policy.get("delivery") or {}).items()
+    }
     st["verdict"], st["reasons"] = assess(st, now=now, policy=policy)
     return st
 

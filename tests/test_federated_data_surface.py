@@ -164,7 +164,7 @@ def test_active_specialist_evidence_is_not_siloed_from_other_ai_units() -> None:
 
 
 def test_data_sentinel_monitors_every_federated_collection_and_promotion_lane() -> None:
-    from tools.data_sentinel import WORKFLOWS
+    from icarus_engine.federation_watch_policy import load_sentinel_policy
 
     required = {
         'provider-exhaustive-collection.yml',
@@ -182,4 +182,4 @@ def test_data_sentinel_monitors_every_federated_collection_and_promotion_lane() 
         'external-data-fabric.yml',
         'interrepo-peer-intelligence.yml',
     }
-    assert required <= set(WORKFLOWS)
+    assert required <= {row["workflow"] for row in load_sentinel_policy().values()}

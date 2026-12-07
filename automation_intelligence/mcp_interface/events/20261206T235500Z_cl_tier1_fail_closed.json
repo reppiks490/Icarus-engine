@@ -1,0 +1,29 @@
+{
+  "at_utc": "2026-12-06T23:55:00Z",
+  "category": "REPAIR",
+  "created_by": "Buffy",
+  "event_id": "20261206T235500Z-cl-tier1-fail-closed",
+  "evidence": [
+    "Peer packet freshness is now a policy row with CL_WATCH_PEER_PACKET_MAX_AGE_S; assess() no longer hardcodes 1800 s.",
+    "The canonical gate schedule is read from reppiks490/Icarus@main by the monitor's authenticated client; a failed read keeps the documented default and records schedule_fallback_reason in the health record.",
+    "Delivery floors are satisfied only by successful completed schedule-triggered runs; attempted runs are carried beside them as diagnostics.",
+    "A committed schedule that cannot be expanded to a daily cadence is marked cadence_unknown and produces UNKNOWN, never a silent ungated pass.",
+    "Both monitors use icarus_engine.timeutil.parse_aware_utc, and the sentinel's 9999-hour never-stale bound is replaced by an explicit event-driven None.",
+    "Regression tests fail against the old head c4eb2c9d and pass with this changeset; no merge, issue change, or execution was performed."
+  ],
+  "execution_authorized": false,
+  "origin": "fix/cl-fail-closed-tier1",
+  "paths": [
+    "icarus_engine/federation_watch_policy.py",
+    "icarus_engine/timeutil.py",
+    "cl_lab/watch.py",
+    "tools/data_sentinel.py"
+  ],
+  "production_decision_authorized": false,
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "HIGH",
+  "source": "FLOW_AUTOMATION",
+  "status": "IMPLEMENTED",
+  "summary": "Tier-1 fail-closed follow-ups: policy-driven peer freshness, remotely derived canonical gate cadence with an observable fallback, success-based delivery floors with attempt diagnostics, UNKNOWN for non-derivable cron cadence, and one aware-timestamp parser shared by watch and data_sentinel.",
+  "surface": "System Intelligence / Federation health monitors and data sentinel"
+}

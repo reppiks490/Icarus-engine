@@ -1,0 +1,23 @@
+{
+  "event_id": "20261207T101221Z-convergence-watch-strict-boundaries",
+  "at_utc": "2026-12-07T10:12:21Z",
+  "category": "REPAIR",
+  "status": "IMPLEMENTED",
+  "severity": "HIGH",
+  "summary": "Reject microsecond future/stale evidence, invalid state and malformed delivery policy; required workflows cannot be reclassified as input-only.",
+  "surface": "System Intelligence / Federation health monitors",
+  "source": "CHATGPT_REMEDIATION",
+  "paths": [
+    "cl_lab/watch.py",
+    "tests_cl/test_watch.py"
+  ],
+  "evidence": [
+    "Exact parent 78bea91e19833996c1afe12a612f209213150c9b: 28 baseline tests passed; five regressions reproduced failures before repair.",
+    "Exact tested blobs watch a31fcecb2fb5a725282ed18f0cac9cefbe3dbad4 and tests 3bdf01a1531d1a73e66703b44efe8490323616a0: 33 passed on Windows.",
+    "Hosted run 47797101210: Python 3.11, 3.12, 3.13, zero-dependency core and CLI jobs passed; MCP event gate failed because this event was absent.",
+    "No execution authority or production changes."
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "execution_authorized": false,
+  "production_decision_authorized": false
+}

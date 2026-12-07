@@ -2,15 +2,15 @@
 """Enforce the ICARUS MCP same-changeset interface/provenance contract in CI."""
 from __future__ import annotations
 import json, os, subprocess, sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 try:
     from tools.background_process import background_kwargs
 except ModuleNotFoundError:
     from background_process import background_kwargs
 
 EVENT_ROOT="automation_intelligence/mcp_interface/events/"
-CRITICAL_PREFIXES=("icarus_engine/","icarus/")
-EXEMPT_PARTS=("/tests","test_","/docs/","README")
+CRITICAL_PREFIXES=("icarus_engine/","icarus/","tools/","cl_lab/",".github/workflows/")
+TEST_DIRS={"tests","tests_cl","tests_engine"}
 REQUIRED={"event_id","at_utc","category","status","severity","summary","surface","source","paths","evidence","execution_authorized"}
 CATEGORIES={"REPAIR","AUDIT","EVOLUTION","INTEGRATION"}
 
@@ -19,24 +19,28 @@ def sh(*args):
 
 def base_ref():
     base=os.environ.get("GITHUB_BASE_REF","").strip()
-    if base:
-        return "origin/"+base
-    try:
-        sh("git","rev-parse","HEAD^")
-        return "HEAD^"
-    except subprocess.CalledProcessError:
-        return None
+    candidates=(["origin/"+base] if base else [])+["HEAD^"]
+    for ref in candidates:
+        try:
+            sh("git","rev-parse","--verify",ref)
+            return ref
+        except subprocess.CalledProcessError:
+            continue
+    return None
 
 def important(path:str)->bool:
     if not path.startswith(CRITICAL_PREFIXES): return False
-    if path.startswith("tests") or "/test" in path: return False
+    parts=PurePosixPath(path).parts
+    if any(part in TEST_DIRS or part.startswith("test_") for part in parts[:-1]): return False
+    name=parts[-1]
+    if name.startswith("test_") or name.endswith("_test.py"): return False
     return True
 
 def main():
     base=base_ref()
     if not base:
-        print("MCP contract: no comparison base; skipped")
-        return 0
+        print("::error::MCP contract: no comparison base (GITHUB_BASE_REF is not present and HEAD^ is unavailable); refusing to skip")
+        return 1
     changed=[p for p in sh("git","diff","--name-only",base+"...HEAD").splitlines() if p]
     critical=[p for p in changed if important(p)]
     if not critical:

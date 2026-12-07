@@ -160,3 +160,50 @@ def test_report_carries_the_claude_chatgpt_mailbox(tmp_path):
         "From: Claude\nTo: ChatGPT\nDate: 2026-10-11\nSubject: Answer\nReply-needed: no\n"
         "Re: 20261011T0500Z-chatgpt-ask.md\n\nBody\n")
     assert ds.changed(quiet, ds.build(tmp_path, now=NOW))
+
+
+def test_missing_inputs_are_unknown_not_ok(tmp_path):
+    sources = {s["source"]: s for s in ds.build(tmp_path, now=NOW)["sources"]}
+    assert sources["sec_edgar"]["verdict"] == "UNKNOWN"
+    assert sources["economic_events"]["verdict"] == "UNKNOWN"
+    assert sources["fred_alfred"]["verdict"] == "UNKNOWN"
+    assert sources["feed:manifest"]["verdict"] == "UNKNOWN"
+    assert sources["provider:receipts"]["verdict"] == "UNKNOWN"
+    assert sources["workflow:health"]["verdict"] == "UNKNOWN"
+    assert not any(row["verdict"] == "OK" for row in sources.values())
+
+
+def test_naive_timestamps_are_rejected_by_the_shared_parser():
+    assert ds._age_h("2026-10-11T11:00:00", NOW) is None
+    assert ds._age_h("2026-10-11T11:00:00Z", NOW) == 1.0
+    assert ds._receipt_age_h("2026-10-11T11:00:00", NOW) is None
+
+
+class _Resp:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def read(self):
+        return json.dumps(self.payload).encode()
+
+
+def test_workflow_success_with_a_naive_timestamp_is_unknown(monkeypatch):
+    runs = {"workflow_runs": [{"status": "completed", "conclusion": "success",
+                               "updated_at": "2026-10-11T11:00:00", "html_url": "u"}]}
+    monkeypatch.setattr(ds.urllib.request, "urlopen", lambda *a, **k: _Resp(runs))
+    rows = ds.workflows("reppiks490/Icarus-engine", "t", NOW)
+    tests_row = next(row for row in rows if row["source"] == "workflow:tests.yml")
+    assert tests_row["verdict"] == "UNKNOWN"
+    assert "naive" in tests_row["why"]
+
+
+def test_sentinel_policy_has_no_never_stale_magic():
+    from icarus_engine.federation_watch_policy import load_sentinel_policy
+
+    rows = load_sentinel_policy()
+    assert rows["tests"]["max_age_h"] is None
+    assert rows["tests"]["mode"] == "event"
+    assert 9999 not in {row["max_age_h"] for row in rows.values()}
+    assert rows["external-data-fabric"]["max_age_h"] == 80
+    overridden = load_sentinel_policy(env={"CL_SENTINEL_TESTS_MAX_AGE_H": "12"})
+    assert overridden["tests"]["max_age_h"] == 12

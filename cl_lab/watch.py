@@ -21,6 +21,7 @@ import argparse
 import base64
 import hashlib
 import json
+import math
 import os
 import urllib.error
 import urllib.request
@@ -159,6 +160,11 @@ def malformed_events(root):
     return bad
 
 
+def _finite_numeric(value):
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and (not isinstance(value, float) or math.isfinite(value)))
+
+
 def assess(state, now=None, policy=None):
     """Return (verdict, reasons); GREEN requires every input present and fresh."""
     now = now or datetime.now(timezone.utc)
@@ -194,7 +200,7 @@ def assess(state, now=None, policy=None):
         elif age < 0:
             statuses.append("fail")
             reasons.append(f"{key}: last success timestamp is {-age:.0f}s in the future")
-        elif not isinstance(bound, (int, float)) or isinstance(bound, bool) or bound <= 0:
+        elif not _finite_numeric(bound) or bound <= 0:
             statuses.append("unknown")
             reasons.append(f"{key}: no freshness bound configured")
         elif age > bound:
@@ -207,13 +213,13 @@ def assess(state, now=None, policy=None):
     if age is None:
         statuses.append("unknown")
         reasons.append("peer packet: missing or unreadable timestamp")
-    elif not isinstance(age, (int, float)) or isinstance(age, bool):
+    elif not _finite_numeric(age):
         statuses.append("unknown")
         reasons.append("peer packet: non-numeric age")
     elif age < 0:
         statuses.append("fail")
         reasons.append(f"peer packet timestamp is {-age:.1f} s in the future")
-    elif not isinstance(peer_bound, (int, float)) or isinstance(peer_bound, bool) or peer_bound <= 0:
+    elif not _finite_numeric(peer_bound) or peer_bound <= 0:
         statuses.append("unknown")
         reasons.append("peer packet: no freshness bound configured")
     elif age > peer_bound:
@@ -249,7 +255,7 @@ def assess(state, now=None, policy=None):
                            "delivery is UNKNOWN")
             continue
         floor = row.get("delivery_floor_24h")
-        if floor is None:
+        if not isinstance(floor, int) or isinstance(floor, bool) or floor < 0:
             statuses.append("unknown")
             reasons.append(f"delivery {key}: no delivery floor configured")
             continue
@@ -263,6 +269,10 @@ def assess(state, now=None, policy=None):
             statuses.append("unknown")
             reasons.append(f"delivery {key}: successful scheduled-run count unavailable "
                            f"(attempted {attempted if isinstance(attempted, int) and not isinstance(attempted, bool) else 'unknown'})")
+        elif (not isinstance(attempted, int) or isinstance(attempted, bool)
+              or attempted < 0 or succeeded < 0 or succeeded > attempted):
+            statuses.append("unknown")
+            reasons.append(f"delivery {key}: inconsistent attempted/successful counts")
         elif succeeded < floor:
             statuses.append("fail")
             reasons.append(f"delivery {key}: {succeeded} successful scheduled runs in 24h below "

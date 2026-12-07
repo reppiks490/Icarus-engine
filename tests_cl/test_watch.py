@@ -241,3 +241,23 @@ def test_malformed_scan_honours_contract_and_exact_legacy(tmp_path):
         "accepted_sources": ["FLOW_AUTOMATION", "OMEGA_AUTOMATION", "AION_AUTOMATION"],
         "event_validation": {"legacy_relaxed_blob_shas": [_blob(legacy)]}}))
     assert watch.malformed_events(str(tmp_path)) == ["b.json: missing at_utc,surface"]
+
+
+def test_invalid_numeric_evidence_cannot_report_green():
+    policy = {"components": CLEAN_POLICY["components"],
+              "delivery": {"watchdog": {"mode": "scheduled", "delivery_floor_24h": 2}}}
+    for age in (float("nan"), float("inf"), float("-inf")):
+        assert watch.assess(_state(peer_packet_age_s=age), now=NOW, policy=CLEAN_POLICY)[0] == "UNKNOWN"
+    for counts in ({"attempted": 0, "succeeded": 2}, {"attempted": -1, "succeeded": -1},
+                   {"succeeded": 2}, {"attempted": True, "succeeded": 2}):
+        st = _state(scheduled_runs_24h={"watchdog": counts})
+        assert watch.assess(st, now=NOW, policy=policy)[0] == "UNKNOWN"
+    st = _state(scheduled_runs_24h={"watchdog": _counts(2, 2)})
+    assert watch.assess(st, now=NOW, policy=policy) == ("GREEN", [])
+
+
+def test_nonfinite_policy_bounds_are_unknown():
+    for bound in (float("nan"), float("inf"), float("-inf")):
+        for key in ("canonical_gate", "peer_packet"):
+            policy = {"components": {**CLEAN_POLICY["components"], key: {"max_age_s": bound}}, "delivery": {}}
+            assert watch.assess(_state(), now=NOW, policy=policy)[0] == "UNKNOWN"

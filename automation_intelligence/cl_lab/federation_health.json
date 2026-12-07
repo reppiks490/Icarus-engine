@@ -6,13 +6,13 @@
   "sha": "efc30f7",
   "url": "https://github.com/reppiks490/Icarus/actions/runs/47777789670"
  },
- "checked_at": "2026-12-07T08:22:05.339470+00:00",
+ "checked_at": "2026-12-07T21:50:05.226638+00:00",
  "engine_event_contract": {
-  "at": "2026-10-19T01:34:23Z",
+  "at": "2026-12-07T21:47:09Z",
   "conclusion": "success",
   "event": "push",
-  "sha": "b1f9e3d",
-  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/39185965742"
+  "sha": "51052d5",
+  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/47926785352"
  },
  "engine_tests": {
   "at": "2026-12-03T06:41:41Z",
@@ -24,13 +24,141 @@
  "execution_authorized": false,
  "lane": "CL",
  "malformed_events": [],
- "peer_packet_age_s": 864.3,
+ "peer_packet_age_s": 673.226638,
+ "policy": {
+  "components": {
+   "canonical_gate": {
+    "delivery_floor_24h": 1,
+    "env_delivery_floor": "CL_WATCH_CANONICAL_GATE_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_CANONICAL_GATE_MAX_AGE_S",
+    "max_age_s": 93600,
+    "mode": "scheduled",
+    "repo": "reppiks490/Icarus",
+    "source": "default: the canonical gate lives in reppiks490/Icarus; its schedule is read remotely by the monitor, and 26 h / 1 run per 24 h is the conservative fallback when that read fails.",
+    "workflow": "live-engine-federation-gate.yml"
+   },
+   "engine_event_contract": {
+    "delivery_floor_24h": null,
+    "env_delivery_floor": "CL_WATCH_ENGINE_EVENT_CONTRACT_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_ENGINE_EVENT_CONTRACT_MAX_AGE_S",
+    "max_age_s": 3888000,
+    "mode": "event",
+    "repo": "reppiks490/Icarus-engine",
+    "source": "default: push/path-triggered workflow with no committed schedule; 45 days is the conservative dead-workflow ceiling.",
+    "workflow": "brain-federation-contract.yml"
+   },
+   "engine_tests": {
+    "delivery_floor_24h": null,
+    "env_delivery_floor": "CL_WATCH_ENGINE_TESTS_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_ENGINE_TESTS_MAX_AGE_S",
+    "max_age_s": 3888000,
+    "mode": "event",
+    "repo": "reppiks490/Icarus-engine",
+    "source": "default: push-triggered workflow with no committed schedule; 45 days is the conservative dead-workflow ceiling.",
+    "workflow": "tests.yml"
+   },
+   "peer_packet": {
+    "delivery_floor_24h": null,
+    "env_delivery_floor": "CL_WATCH_PEER_PACKET_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_PEER_PACKET_MAX_AGE_S",
+    "max_age_s": 1800,
+    "mode": "input",
+    "source": "consumer contract: the peer packet's observed_at must be no more than 1800 s old; 30 min is the existing freshness window."
+   }
+  },
+  "delivery": {
+   "canonical_gate": {
+    "cadence_unknown": false,
+    "delivery_floor_24h": 2,
+    "env_delivery_floor": "CL_WATCH_CANONICAL_GATE_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_CANONICAL_GATE_MAX_AGE_S",
+    "expected_runs_24h": 4,
+    "mode": "scheduled",
+    "remote_crons": [
+     "17 */6 * * *"
+    ],
+    "repo": "reppiks490/Icarus",
+    "schedule_derivation": "remote",
+    "schedule_fallback_reason": null,
+    "schedule_remote": {
+     "key": "canonical_gate",
+     "path": ".github/workflows/live-engine-federation-gate.yml",
+     "ref": "main",
+     "repo": "reppiks490/Icarus"
+    },
+    "schedule_source": "reppiks490/Icarus@main:.github/workflows/live-engine-federation-gate.yml",
+    "source": "derived from reppiks490/Icarus@main:.github/workflows/live-engine-federation-gate.yml: 4 scheduled runs/24 h; floor is 50% = 2.",
+    "workflow": "live-engine-federation-gate.yml"
+   },
+   "interrepo-peer-intelligence": {
+    "cadence_unknown": false,
+    "delivery_floor_24h": null,
+    "env_delivery_floor": "CL_WATCH_INTERREPO_PEER_INTELLIGENCE_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_INTERREPO_PEER_INTELLIGENCE_MAX_AGE_S",
+    "mode": "chained",
+    "repo": "reppiks490/Icarus-engine",
+    "schedule_derivation": "chained-unmeasured",
+    "source": "committed schedule seeds a workflow_dispatch chain; chained delivery cannot be measured by schedule-triggered run counts.",
+    "workflow": "interrepo-peer-intelligence.yml"
+   },
+   "restored-five-durability-watchdog": {
+    "cadence_unknown": false,
+    "delivery_floor_24h": 144,
+    "env_delivery_floor": "CL_WATCH_RESTORED_FIVE_DURABILITY_WATCHDOG_DELIVERY_FLOOR",
+    "env_max_age": "CL_WATCH_RESTORED_FIVE_DURABILITY_WATCHDOG_MAX_AGE_S",
+    "expected_runs_24h": 288,
+    "mode": "scheduled",
+    "repo": "reppiks490/Icarus-engine",
+    "schedule_derivation": "committed",
+    "schedule_source": ".github/workflows/restored-five-durability-watchdog.yml",
+    "source": "derived from .github/workflows/restored-five-durability-watchdog.yml: 288 scheduled runs/24 h; floor is 50% = 144.",
+    "workflow": "restored-five-durability-watchdog.yml"
+   }
+  },
+  "policy_version": 2
+ },
  "reasons": [
-  "canonical_gate: failure (2026-12-07T08:09:30Z, efc30f7)"
+  "canonical_gate: failure (2026-12-07T08:09:30Z, efc30f7)",
+  "delivery canonical_gate: 0 successful scheduled runs in 24h below floor 2 (attempted 1)",
+  "delivery interrepo-peer-intelligence: chained workflow_dispatch delivery is UNKNOWN; schedule-triggered runs do not measure it",
+  "delivery restored-five-durability-watchdog: 6 successful scheduled runs in 24h below floor 144 (attempted 6)"
  ],
+ "schedule_derivation": {
+  "canonical_gate": {
+   "cadence_unknown": false,
+   "expected_runs_24h": 4,
+   "schedule_derivation": "remote",
+   "schedule_fallback_reason": null,
+   "schedule_source": "reppiks490/Icarus@main:.github/workflows/live-engine-federation-gate.yml"
+  },
+  "interrepo-peer-intelligence": {
+   "cadence_unknown": false,
+   "expected_runs_24h": null,
+   "schedule_derivation": "chained-unmeasured",
+   "schedule_fallback_reason": null,
+   "schedule_source": null
+  },
+  "restored-five-durability-watchdog": {
+   "cadence_unknown": false,
+   "expected_runs_24h": 288,
+   "schedule_derivation": "committed",
+   "schedule_fallback_reason": null,
+   "schedule_source": ".github/workflows/restored-five-durability-watchdog.yml"
+  }
+ },
  "scheduled_runs_24h": {
-  "interrepo-peer-intelligence": 2,
-  "restored-five-durability-watchdog": 7
+  "canonical_gate": {
+   "attempted": 1,
+   "succeeded": 0
+  },
+  "interrepo-peer-intelligence": {
+   "attempted": 1,
+   "succeeded": 0
+  },
+  "restored-five-durability-watchdog": {
+   "attempted": 6,
+   "succeeded": 6
+  }
  },
  "verdict": "RED"
 }

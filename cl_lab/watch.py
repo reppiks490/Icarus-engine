@@ -103,7 +103,7 @@ def _age_s(stamp, now):
     t = parse_aware_utc(stamp)
     if t is None:
         return None
-    return round((now - t).total_seconds(), 1)
+    return (now - t).total_seconds()
 
 
 def packet_age(root, now):
@@ -170,6 +170,8 @@ def assess(state, now=None, policy=None):
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
+    if not isinstance(state, dict):
+        return "UNKNOWN", ["federation state is not an object"]
     if policy is None:
         policy = load_policy(".")
     if not isinstance(policy, dict):
@@ -188,6 +190,10 @@ def assess(state, now=None, policy=None):
         if not isinstance(row, dict):
             statuses.append("unknown")
             reasons.append(f"{key}: policy component is not an object")
+            continue
+        if key in ("canonical_gate", "engine_event_contract", "engine_tests") and row.get("mode") == "input":
+            statuses.append("unknown")
+            reasons.append(f"{key}: required workflow cannot be an input-only component")
             continue
         if key == "peer_packet" or row.get("mode") == "input":
             # Input rows (the peer packet) are checked by their own rule below.
@@ -256,7 +262,16 @@ def assess(state, now=None, policy=None):
         reasons.append(f"{len(bad)} malformed custom-agent event(s)")
 
     counts = state.get("scheduled_runs_24h")
-    for key, row in (policy.get("delivery") or {}).items():
+    delivery = policy.get("delivery")
+    if not isinstance(delivery, dict):
+        statuses.append("unknown")
+        reasons.append("delivery policy unavailable or malformed")
+        delivery = {}
+    for key, row in delivery.items():
+        if not isinstance(row, dict):
+            statuses.append("unknown")
+            reasons.append(f"delivery {key}: policy row is not an object")
+            continue
         if row.get("mode") == "chained":
             statuses.append("unknown")
             reasons.append(f"delivery {key}: chained workflow_dispatch delivery is UNKNOWN; "

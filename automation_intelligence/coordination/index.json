@@ -578,6 +578,55 @@
       "status": "active"
     },
     {
+      "actor": "ChatGPT",
+      "branch": "audit/convergence-20261207-0743",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/runtime.py",
+        "icarus_engine/server.py",
+        "tests_engine/test_mffu_http.py",
+        "automation_intelligence/mcp_interface/events/20261207T101221Z_convergence_watch_strict_boundaries.json"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/runtime.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_http.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261207T101221Z_convergence_watch_strict_boundaries.json",
+          "repo": "reppiks490/Icarus-engine"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#581",
+        "pr:reppiks490/Icarus-engine#310",
+        "policy:live-execution-disabled"
+      ],
+      "goal": "Cross-system exact-head release/evidence review and additive offline acceptance harness; preserve live runtime and no-spend boundaries",
+      "home_repo": "reppiks490/icarus-context-ledger",
+      "last_event_at_utc": "2026-12-07T10:15:38Z",
+      "latest_summary": "MFFU PR #581 composed both original branches and exact main, then repaired observed source-integrity failure without raising thresholds. Engine PR #310 fixed five boundary regressions and added required MCP event after actual hosted failure. Both mergeable, latest CI/native review remains distinct; no live authority or deployment.",
+      "latest_type": "HANDOFF",
+      "model_family": "openai",
+      "phase": "exact-head-review",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "chatgpt-20261207-ecosystem-convergence-0743",
+      "stale": true,
+      "status": "active"
+    },
+    {
       "actor": "Codebuff",
       "branch": "codebuff/peer-heartbeat-20261203",
       "cooperates_with": [],
@@ -2914,34 +2963,22 @@
       "model_family": "openai",
       "phase": "hosted-checks-and-review",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_mobile_gateway/push.py",
-        "icarus_mobile_gateway/server.py"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_mobile_gateway/push.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_mobile_gateway/server.py",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "pepe-icarus-publisher-20261207",
-      "stale": false,
+      "stale": true,
       "status": "active"
     }
   ],
   "collisions": [],
   "counts": {
-    "active": 50,
+    "active": 51,
     "collisions": 0,
-    "stale": 49,
+    "stale": 51,
     "terminal": 36
   },
-  "generated_at_utc": "2026-12-07T03:53:01.401864Z",
+  "generated_at_utc": "2026-12-07T12:24:04.411896Z",
   "owner_status": {
     "claude": {
       "active": false,

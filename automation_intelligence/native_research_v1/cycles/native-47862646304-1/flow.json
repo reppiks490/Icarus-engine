@@ -1,0 +1,94 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "bybit_spot: acquisition failed (HTTPError)",
+    "bybit_linear: acquisition failed (HTTPError)",
+    "Direct NQ/MNQ, GC/MGC, SI, DXY and volatility indices not acquired by this public worker.",
+    "Twelve Data and Massive connector credentials not exported; no entitlement inferred.",
+    "No historical trade signs, depth sequence, liquidations, OI, funding or basis collected."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "1ac0dc7ef14b43875cad7fe8bb8aa0b5789c3bac",
+  "completed_at_utc": "2026-12-07T16:15:10.969916Z",
+  "event_paths": [
+    "automation_intelligence/mcp_interface/events/native-47862646304-1_native_flow.json"
+  ],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-47862646304-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "e1a781759e0a7c5fbbee9425ed936d9ec53c382698d7721c0768af99568fc779",
+  "lane": "flow",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "model": "Qwen/Qwen3-1.7B-GGUF@90862c4:Q8_0",
+    "payload": {
+      "conflicts": [],
+      "data_gaps": [],
+      "execution_authorized": false,
+      "lane": "flow",
+      "net_new_delta": "LOCAL_NEXT_TEST_SELECTION",
+      "summary": "Does the next completed hour retain joint range and turnover expansion?"
+    },
+    "response_id": "local-181f780ddb42a16514ffe1b3",
+    "status": "GENERATED"
+  },
+  "measurements": {
+    "conflicts": [],
+    "current": [
+      {
+        "baseline_count": 28,
+        "baseline_end": 1796655600,
+        "baseline_start": 1796554800,
+        "end": 1796659200,
+        "lane_key": "coinbase_spot",
+        "provider": "coinbase",
+        "range": 1584.1600000000035,
+        "range_z": 5.744645827361344,
+        "representation": "BTC-USD spot",
+        "start": 1796655600,
+        "state": "JOINT_EXPANSION",
+        "volume": 3503.85351741,
+        "volume_z": 6.736893447663466
+      },
+      {
+        "baseline_count": 28,
+        "baseline_end": 1796655600,
+        "baseline_start": 1796554800,
+        "end": 1796659200,
+        "lane_key": "kraken_spot",
+        "provider": "kraken",
+        "range": 1595.199999999997,
+        "range_z": 5.686033030052776,
+        "representation": "BTC-USD spot",
+        "start": 1796655600,
+        "state": "JOINT_EXPANSION",
+        "volume": 967.80397273,
+        "volume_z": 3.1931543789483032
+      }
+    ],
+    "gaps": [
+      "bybit_spot: acquisition failed (HTTPError)",
+      "bybit_linear: acquisition failed (HTTPError)",
+      "Direct NQ/MNQ, GC/MGC, SI, DXY and volatility indices not acquired by this public worker.",
+      "Twelve Data and Massive connector credentials not exported; no entitlement inferred.",
+      "No historical trade signs, depth sequence, liquidations, OI, funding or basis collected."
+    ],
+    "limits": [
+      "Candle volume is representation-specific reported activity, not directional order flow.",
+      "No depth-history, liquidation, absorption or cross-asset causal claim."
+    ],
+    "provider_family_count": 2,
+    "status": "VERIFIED",
+    "summary": "coinbase_spot: JOINT_EXPANSION; kraken_spot: JOINT_EXPANSION"
+  },
+  "outcome": "MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-47744636396-1/flow.json",
+  "run_id": "native-47862646304-1-flow",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-07T16:15:03.426853Z",
+  "substantive_work_performed": true,
+  "summary": "coinbase_spot: JOINT_EXPANSION; kraken_spot: JOINT_EXPANSION",
+  "worker": "GITHUB_ACTIONS"
+}

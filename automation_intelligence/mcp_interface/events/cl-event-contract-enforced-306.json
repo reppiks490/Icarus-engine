@@ -1,0 +1,26 @@
+{
+  "at_utc": "2026-12-06T19:05:00Z",
+  "category": "REPAIR",
+  "event_id": "cl-event-contract-enforced-306",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "issue": 306,
+      "pre_fix": "unlisted source + execution_authorized true + invalid category + wrong schema_version passed the corpus test and the monitor",
+      "post_fix": "same event rejected naming execution_authorized and category; module path printed",
+      "suites": "default 1443 passed; tests_cl 169 passed"
+    }
+  ],
+  "execution_authorized": false,
+  "paths": [
+    "icarus_engine/federation_event_contract.py"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "LOW",
+  "source": "FLOW_AUTOMATION",
+  "status": "DONE",
+  "summary": "Federation event contract now enforced for every source: the #306 bypass (unlisted source escaping structure and value rules) is closed by a shared validator used by the corpus test and cl_lab.watch.",
+  "surface": [
+    "Federation event contract enforcement (issue #306)"
+  ]
+}

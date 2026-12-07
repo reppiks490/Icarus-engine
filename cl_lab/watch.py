@@ -12,12 +12,13 @@ reasons change, and closes it when GREEN. Writes the JSON only when the verdict 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+
+from icarus_engine.federation_event_contract import scan as scan_events
 
 API = "https://api.github.com"
 ENGINE = "reppiks490/Icarus-engine"
@@ -72,31 +73,21 @@ def packet_age(root, now):
 
 
 def malformed_events(root):
-    try:
-        producer = json.load(open(os.path.join(root, "automation_intelligence/mcp_interface/contract.json")))
-        consumer = json.load(open(os.path.join(root, "automation_intelligence/mcp_interface/icarus_consumer_contract.json")))
-    except (OSError, ValueError):
+    """Every event is classified structurally before any source filtering.
+
+    The rules live in icarus_engine.federation_event_contract so the monitor and
+    the corpus test cannot drift apart; an unlisted source is no longer an
+    escape hatch (#306).
+    """
+    result = scan_events(root)
+    if result["unreadable"]:
         return ["contract unreadable"]
-    req = set(producer.get("required_fields") or [])
-    legacy = {s.lower() for s in consumer.get("event_validation", {}).get("legacy_relaxed_blob_shas", [])}
-    bad = []
-    d = os.path.join(root, EVENTS)
-    for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        if not name.endswith(".json"):
-            continue
-        p = os.path.join(d, name)
-        raw = open(p, "rb").read()
-        blob = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
-        try:
-            ev = json.loads(raw)
-        except ValueError:
-            bad.append(f"{name}: invalid JSON")
-            continue
-        if str(ev.get("source") or "").upper() not in set(consumer.get("accepted_sources", [])):
-            continue
-        missing = sorted(req - set(ev))
-        if missing and blob not in legacy:
-            bad.append(f"{name}: missing {','.join(missing)}")
+    bad = list(result["problems"])
+    if result["events_missing"]:
+        return bad + [f"events directory missing: {EVENTS}"]
+    for event in result["events"]:
+        if event["reasons"]:
+            bad.append(f"{event['name']}: {'; '.join(event['reasons'])}")
     return bad
 
 

@@ -70,7 +70,15 @@ def test_monitor_checks_publication_history_and_latest_packet_age(
         if "event=schedule" in path:
             scheduled.append(path)
             return {"total_count": 300}
-        return {"workflow_runs": [{"conclusion": "success", "created_at": NOW.isoformat()}]}
+        repo = urlsplit(path).path.split("/actions/workflows/")[0].removeprefix("/repos/")
+        assert repo in (watch.CANON, watch.ENGINE)
+        return {"workflow_runs": [{
+            "event": "push",
+            "head_branch": "main",
+            "head_repository": {"full_name": repo},
+            "conclusion": "success",
+            "created_at": NOW.isoformat(),
+        }]}
 
     watchdog = tmp_path / ".github/workflows/restored-five-durability-watchdog.yml"
     watchdog.parent.mkdir(parents=True)

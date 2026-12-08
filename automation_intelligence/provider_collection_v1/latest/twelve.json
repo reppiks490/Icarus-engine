@@ -1,84 +1,56 @@
 {
   "catalog": {
-    "asset_datasets_collected": 1,
+    "asset_datasets_collected": 0,
     "asset_templates": 162,
-    "assets": 76044,
-    "collected_operations": 9,
+    "assets": 76054,
+    "collected_operations": 8,
     "denied_operations": 1,
     "operations": 185,
-    "pending_pages": 2149,
+    "pending_pages": 2157,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 4
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-07T21:55:40.180457+00:00",
+  "completed_at_utc": "2026-12-08T07:45:21.735346+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
   "providers": {
     "twelve": {
-      "archive_status": [],
+      "archive_status": [
+        "ENCRYPTED_AES256_GCM"
+      ],
       "blocked": [
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/rsi"
+          "operation": "twelve:get:/avg"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/add"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/cci"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/adosc"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/sarext"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/adx"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/ceil"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/adxr"
+          "operation": "twelve:get:/avgprice"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "twelve:get:/rvol"
+          "operation": "twelve:get:/balance_sheet"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "twelve:get:/analyst_ratings/light"
+          "operation": "twelve:get:/balance_sheet/consolidated"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/cmo"
+          "operation": "twelve:get:/bbands"
         },
         {
           "asset_specific": true,
-          "failure_code": "403",
-          "operation": "twelve:get:/analyst_ratings/us_equities"
+          "failure_code": "404",
+          "operation": "twelve:get:/beta"
         },
         {
           "asset_specific": true,
@@ -87,54 +59,53 @@
         },
         {
           "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/apo"
+          "failure_code": "403",
+          "operation": "twelve:get:/cash_flow"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/cross_listings"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/cash_flow/consolidated"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/cross_listings"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/coppock"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/aroon"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/sar"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/aroonosc"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/correl"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/atr"
+          "operation": "twelve:get:/cci"
         }
       ],
-      "collected_pages": 0,
-      "collected_rows": 0,
+      "collected_pages": 8,
+      "collected_rows": 5310,
       "credential_present": true,
       "endpoint_count": 185,
       "requests": 20,
       "research_features": [],
-      "status": "BLOCKED",
-      "substantive_work_performed": false,
-      "verified_operations": []
+      "status": "COLLECTED_PARTIAL",
+      "substantive_work_performed": true,
+      "verified_operations": [
+        "twelve:get:/bonds",
+        "twelve:get:/commodities",
+        "twelve:get:/cryptocurrencies",
+        "twelve:get:/etfs",
+        "twelve:get:/exchanges",
+        "twelve:get:/forex_pairs",
+        "twelve:get:/funds",
+        "twelve:get:/stocks"
+      ]
     }
   },
   "raw_payloads_public": false,
   "requests": 20,
-  "run_id": "providers-47926942605-1-twelve",
+  "run_id": "providers-48012441543-1-twelve",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-07T21:51:10.980537+00:00"
+  "started_at_utc": "2026-12-08T07:40:52.016797+00:00"
 }

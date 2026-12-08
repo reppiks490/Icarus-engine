@@ -1,0 +1,28 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261208-watchdog-heartbeat-fallback",
+  "at_utc": "2026-12-08T20:13:42.968155+00:00",
+  "category": "REPAIR",
+  "severity": "MEDIUM",
+  "status": "PENDING_VERIFICATION",
+  "source": "OpenAI Codex",
+  "summary": "Request the existing watchdog when its clock has missed delivery and the peer heartbeat is active.",
+  "surface": [
+    "Restored-five watchdog delivery"
+  ],
+  "paths": [
+    ".github/workflows/interrepo-peer-intelligence.yml",
+    ".github/workflows/restored-five-durability-watchdog.yml",
+    "tools/ensure_watchdog_delivery.py"
+  ],
+  "evidence": [
+    {
+      "window_ended_at": "2026-12-08T18:53:09Z",
+      "scheduled_success": 3,
+      "scheduled_floor": 144,
+      "workflow_run_success": 17,
+      "focused_tests_passed": 37
+    }
+  ],
+  "execution_authorized": false
+}

@@ -1,0 +1,38 @@
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from tools.ensure_watchdog_delivery import requires_dispatch
+
+NOW = datetime(2026, 12, 8, 18, 0, tzinfo=timezone.utc)
+REPO = "reppiks490/Icarus-engine"
+
+
+def row(*, status="completed", conclusion="success", minutes=0, repo=REPO):
+    return {"head_branch": "main", "head_repository": {"full_name": repo}, "status": status,
+            "conclusion": conclusion, "updated_at": (NOW - timedelta(minutes=minutes)).isoformat()}
+
+
+def test_requests_fallback_after_a_gap():
+    assert requires_dispatch([row(conclusion="failure"), row(minutes=6), row(repo="fork/Icarus-engine")], REPO, NOW)
+
+
+def test_running_and_recent_success_prevent_duplicate_dispatch():
+    assert not requires_dispatch([row(status="queued", conclusion=None)], REPO, NOW)
+    assert not requires_dispatch([row(minutes=5)], REPO, NOW)
+
+
+def test_invalid_success_timestamp_is_reported():
+    with pytest.raises(ValueError, match="completion time"):
+        requires_dispatch([row(minutes=-1)], REPO, NOW)
+
+
+def test_fallback_cannot_wake_the_peer_publisher_back_up():
+    workflows = Path(".github/workflows")
+    watchdog = (workflows / "restored-five-durability-watchdog.yml").read_text()
+    peer = (workflows / "interrepo-peer-intelligence.yml").read_text()
+    label = "Restored watchdog peer heartbeat fallback"
+    assert f"inputs.origin == 'peer-heartbeat' && '{label}'" in watchdog
+    assert f"github.event.workflow_run.display_title != '{label}'" in peer
+    assert 'refresh_packet "$iteration"\n            ensure_watchdog' in peer

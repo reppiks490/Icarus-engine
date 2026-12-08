@@ -112,6 +112,19 @@ def test_apex_council_contains_expected_internal_specialists_and_is_shadow_only(
     assert result.quorum_met is True
 
 
+@pytest.mark.parametrize("distinct", [1, 9])
+def test_duplicate_specialist_identity_cannot_satisfy_quorum(distinct):
+    council = ApexCouncilAgent()
+    roster = council.members
+    council.members = roster[:distinct] + (roster[0],) * (len(roster) - distinct)
+    result = council.evaluate(strong())
+    assert len(result.child_verdicts) == len(roster)
+    assert result.quorum_met is False
+    assert result.decision == "reject"
+    assert result.shadow_eligible is False
+    assert result.execution_authorized is False
+
+
 def test_apex_council_hard_veto_beats_profitable_surface_metrics():
     result = ApexCouncilAgent().evaluate(strong(point_in_time_coverage=0.80))
     assert result.decision == "reject"

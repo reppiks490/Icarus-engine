@@ -1,0 +1,32 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "codex-council-vote-identity-20261208",
+  "at_utc": "2026-12-08T06:49:22Z",
+  "category": "REPAIR",
+  "status": "DONE",
+  "severity": "LOW",
+  "source": "CODEX_ENGINEERING",
+  "summary": "Reject duplicated specialist verdict identities when computing advisory council quorum.",
+  "surface": [
+    "Apex Council",
+    "Research evidence"
+  ],
+  "paths": [
+    "icarus_engine/agents/apex.py",
+    "tests_engine/test_agent_fabric.py"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "fixture": "tests_engine/test_agent_fabric.py::test_duplicate_specialist_identity_cannot_satisfy_quorum",
+      "distinct_member_counts": [
+        1,
+        9
+      ],
+      "before": "both fixtures failed",
+      "after": "both fixtures passed"
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false
+}

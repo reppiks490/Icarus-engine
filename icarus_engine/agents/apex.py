@@ -61,7 +61,10 @@ class ApexCouncilAgent:
         veto_agents = tuple(item.agent for item in children if item.veto)
         non_reject = sum(item.decision != "reject" for item in children)
         promote_votes = sum(item.decision == "promote" for item in children)
-        quorum_met = non_reject >= self.config.quorum
+        # Repeated identities also distort the median and promote count. A
+        # malformed roster cannot qualify a candidate, even at numerical quorum.
+        unique_members = {item.agent for item in children}
+        quorum_met = len(unique_members) == len(children) and non_reject >= self.config.quorum
         scores = tuple(item.score for item in children)
         score = clamp01(median(scores))
         disagreement = pstdev(scores) if len(scores) > 1 else 0.0

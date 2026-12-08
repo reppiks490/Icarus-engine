@@ -129,7 +129,7 @@ def test_scheduled_query_counts_only_successful_completed_runs(monkeypatch):
     got = watch.scheduled_runs_24h("r", "w.yml", token="t", now=NOW)
     assert got == {"attempted": 9, "succeeded": 9}
     assert len(paths) == 2
-    assert all("event=schedule" in path and "created=>" in path for path in paths)
+    assert all("event=schedule" in path and "created=2026-10-03T12:00:01Z..2026-10-04T12:00:00Z" in path for path in paths)
     assert any("status=success" in path for path in paths)
 
 
@@ -142,9 +142,10 @@ def test_shared_parser_rejects_naive_timestamps_everywhere():
     assert watch._age_s("2026-10-04T12:00:00+00:00", NOW) == 0.0
 
 
-def _runs_payload():
+def _runs_payload(path):
     return {"workflow_runs": [{"conclusion": "success", "created_at": "2026-10-04T12:00:00Z",
-                               "html_url": "u", "event": "schedule", "head_sha": "abc"}]}
+                               "html_url": "u", "event": "schedule", "head_sha": "abc", "head_branch": "main",
+                               "head_repository": {"full_name": path.split("/actions/")[0].removeprefix("/repos/")}}]}
 
 
 def test_canonical_gate_schedule_is_derived_from_the_sibling_repo(monkeypatch):
@@ -158,7 +159,7 @@ def test_canonical_gate_schedule_is_derived_from_the_sibling_repo(monkeypatch):
             return {"encoding": "base64", "content": content}
         if "event=schedule" in path:
             return {"total_count": 4}
-        return _runs_payload()
+        return _runs_payload(path)
 
     monkeypatch.setattr(watch, "_api", fake)
     st = watch.collect(str(ROOT), token="t", now=NOW)
@@ -176,7 +177,7 @@ def test_canonical_gate_remote_failure_falls_back_visibly(monkeypatch):
             raise urllib.error.HTTPError(path, 503, "unavailable", {}, None)
         if "event=schedule" in path:
             return {"total_count": 1}
-        return _runs_payload()
+        return _runs_payload(path)
 
     monkeypatch.setattr(watch, "_api", fake)
     st = watch.collect(str(ROOT), token="t", now=NOW)

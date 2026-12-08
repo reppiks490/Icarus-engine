@@ -26,7 +26,7 @@ import math
 import os
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from icarus_engine.federation_watch_policy import load_policy
 from icarus_engine.timeutil import parse_aware_utc
@@ -50,15 +50,26 @@ def _api(path, token=None, method="GET", body=None):
 
 
 def latest_main_run(repo, workflow, token=None):
-    for tok in (token, None):
+    # GitHub's branch filter can include PR runs from a branch named main.
+    # The filtered runs API returns at most 1,000 results, newest first.
+    base = f"/repos/{repo}/actions/workflows/{workflow}/runs?branch=main&status=completed&per_page=100"
+    for tok in ((token, None) if token else (None,)):
         try:
-            d = _api(f"/repos/{repo}/actions/workflows/{workflow}/runs?branch=main&status=completed&per_page=1", tok)
-            r = (d.get("workflow_runs") or [None])[0]
-            if not isinstance(r, dict):
-                return None
-            return dict(conclusion=r.get("conclusion"), at=r.get("created_at"), url=r.get("html_url"),
-                        event=r.get("event"), sha=(r.get("head_sha") or "")[:7])
-        except (urllib.error.HTTPError, OSError, ValueError, AttributeError, TypeError):
+            for page in range(1, 11):
+                rows = _api(f"{base}&page={page}", tok)["workflow_runs"]
+                if not isinstance(rows, list):
+                    return None
+                for r in rows:
+                    if r["event"] not in ("push", "workflow_dispatch", "schedule"):
+                        continue
+                    origin = r["head_repository"]["full_name"]
+                    if r["head_branch"] == "main" and origin.casefold() == repo.casefold():
+                        return dict(conclusion=r.get("conclusion"), at=r.get("created_at"), url=r.get("html_url"),
+                                    event=r["event"], sha=(r.get("head_sha") or "")[:7])
+                if len(rows) < 100:
+                    return None
+            return None
+        except (urllib.error.HTTPError, OSError, ValueError, AttributeError, KeyError, TypeError):
             continue
     return None
 
@@ -79,8 +90,11 @@ def scheduled_runs_24h(repo, workflow, token=None, now=None):
     cancelled runs are attempts, never delivery.
     """
     now = now or datetime.now(timezone.utc)
-    stamp = datetime.fromtimestamp(now.timestamp() - 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    base = f"/repos/{repo}/actions/workflows/{workflow}/runs?branch=main&event=schedule&created=>{stamp}&per_page=1"
+    # The API records creation times to whole seconds and includes both ends of a range.
+    end = now.astimezone(timezone.utc).replace(microsecond=0)
+    start = end - timedelta(days=1) + timedelta(seconds=1)
+    window = f"{start:%Y-%m-%dT%H:%M:%SZ}..{end:%Y-%m-%dT%H:%M:%SZ}"
+    base = f"/repos/{repo}/actions/workflows/{workflow}/runs?branch=main&event=schedule&created={window}&per_page=1"
     return {"attempted": _run_total(base, token),
             "succeeded": _run_total(base + "&status=success", token)}
 

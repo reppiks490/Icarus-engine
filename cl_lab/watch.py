@@ -9,7 +9,8 @@ Reads current state only (never repairs, never relaxes a check):
   * custom-agent events missing contract.json required fields (minus exact legacy blobs);
   * successful scheduled-run delivery over 24 h, with floors derived from the canonical
     gate's remote schedule in reppiks490/Icarus@main and from the committed schedules in
-    ``.github/workflows``; attempts are reported beside successes.
+    ``.github/workflows``; attempts are reported beside successes;
+  * the largest gap in committed peer packet heartbeats over the same window.
 With --issue it opens one "[CL] Federation health" issue when not GREEN, updates it when the
 reasons change, and closes it only on a fully-evidenced GREEN (no reasons). Writes the JSON only
 when the verdict or reasons change. Missing, stale, future, naive or unreadable inputs are never
@@ -30,11 +31,12 @@ from datetime import datetime, timezone
 from icarus_engine.federation_watch_policy import load_policy
 from icarus_engine.timeutil import parse_aware_utc
 
+from .heartbeat_delivery import PACKET_PATH as PEER, WINDOW, collect_heartbeat_delivery
+
 API = "https://api.github.com"
 ENGINE = "reppiks490/Icarus-engine"
 CANON = "reppiks490/Icarus"
 ISSUE_TITLE = "[CL] Federation health"
-PEER = "automation_intelligence/interrepo/latest.json"
 EVENTS = "automation_intelligence/mcp_interface/events"
 
 
@@ -78,7 +80,7 @@ def scheduled_runs_24h(repo, workflow, token=None, now=None):
     """
     now = now or datetime.now(timezone.utc)
     stamp = datetime.fromtimestamp(now.timestamp() - 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    base = f"/repos/{repo}/actions/workflows/{workflow}/runs?event=schedule&created=>{stamp}&per_page=1"
+    base = f"/repos/{repo}/actions/workflows/{workflow}/runs?branch=main&event=schedule&created=>{stamp}&per_page=1"
     return {"attempted": _run_total(base, token),
             "succeeded": _run_total(base + "&status=success", token)}
 
@@ -262,6 +264,7 @@ def assess(state, now=None, policy=None):
         reasons.append(f"{len(bad)} malformed custom-agent event(s)")
 
     counts = state.get("scheduled_runs_24h")
+    heartbeat = state.get("peer_heartbeat_delivery_24h")
     delivery = policy.get("delivery")
     if not isinstance(delivery, dict):
         statuses.append("unknown")
@@ -273,9 +276,22 @@ def assess(state, now=None, policy=None):
             reasons.append(f"delivery {key}: policy row is not an object")
             continue
         if row.get("mode") == "chained":
-            statuses.append("unknown")
-            reasons.append(f"delivery {key}: chained workflow_dispatch delivery is UNKNOWN; "
-                           "schedule-triggered runs do not measure it")
+            evidence = heartbeat if row.get("peer_packet_history") is True and isinstance(heartbeat, dict) else {}
+            gap = evidence.get("max_gap_s")
+            publications = evidence.get("publications")
+            if not (
+                not evidence.get("error")
+                and _finite_numeric(gap) and 0 <= gap <= WINDOW.total_seconds()
+                and type(publications) is int and publications >= 0
+                and _finite_numeric(peer_bound) and peer_bound > 0
+            ):
+                statuses.append("unknown")
+                detail = evidence.get("error") or "missing peer publication history or freshness bound"
+                reasons.append(f"delivery {key}: chained peer packet delivery is UNKNOWN ({detail})")
+            elif publications == 0 or gap > peer_bound:
+                statuses.append("fail")
+                reasons.append(f"delivery {key}: {publications} heartbeat publications in 24h; "
+                               f"largest gap {gap:g}s (limit {peer_bound:g}s)")
             continue
         if row.get("cadence_unknown"):
             statuses.append("unknown")
@@ -327,14 +343,19 @@ def collect(root=".", token=None, now=None):
         else:
             remote_texts[key] = text
     policy = load_policy(root, remote_texts=remote_texts, remote_errors=remote_errors)
+    delivery = policy.get("delivery") or {}
     counts = {key: scheduled_runs_24h(row["repo"], row["workflow"], token, now=now)
-              for key, row in (policy.get("delivery") or {}).items()}
+              for key, row in delivery.items() if row.get("mode") != "chained"}
+    peer_delivery = delivery.get("interrepo-peer-intelligence", {})
+    heartbeat = (collect_heartbeat_delivery(_api, peer_delivery["repo"], token, now=now)
+                 if peer_delivery.get("peer_packet_history") is True else None)
     st = dict(checked_at=now.isoformat(), lane="CL",
               canonical_gate=latest_main_run(CANON, "live-engine-federation-gate.yml", token),
               engine_event_contract=latest_main_run(ENGINE, "brain-federation-contract.yml", token),
               engine_tests=latest_main_run(ENGINE, "tests.yml", token),
               peer_packet_age_s=packet_age(root, now), malformed_events=malformed_events(root),
-              scheduled_runs_24h=counts, policy=policy, execution_authorized=False)
+              scheduled_runs_24h=counts, peer_heartbeat_delivery_24h=heartbeat,
+              policy=policy, execution_authorized=False)
     st["schedule_derivation"] = {
         key: {k: row.get(k) for k in ("schedule_derivation", "schedule_source",
                                       "schedule_fallback_reason", "cadence_unknown",

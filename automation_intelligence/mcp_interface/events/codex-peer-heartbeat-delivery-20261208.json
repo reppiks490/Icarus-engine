@@ -1,0 +1,44 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "codex-peer-heartbeat-delivery-20261208",
+  "at_utc": "2026-12-08T06:26:59Z",
+  "category": "REPAIR",
+  "status": "DONE",
+  "severity": "LOW",
+  "summary": "Measure federation peer packet delivery over 24 hours using committed heartbeat history and the existing peer freshness bound.",
+  "surface": [
+    "CL federation health monitor",
+    "MCP / Automation"
+  ],
+  "source": "CODEX_ENGINEERING",
+  "paths": [
+    "cl_lab/heartbeat_delivery.py",
+    "cl_lab/watch.py",
+    "icarus_engine/federation_watch_policy.py",
+    "tests/test_federation_heartbeat_delivery.py"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "pull_request": "https://github.com/reppiks490/Icarus-engine/pull/311",
+      "code_sha": "320a10c3c57c867f98a3075182239d6ca9f2b585",
+      "local_monitor_checks_passed": 42,
+      "hosted_pytest_run": 48001696882,
+      "hosted_pytest_versions_passed": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ]
+    },
+    {
+      "classification": "FACT",
+      "snapshot_sha": "3bc152eff5b0420690e5fcb82d705354e55dff4c",
+      "window_ended_at_utc": "2026-12-08T06:22:53.197055Z",
+      "peer_publications": 76,
+      "peer_max_gap_seconds": 1212,
+      "federation_verdict": "RED"
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false
+}

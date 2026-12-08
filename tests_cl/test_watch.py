@@ -298,3 +298,42 @@ def test_invalid_delivery_policy_returns_unknown():
 def test_invalid_state_returns_unknown():
     for state in (None, [], "invalid"):
         assert watch.assess(state, now=NOW, policy=CLEAN_POLICY)[0] == "UNKNOWN"
+
+
+def test_event_scan_reports_unattributable_and_nonobject_records(tmp_path):
+    interface = tmp_path / "automation_intelligence/mcp_interface"
+    events = interface / "events"
+    events.mkdir(parents=True)
+    (interface / "contract.json").write_text(json.dumps({"required_fields": ["source", "at_utc"]}))
+    (interface / "icarus_consumer_contract.json").write_text(json.dumps({"accepted_sources": ["FLOW"]}))
+    for name, value in (("array", []), ("blank", {"source": " ", "at_utc": "t"}),
+                        ("missing", {}), ("unknown", {"source": "OTHER"})):
+        (events / f"{name}.json").write_text(json.dumps(value))
+    assert watch.malformed_events(str(tmp_path)) == [
+        "array.json: invalid event shape", "blank.json: missing source",
+        "missing.json: missing at_utc,source",
+    ]
+
+
+def test_malformed_contract_shapes_make_the_scan_unavailable(tmp_path):
+    interface = tmp_path / "automation_intelligence/mcp_interface"
+    (interface / "events").mkdir(parents=True)
+    producer = {"required_fields": ["source"]}
+    consumer = {"accepted_sources": ["FLOW"]}
+    cases = [(None, consumer), (producer, []), ({"required_fields": []}, consumer),
+             (producer, {"accepted_sources": []}), (producer, {"accepted_sources": "FLOW"}),
+             (producer, {**consumer, "event_validation": []}),
+             (producer, {**consumer, "event_validation": {"legacy_relaxed_blob_shas": [None]}})]
+    for prod, cons in cases:
+        (interface / "contract.json").write_text(json.dumps(prod))
+        (interface / "icarus_consumer_contract.json").write_text(json.dumps(cons))
+        problems = watch.malformed_events(str(tmp_path))
+        assert problems and problems[0].startswith("contract unreadable")
+        assert watch.assess(_state(malformed_events=problems), now=NOW, policy=CLEAN_POLICY)[0] == "UNKNOWN"
+
+
+def test_nonobject_peer_packet_has_unknown_age(tmp_path):
+    peer = tmp_path / watch.PEER
+    peer.parent.mkdir(parents=True)
+    peer.write_text("[]")
+    assert watch.packet_age(str(tmp_path), NOW) is None

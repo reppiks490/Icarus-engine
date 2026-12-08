@@ -30,10 +30,7 @@ def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     assert "  schedule:\n" in text
     assert "  workflow_dispatch:\n" in text
 
-    # Every entry point is chain-mode and dispatches a successor. A skipped
-    # job still consumes the single pending concurrency slot, which could
-    # strand the chain when the active run ends, so there must be no
-    # job-level skip.
+    # Export entry points keep the successor dispatch before setup.
     assert "CHAIN_MODE: ${{ inputs.mode != 'single' }}" in text
     dispatch = (
         "gh workflow run interrepo-peer-intelligence.yml "
@@ -69,10 +66,11 @@ def test_every_peer_workflow_entry_point_continues_the_heartbeat() -> None:
     assert 'MAX_REFRESHES: "15"' in text
     assert "timeout-minutes: 350" in text
     assert "actions: write" in text
-    # No job-level condition may skip the export job, which would consume the
-    # single pending concurrency slot without replacing the chain. Step-level
-    # conditions are indented eight spaces; four spaces is the job level.
-    assert "\n    if:" not in text
+    # Fallback checks and their completion events use a separate concurrency group.
+    concurrency = text.split("\nconcurrency:\n", 1)[1].split("\njobs:", 1)[0]
+    assert "inputs.mode == 'watchdog-check'" in concurrency
+    assert "display_title == 'Restored watchdog peer heartbeat fallback'" in concurrency
+    assert "&& 'peer-watchdog-check' || 'interrepo-peer-intelligence'" in concurrency
 
 
 def test_heartbeat_exporter_writes_real_revision_bound_packet(tmp_path) -> None:

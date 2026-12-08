@@ -361,9 +361,7 @@ def test_peer_export_contract_and_workflow_are_research_only():
     assert "automation-durability-watchdog" in workflow
     assert "restored-five-durability-watchdog" in workflow
     assert "restored-five-native-liveness" in workflow
-    # A skipped job would still occupy the single pending concurrency slot and
-    # could strand the chain, so every entry point must run chain-mode.
-    assert "    if: >-" not in workflow
+    assert "&& 'peer-watchdog-check' || 'interrepo-peer-intelligence'" in workflow
     assert '"automation_intelligence/mcp_interface/events/**"' in workflow
     assert '"automation_intelligence/mcp_interface/research_runs/**"' in workflow
     assert "permissions:\n  contents: write\n  actions: write" in workflow

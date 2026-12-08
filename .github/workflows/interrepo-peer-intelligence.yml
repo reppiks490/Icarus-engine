@@ -45,11 +45,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "chain keeps refreshing and dispatches a successor; single exports once"
+        description: "chain refreshes repeatedly; single exports once; watchdog-check checks watchdog delivery"
         type: choice
         options:
           - chain
           - single
+          - watchdog-check
         default: chain
 
 permissions:
@@ -57,13 +58,20 @@ permissions:
   actions: write
 
 concurrency:
-  group: interrepo-peer-intelligence
-  # Export writes revision-bound receipts; later skipped events must not
-  # interrupt the current writer. Keep one running export and one pending run.
+  # Skipped exports must never displace the peer heartbeat's pending successor.
+  group: >-
+    ${{ (inputs.mode == 'watchdog-check' ||
+         github.event.workflow_run.display_title == 'Restored watchdog peer heartbeat fallback')
+        && 'peer-watchdog-check' || 'interrepo-peer-intelligence' }}
   cancel-in-progress: false
 
 jobs:
   export:
+    # A fallback requested by this job cannot replace its queued successor.
+    if: >-
+      inputs.mode != 'watchdog-check' &&
+      (github.event_name != 'workflow_run' ||
+       github.event.workflow_run.display_title != 'Restored watchdog peer heartbeat fallback')
     runs-on: ubuntu-latest
     # 15 refreshes at 20 minutes plus checkout/export overhead stays under the
     # six-hour job ceiling. The successor is already queued behind this run.
@@ -198,17 +206,41 @@ jobs:
             exit 1
           fi
 
+          ensure_watchdog() {
+            if ! python -m tools.ensure_watchdog_delivery; then
+              echo "::warning::Watchdog fallback could not be requested. Check watchdog runs and permissions."
+            fi
+          }
+
           refresh_packet 1
 
           if [ "$CHAIN_MODE" != "true" ]; then
             exit 0
           fi
 
+          ensure_watchdog
           iteration=2
           while [ "$iteration" -le "$MAX_REFRESHES" ]; do
             sleep "$HEARTBEAT_SECONDS"
             refresh_packet "$iteration"
+            ensure_watchdog
             iteration=$((iteration + 1))
           done
 
           echo "PEER_HEARTBEAT_CHAIN_WINDOW_COMPLETE=1"
+
+  watchdog-check:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'watchdog-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check watchdog delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.ensure_watchdog_delivery

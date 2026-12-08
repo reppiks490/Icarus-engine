@@ -6,7 +6,7 @@
   "sha": "13bb51c",
   "url": "https://github.com/reppiks490/Icarus/actions/runs/47967066685"
  },
- "checked_at": "2026-12-08T05:16:41.179606+00:00",
+ "checked_at": "2026-12-08T06:58:48.494062+00:00",
  "engine_event_contract": {
   "at": "2026-12-07T21:47:09Z",
   "conclusion": "success",
@@ -15,16 +15,24 @@
   "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/47926785352"
  },
  "engine_tests": {
-  "at": "2026-12-07T21:47:06Z",
-  "conclusion": "success",
+  "at": "2026-12-08T06:57:39Z",
+  "conclusion": "cancelled",
   "event": "push",
-  "sha": "51052d5",
-  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/47926778532"
+  "sha": "4fe7a68",
+  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/48006537061"
  },
  "execution_authorized": false,
  "lane": "CL",
  "malformed_events": [],
- "peer_packet_age_s": 698.179606,
+ "peer_heartbeat_delivery_24h": {
+  "head_sha": "8a1a88d2afb53e92a78f8dc3a92cfa57e6c01d53",
+  "last_publication_at": "2026-12-08T06:45:17+00:00",
+  "max_gap_s": 1212.0,
+  "observed_from": "2026-12-07T06:58:48.494062+00:00",
+  "observed_through": "2026-12-08T06:58:48.494062+00:00",
+  "publications": 76
+ },
+ "peer_packet_age_s": 811.494062,
  "policy": {
   "components": {
    "canonical_gate": {
@@ -96,9 +104,10 @@
     "env_delivery_floor": "CL_WATCH_INTERREPO_PEER_INTELLIGENCE_DELIVERY_FLOOR",
     "env_max_age": "CL_WATCH_INTERREPO_PEER_INTELLIGENCE_MAX_AGE_S",
     "mode": "chained",
+    "peer_packet_history": true,
     "repo": "reppiks490/Icarus-engine",
-    "schedule_derivation": "chained-unmeasured",
-    "source": "committed schedule seeds a workflow_dispatch chain; chained delivery cannot be measured by schedule-triggered run counts.",
+    "schedule_derivation": "chained-peer-packet-history",
+    "source": "Committed peer packet heartbeats measure delivery for the workflow_dispatch chain. The largest publication gap uses the peer packet freshness bound.",
     "workflow": "interrepo-peer-intelligence.yml"
    },
    "restored-five-durability-watchdog": {
@@ -119,8 +128,8 @@
  },
  "reasons": [
   "canonical_gate: failure (2026-12-08T01:59:04Z, 13bb51c)",
+  "engine_tests: cancelled (2026-12-08T06:57:39Z, 4fe7a68)",
   "delivery canonical_gate: 0 successful scheduled runs in 24h below floor 2 (attempted 2)",
-  "delivery interrepo-peer-intelligence: chained workflow_dispatch delivery is UNKNOWN; schedule-triggered runs do not measure it",
   "delivery restored-five-durability-watchdog: 3 successful scheduled runs in 24h below floor 144 (attempted 4)"
  ],
  "schedule_derivation": {
@@ -134,7 +143,7 @@
   "interrepo-peer-intelligence": {
    "cadence_unknown": false,
    "expected_runs_24h": null,
-   "schedule_derivation": "chained-unmeasured",
+   "schedule_derivation": "chained-peer-packet-history",
    "schedule_fallback_reason": null,
    "schedule_source": null
   },
@@ -148,10 +157,6 @@
  },
  "scheduled_runs_24h": {
   "canonical_gate": {
-   "attempted": 2,
-   "succeeded": 0
-  },
-  "interrepo-peer-intelligence": {
    "attempted": 2,
    "succeeded": 0
   },

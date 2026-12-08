@@ -131,10 +131,11 @@ DEFAULTS = {
             "repo": ENGINE,
             "workflow": "interrepo-peer-intelligence.yml",
             "mode": "chained",
+            "peer_packet_history": True,
             "delivery_floor_24h": None,
             "source": (
-                "committed schedule seeds a workflow_dispatch chain; chained "
-                "delivery cannot be measured by schedule-triggered run counts."
+                "Committed peer packet heartbeats measure delivery for the workflow_dispatch "
+                "chain. The largest publication gap uses the peer packet freshness bound."
             ),
         },
         "restored-five-durability-watchdog": {
@@ -345,7 +346,7 @@ def _derive_delivery(root: Path | str, row: dict, remote_texts=None, remote_erro
     if row.get("mode") == "chained":
         row["delivery_floor_24h"] = None
         row["cadence_unknown"] = False
-        row["schedule_derivation"] = "chained-unmeasured"
+        row["schedule_derivation"] = "chained-peer-packet-history"
         return
 
     remote = row.get("schedule_remote")

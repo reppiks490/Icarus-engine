@@ -1,0 +1,29 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-bound-watchdog-checkout",
+  "at_utc": "2026-12-09T22:06:40Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Bound the initial read-only Git history fetch so a stalled checkout releases the restored-five reconciliation slot for the automatic recovery loop.",
+  "surface": [
+    "Restored-five durability watchdog",
+    "Engine federation recovery"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    ".github/workflows/restored-five-durability-watchdog.yml",
+    "tests/test_restored_five_workflow_contract.py",
+    "automation_intelligence/mcp_interface/events/20261209-bound-watchdog-checkout.json"
+  ],
+  "evidence": [
+    {
+      "stalled_workflow_run": 48412879250,
+      "stalled_checkout_seconds_before_cancellation": 1128,
+      "recent_successful_runs_sampled": 15,
+      "longest_sampled_successful_checkout_seconds": 522,
+      "checkout_timeout_seconds": 600
+    }
+  ],
+  "execution_authorized": false
+}

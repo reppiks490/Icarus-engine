@@ -10,6 +10,13 @@ from datetime import datetime, timezone
 WORKFLOW = Path(".github/workflows/restored-five-durability-watchdog.yml")
 
 
+def test_initial_history_checkout_releases_the_watchdog_slot_on_timeout() -> None:
+    text = WORKFLOW.read_text(encoding="utf-8")
+    checkout = text.split("- name: Check out main\n", 1)[1].split("- name: Set up Python", 1)[0]
+    assert "        timeout-minutes: 10\n" in checkout
+    assert "          fetch-depth: 0\n" in checkout
+
+
 def test_restored_five_workflow_refreshes_before_decision_and_recomputes_after_contention() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
 

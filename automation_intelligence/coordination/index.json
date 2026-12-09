@@ -2434,40 +2434,176 @@
     },
     {
       "actor": "OpenAI Codex",
+      "branch": "codex/blackbox-canonical-replay-20261208",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/blackbox.py",
+        "tests_engine/test_blackbox.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/blackbox.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_blackbox.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#583",
+        "pr:reppiks490/Icarus#584",
+        "pr:reppiks490/Icarus#590",
+        "pr:reppiks490/Icarus#592"
+      ],
+      "goal": "Qualify canonical Blackbox receipt replay used by the Horizon transfer-family audit.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-09T00:54:10.302Z",
+      "latest_summary": "Verified the replay fix on #583 and fast-forward integration on both #584 and #592. Three fresh heads now need hosted verification. The eleven Atlas-specific blobs were individually preserved.",
+      "latest_type": "WAITING",
+      "model_family": "openai",
+      "phase": "integrated-stack-ci",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_engine/blackbox.py",
+        "tests_engine/test_blackbox.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_engine/blackbox.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_blackbox.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codex-20261208-blackbox-canonical-replay",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
       "branch": "main",
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "coordination_fabric/tasks.py",
-        "tests/test_coordination_task_inventory.py",
-        "docs/ICARUS_TASK_INVENTORY.md",
-        ".github/workflows/icarus-task-inventory.yml",
-        "docs/ICARUS_OBSERVATORY.md",
-        "cl_lab/watch.py",
-        "tests_cl/test_watch.py",
-        "tests/test_federation_monitor_run_selection.py"
+        "icarus_bridge/cli.py",
+        "icarus_bridge/config.py",
+        "icarus_bridge/models.py",
+        "icarus_bridge/webhook.py",
+        "tests_engine/test_bridge_composed_read_path.py",
+        "tests_engine/test_bridge_public_read_surface.py",
+        "tests_engine/test_bridge_webhook_allowlist.py",
+        "tests_engine/test_bridge_webhook_secret.py"
       ],
       "declared_targets": [
         {
-          "path": "coordination_fabric/tasks.py",
-          "repo": "reppiks490/icarus-owner-actions"
+          "path": "icarus_bridge/cli.py",
+          "repo": "reppiks490/Icarus"
         },
         {
-          "path": "tests/test_coordination_task_inventory.py",
-          "repo": "reppiks490/icarus-owner-actions"
+          "path": "icarus_bridge/config.py",
+          "repo": "reppiks490/Icarus"
         },
         {
-          "path": "docs/ICARUS_TASK_INVENTORY.md",
-          "repo": "reppiks490/icarus-owner-actions"
+          "path": "icarus_bridge/models.py",
+          "repo": "reppiks490/Icarus"
         },
         {
-          "path": ".github/workflows/icarus-task-inventory.yml",
-          "repo": "reppiks490/divine-providence"
+          "path": "icarus_bridge/webhook.py",
+          "repo": "reppiks490/Icarus"
         },
         {
-          "path": "docs/ICARUS_OBSERVATORY.md",
-          "repo": "reppiks490/divine-providence"
+          "path": "tests_engine/test_bridge_composed_read_path.py",
+          "repo": "reppiks490/Icarus"
         },
+        {
+          "path": "tests_engine/test_bridge_public_read_surface.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_bridge_webhook_allowlist.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_bridge_webhook_secret.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#545"
+      ],
+      "goal": "Review the composed ICARUS bridge security candidate, reconcile its newer regression issues, and merge the verified fix set.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T00:51:54.853Z",
+      "latest_summary": "Refreshed #545 against main and matched all eight bridge blobs to the passing integrated artifact. Hosted gates queued on current combined head.",
+      "latest_type": "WAITING",
+      "model_family": "openai",
+      "phase": "verify-updated-bridge",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_bridge/cli.py",
+        "icarus_bridge/config.py",
+        "icarus_bridge/models.py",
+        "icarus_bridge/webhook.py",
+        "tests_engine/test_bridge_composed_read_path.py",
+        "tests_engine/test_bridge_public_read_surface.py",
+        "tests_engine/test_bridge_webhook_allowlist.py",
+        "tests_engine/test_bridge_webhook_secret.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_bridge/cli.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_bridge/config.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_bridge/models.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_bridge/webhook.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_bridge_composed_read_path.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_bridge_public_read_surface.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_bridge_webhook_allowlist.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_bridge_webhook_secret.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codex-20261208-bridge-security-convergence",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "cl_lab/watch.py",
+        "tests_cl/test_watch.py",
+        "automation_intelligence/mcp_interface/events/20261208-current-event-scan-inputs.json"
+      ],
+      "declared_targets": [
         {
           "path": "cl_lab/watch.py",
           "repo": "reppiks490/Icarus-engine"
@@ -2477,65 +2613,242 @@
           "repo": "reppiks490/Icarus-engine"
         },
         {
-          "path": "tests/test_federation_monitor_run_selection.py",
+          "path": "automation_intelligence/mcp_interface/events/20261208-current-event-scan-inputs.json",
           "repo": "reppiks490/Icarus-engine"
         }
       ],
-      "dependencies": [],
-      "goal": "Integrate immutable Engine federation health observations into the cross-repository task inventory and verify the hosted artifact.",
+      "dependencies": [
+        "pr:reppiks490/Icarus-engine#318"
+      ],
+      "goal": "Integrate outstanding Engine monitor event input validation from drafts 301/304 against current main and identify separate corpus work in 307.",
       "home_repo": "reppiks490/icarus-owner-actions",
-      "last_event_at_utc": "2026-12-08T13:20:06.034489Z",
-      "latest_summary": "Reader and hosted dashboard merged. Inspection of the upstream Engine health monitor found its latest-main selector accepts PR runs from branches named main and its scheduled count window has no upper bound. Repair both GitHub reads and test actual source attribution.",
+      "last_event_at_utc": "2026-12-09T00:51:24.346Z",
+      "latest_summary": "Opened Engine #318 with current-main event validation, ran the integrated test module, and documented independent findings on #307. Waiting on hosted PR checks.",
+      "latest_type": "WAITING",
+      "model_family": "openai",
+      "phase": "verify-integrated-event-scan",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "cl_lab/watch.py",
+        "tests_cl/test_watch.py",
+        "automation_intelligence/mcp_interface/events/20261208-current-event-scan-inputs.json"
+      ],
+      "reserved_targets": [
+        {
+          "path": "cl_lab/watch.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "tests_cl/test_watch.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261208-current-event-scan-inputs.json",
+          "repo": "reppiks490/Icarus-engine"
+        }
+      ],
+      "session_id": "codex-20261208-event-scan-integration",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/federation_acceptance.py",
+        "tests_engine/test_federation_acceptance.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/federation_acceptance.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_federation_acceptance.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#596",
+        "issue:reppiks490/Icarus#589"
+      ],
+      "goal": "Require an existing same-packet candidate to pass the published acceptance comparison before claiming idempotent success.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T00:51:46.836Z",
+      "latest_summary": "Verified offline candidate repair and published draft #596 after checking the branch. Hosted verification is running.",
+      "latest_type": "WAITING",
+      "model_family": "openai",
+      "phase": "verify-repeat-candidate",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_engine/federation_acceptance.py",
+        "tests_engine/test_federation_acceptance.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_engine/federation_acceptance.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_federation_acceptance.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codex-20261208-federation-candidate-idempotence",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "repo:reppiks490/Icarus",
+        "issue:reppiks490/icarus-owner-actions#170"
+      ],
+      "goal": "Publish 20 build blueprints and 50 integration contracts, then deliver the dependency catalog to the shared Icarus dashboard.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T01:11:53.505Z",
+      "latest_summary": "Publish 20 build blueprints and 50 integration contracts, then deliver the dependency catalog to the shared Icarus dashboard.",
+      "latest_type": "REGISTERED",
+      "model_family": "openai",
+      "phase": "registered",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-icarus-ii-composition",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "codex/research-dashboard-atlas",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/unified_system.py",
+        "icarus_engine/brain.py",
+        "icarus_engine/server.py",
+        "icarus_engine/dashboard.html",
+        "icarus_engine/blackbox.html",
+        "icarus_engine/unified-system.html",
+        "icarus_engine/unified-system.js",
+        "icarus_engine/unified-system.css",
+        "tests_engine/test_unified_system.py",
+        "docs/icarus/UNIFIED_SYSTEM.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/unified_system.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/brain.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/dashboard.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/blackbox.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/unified-system.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/unified-system.js",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/unified-system.css",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_unified_system.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/icarus/UNIFIED_SYSTEM.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#592"
+      ],
+      "goal": "Unify the complete Adaptive Brain subsystem registry, actual observations, explicitly comparable intelligence contributions and Blackbox research evidence in one operational research workspace.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-08T20:00:06.008Z",
+      "latest_summary": "Unify the complete Adaptive Brain subsystem registry, actual observations, explicitly comparable intelligence contributions and Blackbox research evidence in one operational research workspace.",
+      "latest_type": "PLAN",
+      "model_family": "openai",
+      "phase": "compose-subsystems",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-unified-subsystem-workspace",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/access_control.py",
+        "tests_engine/test_access_control.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/access_control.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_access_control.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [],
+      "goal": "Complete active hosted builds, including the Windows audit shutdown regression affecting the research dashboard stack.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T01:11:24.704306Z",
+      "latest_summary": "The audit repair is live and post-merge builds passed. Follow the newly pushed Blackbox stack and bridge build alongside the Engine event-scan completion. Retried the Horizon browser run after reproducing its transient animation assertion under delayed observation.",
       "latest_type": "UPDATE",
       "model_family": "openai",
       "phase": "merge-and-verify",
       "pr": null,
       "reclaimable": false,
       "reserved_paths": [
-        "coordination_fabric/tasks.py",
-        "tests/test_coordination_task_inventory.py",
-        "docs/ICARUS_TASK_INVENTORY.md",
-        ".github/workflows/icarus-task-inventory.yml",
-        "docs/ICARUS_OBSERVATORY.md",
-        "cl_lab/watch.py",
-        "tests_cl/test_watch.py",
-        "tests/test_federation_monitor_run_selection.py"
+        "icarus_engine/access_control.py",
+        "tests_engine/test_access_control.py"
       ],
       "reserved_targets": [
         {
-          "path": "coordination_fabric/tasks.py",
-          "repo": "reppiks490/icarus-owner-actions"
+          "path": "icarus_engine/access_control.py",
+          "repo": "reppiks490/Icarus"
         },
         {
-          "path": "tests/test_coordination_task_inventory.py",
-          "repo": "reppiks490/icarus-owner-actions"
-        },
-        {
-          "path": "docs/ICARUS_TASK_INVENTORY.md",
-          "repo": "reppiks490/icarus-owner-actions"
-        },
-        {
-          "path": ".github/workflows/icarus-task-inventory.yml",
-          "repo": "reppiks490/divine-providence"
-        },
-        {
-          "path": "docs/ICARUS_OBSERVATORY.md",
-          "repo": "reppiks490/divine-providence"
-        },
-        {
-          "path": "cl_lab/watch.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests_cl/test_watch.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests/test_federation_monitor_run_selection.py",
-          "repo": "reppiks490/Icarus-engine"
+          "path": "tests_engine/test_access_control.py",
+          "repo": "reppiks490/Icarus"
         }
       ],
-      "session_id": "codex-20261208-dashboard-federation-health",
+      "session_id": "codex-20261209-active-build-completion",
       "stale": false,
       "status": "active"
     },
@@ -3101,12 +3414,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 52,
+    "active": 58,
     "collisions": 0,
-    "stale": 51,
-    "terminal": 39
+    "stale": 52,
+    "terminal": 46
   },
-  "generated_at_utc": "2026-12-08T13:37:17.048649Z",
+  "generated_at_utc": "2026-12-09T01:12:08.653959Z",
   "owner_status": {
     "claude": {
       "active": false,
@@ -4021,6 +4334,80 @@
     },
     {
       "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [],
+      "goal": "Integrate immutable Engine federation health observations into the cross-repository task inventory and verify the hosted artifact.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-08T19:32:00.313436Z",
+      "latest_summary": "Integrated the Engine monitor and pinned acceptance review across four repositories, restored the coordination board, and strengthened the mission and publication gates. Verified six merges, hosted builds, downloaded evidence and the separate outstanding federation incident.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "merge-and-verify",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-dashboard-federation-health",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "issue:reppiks490/divine-providence#62"
+      ],
+      "goal": "Preserve immutable source provenance for missing or invalid Engine reports consumed by the Divine task inventory; clarify the existing dashboard contract for #62.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-08T16:57:45.907Z",
+      "latest_summary": "Shipped and independently verified immutable Engine source retention through the Divine dashboard's real hosted collection.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "inventory-evidence",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-divine-inventory-provenance",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "pr:reppiks490/Icarus-engine#314",
+        "pr:reppiks490/Icarus-engine#316"
+      ],
+      "goal": "Repair the Engine #314 heartbeat fixture and document its independent provenance gate and federation handoff.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T00:50:08.283Z",
+      "latest_summary": "Merged #314 and #316 with successful checks. Verified issues #302 and #305 closed. Operational health #300 continues to record scheduled-delivery shortfalls.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "monitor-and-runbook-delivered",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-engine-monitor-fixture",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
       "branch": "codex/coordination-retention-20261208",
       "cooperates_with": [],
       "coordination_mode": "independent",
@@ -4070,6 +4457,80 @@
     },
     {
       "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "github-run:48106195884"
+      ],
+      "goal": "Review and merge the exact-head mobile gateway fixes for the observed Unicode pairing and Expo push-ticket defects.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-08T16:56:21.725Z",
+      "latest_summary": "Verified post-merge test workflow success on the combined mobile main revision.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "post-merge-validation",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-mobile-gateway-review",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "codex/research-dashboard-atlas",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "pr:reppiks490/Icarus#584",
+        "pr:reppiks490/Icarus#583"
+      ],
+      "goal": "Build a research dashboard joining Blackbox cases with Horizon families, RIOS provenance and frozen Oracle benchmark coverage.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-08T19:32:36.211Z",
+      "latest_summary": "Delivered the research atlas and Oracle exporter in linked review branches. Local source integrity, browser interaction, accessibility and receipt replay were verified. Hosted checks and independent integration review remain open.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "dashboard-pr-delivery",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-research-dashboard-atlas",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [],
+      "goal": "Restore canonical federation acceptance through equivalent verified heartbeat rotations.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-08T21:15:43.967448Z",
+      "latest_summary": "Restored live federation acceptance through routine heartbeat and source-verified evidence refreshes. Verified real watchdog fallback reconciliation. GitHub schedule delivery remains below its monitored targets.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "merge-and-verify",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-restore-federation-rotation",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
       "branch": "codex/donor-review-register-20261208",
       "cooperates_with": [],
       "coordination_mode": "independent",
@@ -4088,6 +4549,32 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codex-20261208-routing-donor-review",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "pr:reppiks490/Icarus#574",
+        "issue:reppiks490/Icarus#569"
+      ],
+      "goal": "Reconcile the #574 conflict and issue #569 with the timeout behavior already on main.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-08T16:56:33.325Z",
+      "latest_summary": "Closed verified issue #569 as completed and the redundant PR #574 as superseded; retained all code from merged #578.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "runner-timeout-reconciliation",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261208-runner-timeout-reconciliation",
       "stale": false,
       "status": "complete"
     },

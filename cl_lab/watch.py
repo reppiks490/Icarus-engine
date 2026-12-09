@@ -244,16 +244,17 @@ def _automatic_delivery(key, row, evidence):
         detail = evidence.get("error") if isinstance(evidence, dict) else "missing run history"
         return "unknown", f"delivery {key}: qualified workflow history unavailable ({detail})"
     scheduled, fallback = evidence.get("scheduled"), evidence.get("automatic_fallback")
+    upstream = evidence.get("automated_upstream", 0)
     succeeded, gap = evidence.get("succeeded"), evidence.get("max_gap_s")
     limit = row.get("delivery_max_gap_s")
-    if not (all(type(value) is int and value >= 0 for value in (scheduled, fallback, succeeded))
-            and scheduled + fallback == succeeded and _finite_numeric(gap) and 0 <= gap <= WINDOW.total_seconds()
+    if not (all(type(value) is int and value >= 0 for value in (scheduled, fallback, upstream, succeeded))
+            and scheduled + fallback + upstream == succeeded and _finite_numeric(gap) and 0 <= gap <= WINDOW.total_seconds()
             and _finite_numeric(limit) and limit > 0):
         return "unknown", f"delivery {key}: qualified run counts or gap evidence invalid"
     floor = row["delivery_floor_24h"]
     if succeeded < floor:
         return "fail", (f"delivery {key}: {succeeded} qualified successes in 24h below floor {floor} "
-                        f"({scheduled} native schedule, {fallback} automatic fallback)")
+                        f"({scheduled} native schedule, {fallback} automatic fallback, {upstream} upstream completion)")
     if gap > limit:
         return "fail", f"delivery {key}: largest qualified completion gap {gap:g}s exceeds {limit:g}s"
     return "ok", None
@@ -426,7 +427,8 @@ def collect(root=".", token=None, now=None):
     counts = {key: scheduled_runs_24h(row["repo"], row["workflow"], token, now=now)
               for key, row in delivery.items() if row.get("mode") != "chained"}
     automatic = {key: collect_workflow_delivery(_api, row["repo"], row["workflow"],
-                                                row["automatic_fallback_title"], token, now=now)
+                                                row["automatic_fallback_title"], token, now=now,
+                                                upstream_title=row.get("automated_upstream_title"))
                  for key, row in delivery.items() if row.get("automatic_fallback_title")}
     peer_delivery = delivery.get("interrepo-peer-intelligence", {})
     heartbeat = (collect_heartbeat_delivery(_api, peer_delivery["repo"], token, now=now)

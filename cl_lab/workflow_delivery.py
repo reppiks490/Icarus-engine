@@ -37,18 +37,21 @@ def _successes(read_api, path, token, event, start, end):
     raise ValueError("workflow history exceeds the monitor's pagination limit")
 
 
-def collect_workflow_delivery(read_api, repo, workflow, fallback_title, token, *, now):
+def collect_workflow_delivery(read_api, repo, workflow, fallback_title, token, *, now, upstream_title=None):
     """Count real main successes and bound the largest gap in the full rolling window."""
     if now.utcoffset() is None:
         return {"error": "workflow observation time has no UTC offset"}
     end = now.astimezone(timezone.utc).replace(microsecond=0)
     start = end - WINDOW
     path = f"/repos/{repo}/actions/workflows/{workflow}/runs"
-    counts = {"scheduled": 0, "automatic_fallback": 0}
+    events = {"schedule": "scheduled", "workflow_dispatch": "automatic_fallback"}
+    if upstream_title:
+        events["workflow_run"] = "automated_upstream"
+    counts = dict.fromkeys(events.values(), 0)
     deliveries = []
     credited = set()
     try:
-        for event, kind in (("schedule", "scheduled"), ("workflow_dispatch", "automatic_fallback")):
+        for event, kind in events.items():
             for run in _successes(read_api, path, token, event, start, end):
                 origin = (run.get("head_repository") or {}).get("full_name")
                 if run["head_branch"] != "main" or not isinstance(origin, str) or origin.casefold() != repo.casefold():
@@ -57,6 +60,10 @@ def collect_workflow_delivery(read_api, repo, workflow, fallback_title, token, *
                     raise ValueError("workflow response did not match its delivery filters")
                 if event == "workflow_dispatch" and (
                     run.get("display_title") != fallback_title or (run.get("actor") or {}).get("id") != BOT_ID
+                ):
+                    continue
+                if event == "workflow_run" and (
+                    run.get("path") != f".github/workflows/{workflow}" or run.get("display_title") != upstream_title
                 ):
                     continue
                 created = parse_aware_utc(run.get("created_at"))

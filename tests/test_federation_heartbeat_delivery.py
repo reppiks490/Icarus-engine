@@ -84,7 +84,7 @@ def test_monitor_checks_publication_history_and_latest_packet_age(
                              "created_at": stamp, "updated_at": stamp, "head_branch": "main",
                              "head_repository": {"full_name": repo}})
             return {"total_count": count, "workflow_runs": rows}
-        if query.get("event") == ["workflow_dispatch"]:
+        if query.get("event") in (["workflow_dispatch"], ["workflow_run"]):
             return {"total_count": 0, "workflow_runs": []}
         return {"workflow_runs": [{
             "event": "push",

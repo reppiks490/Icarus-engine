@@ -1,6 +1,6 @@
-# Data health — 2026-12-09 21:49 UTC
+# Data health — 2026-12-09 22:34 UTC
 
-**FAILING** 37 · **BLOCKED** 6 · **STALE** 2 · **DEGRADED** 5 · **OK** 36
+**FAILING** 37 · **BLOCKED** 7 · **STALE** 2 · **DEGRADED** 4 · **OK** 36
 
 ## Needs attention
 
@@ -42,20 +42,20 @@
 | feed:databento_zw_5m | FAILING | root not in CL_DATABENTO_ROOTS |
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/48386382083 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/48355359579 |
-| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/48379553073 |
+| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/48417597250 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
 | provider:finnhub | BLOCKED | BLOCKED_AUTHENTICATION |
 | provider:intrinio | BLOCKED | no key reaches the runner |
 | provider:quiver | BLOCKED | no key reaches the runner |
 | provider:tickstream | BLOCKED | no key reaches the runner |
+| provider:twelve | BLOCKED | BLOCKED |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:native-five-research.yml | STALE | last success 4.4 h ago (expected within 3 h) |
-| workflow:official-economic-events.yml | STALE | last success 10.4 h ago (expected within 8 h) |
+| workflow:native-five-research.yml | STALE | last success 5.1 h ago (expected within 3 h) |
+| workflow:official-economic-events.yml | STALE | last success 11.2 h ago (expected within 8 h) |
 | provider:alphavantage | DEGRADED | 43575 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
-| provider:eodhd | DEGRADED | 2510 rows; 1 endpoints denied by plan |
-| provider:fmp | DEGRADED | 3982 rows; 2 endpoints denied by plan |
-| provider:twelve | DEGRADED | 5309 rows; 1 endpoints denied by plan |
+| provider:eodhd | DEGRADED | dedicated fabric live (11 calls, 2510 known rows); generic sampler blocked; 1 endpoints denied by plan |
+| provider:fmp | DEGRADED | 9 rows; 3 endpoints denied by plan |
 
 ## Delivering
 

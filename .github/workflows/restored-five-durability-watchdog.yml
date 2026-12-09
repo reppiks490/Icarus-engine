@@ -53,6 +53,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
+        # Release the reconciliation slot if the initial history fetch stalls.
+        timeout-minutes: 10
         uses: actions/checkout@v4
         with:
           ref: main

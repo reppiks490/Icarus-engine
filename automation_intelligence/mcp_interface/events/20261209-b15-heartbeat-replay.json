@@ -1,0 +1,30 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-b15-heartbeat-replay",
+  "at_utc": "2026-12-09T06:02:55.662Z",
+  "category": "INTEGRATION",
+  "status": "REVIEW",
+  "severity": "LOW",
+  "source": "OpenAI Codex",
+  "summary": "B15/I37 offline deterministic heartbeat history replay using the existing Engine collector and a digest-pinned transcript.",
+  "surface": [
+    "Recorded heartbeat delivery evidence"
+  ],
+  "paths": [
+    "tools/replay_heartbeat_delivery.py",
+    "tests/test_heartbeat_delivery_replay.py",
+    "automation_intelligence/mcp_interface/events/20261209-b15-heartbeat-replay.json"
+  ],
+  "evidence": [
+    {
+      "tests": "Six fixture tests passed locally. Scenarios include full and partial windows, HTTP errors, exact query binding and rejected digest.",
+      "recording": "https://github.com/reppiks490/icarus-owner-actions/blob/8303881349d75b6f56b3dafe4ea847e1c19a1599/coordination/evidence/2026-12-09-b15-heartbeat-transcript.json",
+      "sha256": "fd6b10b11eb8cc71131afbf215fd3e94d0710ddb64e7c2813fdb5449fb21adbd",
+      "result_sha256": "db4c90a99534798235bd2c70c34c3c2711a724b663b177a4e65c1a757041127b",
+      "publications": 76,
+      "max_gap_seconds": 1212,
+      "scope": "2026-12-08 06:01:52 to 2026-12-09 06:01:52 UTC, recorded heartbeat history only."
+    }
+  ],
+  "execution_authorized": false
+}

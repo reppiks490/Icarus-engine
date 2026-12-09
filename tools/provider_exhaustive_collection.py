@@ -114,30 +114,32 @@ def check_response(data):
             raise ProviderFailure('PROVIDER_ERROR')
     if not isinstance(data,(dict,list)):raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
 
-def rows(data,*,provider=None,path=None):
+def decode_bybit_candles(data,path):
     # Bybit documents positional string candles only for these exact endpoints.
     # Never infer a schema for arbitrary arrays or qualify a partly malformed page.
-    if provider=='bybit' and path in BYBIT_KLINE_FIELDS:
-        result=data.get('result') if isinstance(data,dict) else None
-        candles=result.get('list') if isinstance(result,dict) else None
-        if not isinstance(candles,list):raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
-        fields=BYBIT_KLINE_FIELDS[path];records=[]
-        for candle in candles:
-            if not isinstance(candle,list) or len(candle)!=len(fields) or not all(isinstance(value,str) for value in candle):
-                raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
-            try:
-                values=[float(value) for value in candle]
-                valid=bool(re.fullmatch(r'[0-9]+',candle[0])) and all(math.isfinite(value) for value in values)
-                if valid:
-                    opening,high,low,closing=values[1:5]
-                    valid=low<=min(opening,closing) and max(opening,closing)<=high
-                    # Premium indices are signed spreads; ordinary prices must be positive.
-                    if path!='/v5/market/premium-index-price-kline':valid=valid and low>0
-                    if len(values)==7:valid=valid and min(values[5:])>=0
-            except ValueError:valid=False
-            if not valid:raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
-            records.append(dict(zip(fields,candle)))
-        return records
+    result=data.get('result') if isinstance(data,dict) else None
+    candles=result.get('list') if isinstance(result,dict) else None
+    if not isinstance(candles,list):raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
+    fields=BYBIT_KLINE_FIELDS[path];records=[]
+    for candle in candles:
+        if not isinstance(candle,list) or len(candle)!=len(fields) or not all(isinstance(value,str) for value in candle):
+            raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
+        try:
+            values=[float(value) for value in candle]
+            valid=bool(re.fullmatch(r'[0-9]+',candle[0])) and all(math.isfinite(value) for value in values)
+            if valid:
+                opening,high,low,closing=values[1:5]
+                valid=low<=min(opening,closing) and max(opening,closing)<=high
+                # Premium indices are signed spreads; ordinary prices must be positive.
+                if path!='/v5/market/premium-index-price-kline':valid=valid and low>0
+                if len(values)==7:valid=valid and min(values[5:])>=0
+        except ValueError:valid=False
+        if not valid:raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
+        records.append(dict(zip(fields,candle)))
+    return records
+
+def rows(data,*,provider=None,path=None):
+    if provider=='bybit' and path in BYBIT_KLINE_FIELDS:return decode_bybit_candles(data,path)
     if isinstance(data,list):return [r if isinstance(r,dict) else {'symbol':r} for r in data if isinstance(r,(dict,str))]
     if isinstance(data,dict):
         for name in ('symbols','results','data','values','list','securities','companies','exchanges','releases','sources','categories','seriess','observations','stock_prices','options','trades','quotes','news'):
@@ -379,7 +381,7 @@ def cycle(root,operations,env,*,run_id,request_budget=20,fetch=request,delay_sec
             db.execute('UPDATE jobs SET last_attempt=? WHERE id=?',(time.time(),jid));db.commit()
             try:
                 data=fetch(provider,path,params,key);check_response(data)
-                page_rows=rows(data,provider=provider,path=path)
+                page_rows=decode_bybit_candles(data,path) if provider=='bybit' and path in BYBIT_KLINE_FIELDS else rows(data)
                 continuation=next_page(provider,data,params)
                 discover_assets(db,provider,op,data)
                 sha=hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()

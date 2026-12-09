@@ -573,3 +573,43 @@ def test_twelve_symbol_shortcut_does_not_restore_an_empty_optional_exchange(exch
         dict(name='exchange',location='query',required=False,example=None)])
     assert p.bind(op,dict(symbol='AAPL',exchange=exchange,entity_kind='instrument'))==(
         '/time_series',dict(symbol='AAPL'),[])
+
+
+def test_cycle_keeps_the_one_argument_rows_extension_contract(tmp_path,monkeypatch):
+    original_rows=p.rows
+    seen=[]
+    def legacy_rows(data):
+        seen.append(data)
+        return original_rows(data)
+    monkeypatch.setattr(p,'rows',legacy_rows)
+    data={'values':[{'close':10.0},{'close':14.0}]}
+    result=p.cycle(tmp_path,[operation('/quote')],{'TWELVE_DATA_API_KEY':'fixture'},
+                   run_id='legacy-rows-hook',request_budget=1,fetch=lambda *args:data)
+    entry=result['providers']['twelve']
+    assert seen and all(page is data for page in seen)
+    assert entry['status']=='COLLECTED_PARTIAL' and entry['collected_rows']==2
+    assert entry['research_features'][0]['features']['close']['mean']==12
+
+
+@pytest.mark.parametrize('path',[
+    '/v5/market/kline','/v5/market/mark-price-kline',
+    '/v5/market/index-price-kline','/v5/market/premium-index-price-kline',
+])
+def test_bybit_candles_remain_decodable_after_supplemental_extensions(tmp_path,monkeypatch,path):
+    from tools import provider_supplemental_collection as supplemental
+    # Install the real runtime bridge, then restore its global hooks so that
+    # unrelated provider tests do not depend on test order.
+    for name in ('rows','bind','seed','next_page','check_response'):
+        monkeypatch.setattr(p,name,getattr(p,name))
+    monkeypatch.setattr(p,'PROVIDERS',dict(p.PROVIDERS))
+    monkeypatch.setattr(p,'CATALOG_PATHS',set(p.CATALOG_PATHS))
+    supplemental.install_extensions()
+    candles=[['1670608800000','90','120','80','100'],
+             ['1670605200000','110','140','100','120']]
+    if path=='/v5/market/kline':
+        candles[0]+=['2','200'];candles[1]+=['4','480']
+    result,opid=collect_bybit_candles(tmp_path,path,candles)
+    entry=result['providers']['bybit']
+    assert result['requests']==2 and entry['collected_rows']==3
+    assert opid in entry['verified_operations']
+    assert entry['research_features'][0]['features']['close']['mean']==110

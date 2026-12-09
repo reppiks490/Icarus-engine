@@ -2707,23 +2707,96 @@
       "branch": "main",
       "cooperates_with": [],
       "coordination_mode": "independent",
-      "declared_paths": [],
-      "declared_targets": [],
+      "declared_paths": [
+        "docs/icarus/ICARUS_II_BUILD_PROGRAM.md",
+        "icarus_engine/icarus_ii.py",
+        "icarus_engine/icarus-ii.html",
+        "icarus_engine/icarus-ii-catalog.json",
+        "icarus_engine/server.py",
+        "icarus_engine/dashboard.html",
+        "tests_engine/test_icarus_ii.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "docs/icarus/ICARUS_II_BUILD_PROGRAM.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/icarus_ii.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/icarus-ii.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/icarus-ii-catalog.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/dashboard.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_icarus_ii.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
       "dependencies": [
-        "repo:reppiks490/Icarus",
         "issue:reppiks490/icarus-owner-actions#170"
       ],
       "goal": "Publish 20 build blueprints and 50 integration contracts, then deliver the dependency catalog to the shared Icarus dashboard.",
       "home_repo": "reppiks490/icarus-owner-actions",
-      "last_event_at_utc": "2026-12-09T01:11:53.505Z",
-      "latest_summary": "Publish 20 build blueprints and 50 integration contracts, then deliver the dependency catalog to the shared Icarus dashboard.",
-      "latest_type": "REGISTERED",
+      "last_event_at_utc": "2026-12-09T01:12:08.605Z",
+      "latest_summary": "Package the 20 blueprints and 50 integration contracts and wire a read-only dependency workbench into the Icarus dashboard. Independent agents own isolated first slices of B05, B09, B14 and B17.",
+      "latest_type": "PLAN",
       "model_family": "openai",
-      "phase": "registered",
+      "phase": "composition-workbench",
       "pr": null,
       "reclaimable": false,
-      "reserved_paths": [],
-      "reserved_targets": [],
+      "reserved_paths": [
+        "docs/icarus/ICARUS_II_BUILD_PROGRAM.md",
+        "icarus_engine/icarus_ii.py",
+        "icarus_engine/icarus-ii.html",
+        "icarus_engine/icarus-ii-catalog.json",
+        "icarus_engine/server.py",
+        "icarus_engine/dashboard.html",
+        "tests_engine/test_icarus_ii.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "docs/icarus/ICARUS_II_BUILD_PROGRAM.md",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/icarus_ii.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/icarus-ii.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/icarus-ii-catalog.json",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/dashboard.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_icarus_ii.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
       "session_id": "codex-20261208-icarus-ii-composition",
       "stale": false,
       "status": "active"
@@ -2849,6 +2922,211 @@
         }
       ],
       "session_id": "codex-20261209-active-build-completion",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "codex/b05-offline-research-release-replay",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "tools/research/verify_blackbox_release.py",
+        "tests_engine/test_offline_blackbox_release.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "tools/research/verify_blackbox_release.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_offline_blackbox_release.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "pr:reppiks490/Icarus#592",
+        "pr:reppiks490/icarus-oracle-blackbox#7"
+      ],
+      "goal": "Build B05 offline verified release comparator for Oracle and the Atlas research artifacts.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-09T01:12:50.925Z",
+      "latest_summary": "Add a standard-library CLI and focused tests on an isolated main-based branch. Compare the pinned local Oracle release output with the Atlas package, verify the Blackbox/Horizon parent relation and identify the RIOS audit as archived.",
+      "latest_type": "PLAN",
+      "model_family": "openai",
+      "phase": "implement-offline-comparison",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "tools/research/verify_blackbox_release.py",
+        "tests_engine/test_offline_blackbox_release.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "tools/research/verify_blackbox_release.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_offline_blackbox_release.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codex-20261209-b05-offline-release-replay",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "tools/compare_event_contracts.py",
+        "tests/test_event_contract_comparison.py",
+        "automation_intelligence/mcp_interface/events/20261209-b14-contract-compatibility.json"
+      ],
+      "declared_targets": [
+        {
+          "path": "tools/compare_event_contracts.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "tests/test_event_contract_comparison.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261209-b14-contract-compatibility.json",
+          "repo": "reppiks490/Icarus-engine"
+        }
+      ],
+      "dependencies": [
+        "issue:reppiks490/icarus-owner-actions#170"
+      ],
+      "goal": "Implement B14 offline event-contract comparison of pinned revisions and a selected corpus.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T01:12:37.407Z",
+      "latest_summary": "Implement a Git-local CLI to compare pinned producer/consumer contract pairs against identical event blobs and reconcile role-specific outcomes.",
+      "latest_type": "PLAN",
+      "model_family": "openai",
+      "phase": "b14-compatibility",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "tools/compare_event_contracts.py",
+        "tests/test_event_contract_comparison.py",
+        "automation_intelligence/mcp_interface/events/20261209-b14-contract-compatibility.json"
+      ],
+      "reserved_targets": [
+        {
+          "path": "tools/compare_event_contracts.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "tests/test_event_contract_comparison.py",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261209-b14-contract-compatibility.json",
+          "repo": "reppiks490/Icarus-engine"
+        }
+      ],
+      "session_id": "codex-20261209-b14-contract-compatibility",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "coordination_fabric/inventory_archive.py",
+        "tests/test_inventory_archive.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "coordination_fabric/inventory_archive.py",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "tests/test_inventory_archive.py",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [],
+      "goal": "Implement and verify B09 local offline intake of an existing Divine task inventory archive using its captured GitHub artifact metadata and exact evidence bytes.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T01:12:25.435Z",
+      "latest_summary": "Add an offline stdlib importer for bounded Divine archives with verified digest, source-bound Engine data, atomic storage and replay checks. Test retries, bad inputs and the real archived artifact.",
+      "latest_type": "PLAN",
+      "model_family": "openai",
+      "phase": "offline-archive",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "coordination_fabric/inventory_archive.py",
+        "tests/test_inventory_archive.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "coordination_fabric/inventory_archive.py",
+          "repo": "reppiks490/icarus-owner-actions"
+        },
+        {
+          "path": "tests/test_inventory_archive.py",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "session_id": "codex-20261209-local-inventory-archive",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "codex/ii-reproducible-source-archive",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "tools/source_archive.py",
+        "tests_engine/test_source_archive.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "tools/source_archive.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_source_archive.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "issue:reppiks490/icarus-owner-actions#170"
+      ],
+      "goal": "Deliver I42 exact-commit deterministic local source archive and replayable receipt as a draft PR.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-09T01:13:05.730Z",
+      "latest_summary": "Implement a local immutable-commit source export with replay verification using Git-native tar archives. The historical Actions export packages selected branch handoffs, and remains independently useful.",
+      "latest_type": "PLAN",
+      "model_family": "openai",
+      "phase": "source-archive",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "tools/source_archive.py",
+        "tests_engine/test_source_archive.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "tools/source_archive.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_source_archive.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codex-20261209-reproducible-source-archive",
       "stale": false,
       "status": "active"
     },
@@ -3414,12 +3692,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 58,
+    "active": 62,
     "collisions": 0,
     "stale": 52,
     "terminal": 46
   },
-  "generated_at_utc": "2026-12-09T01:12:08.653959Z",
+  "generated_at_utc": "2026-12-09T01:23:25.180464Z",
   "owner_status": {
     "claude": {
       "active": false,

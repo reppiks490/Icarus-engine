@@ -1,0 +1,42 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-federation-automatic-delivery-repair",
+  "at_utc": "2026-12-09T12:55:01.332736Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "HIGH",
+  "summary": "Recover missed federation delivery through real GitHub Actions execution. Preserve native schedule results, require the unchanged success floors and bounded completion gaps, and report partial history explicitly.",
+  "surface": [
+    "Icarus federation monitor",
+    "Restored-five durability watchdog",
+    "Peer intelligence publisher"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    ".github/workflows/cl-federation-watch.yml",
+    ".github/workflows/interrepo-peer-intelligence.yml",
+    "cl_lab/watch.py",
+    "cl_lab/workflow_delivery.py",
+    "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md",
+    "icarus_engine/federation_watch_policy.py",
+    "tests/test_federation_heartbeat_delivery.py",
+    "tests/test_federation_workflow_delivery.py",
+    "tests/test_watchdog_delivery_fallback.py",
+    "tests_cl/test_watch.py",
+    "tests_cl/test_watch_policy.py",
+    "tools/ensure_watchdog_delivery.py",
+    "automation_intelligence/mcp_interface/events/20261209-federation-automatic-delivery-repair.json"
+  ],
+  "evidence": [
+    {
+      "base": "eb1e098c8c3f241967247e73e9ac1f7813b3b7ec",
+      "pull_request": "https://github.com/reppiks490/Icarus-engine/pull/322",
+      "local": "86 focused tests passed. Hosted green and operating continuity remain pending."
+    },
+    {
+      "native_schedule_baseline": "Canonical 1 of 2 required successes. Restored watchdog 4 of 144 required successes.",
+      "qualified_watchdog_baseline": 36
+    }
+  ],
+  "execution_authorized": false
+}

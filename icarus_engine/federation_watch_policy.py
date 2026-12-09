@@ -9,8 +9,10 @@ Two kinds of bound are represented:
 
 * ``max_age_s`` — how old the latest completed success on ``main`` may be
   before the component is treated as stale.
-* ``delivery_floor_24h`` — how many *successful* ``schedule``-triggered runs are
-  expected in a rolling 24 h window before delivery is treated as failing.
+* ``delivery_floor_24h`` — how many *successful* workflow runs are
+  expected in a rolling 24 h window before delivery is treated as failing. The
+  two operational lanes can also qualify a named GitHub Actions fallback.
+  Native schedule delivery remains separately assessed against the same floor.
 
 Where a bound is derivable it is derived from the workflow file: the cron
 entries are expanded and the expected runs/day is multiplied by
@@ -55,7 +57,7 @@ EVENT_DRIVEN_MAX_AGE_S = 45 * 24 * 60 * 60
 # not committed here. 26 h catches a full day of silence with an hour of slack;
 # this is the fallback only when the sibling workflow cannot be read.
 CANONICAL_MAX_AGE_S = 26 * 60 * 60
-CANONICAL_DELIVERY_FLOOR_24H = 1
+CANONICAL_DELIVERY_FLOOR_24H = 2
 
 # The consumer contract requires the peer packet's observed_at to be no more
 # than 1800 s old. Kept here so assess() reads it like every other bound.
@@ -78,7 +80,7 @@ DEFAULTS = {
             "delivery_floor_24h": CANONICAL_DELIVERY_FLOOR_24H,
             "source": (
                 "default: the canonical gate lives in reppiks490/Icarus; its schedule "
-                "is read remotely by the monitor, and 26 h / 1 run per 24 h is the "
+                "is read remotely by the monitor, and 26 h / 2 runs per 24 h is the "
                 "conservative fallback when that read fails."
             ),
         },
@@ -121,10 +123,11 @@ DEFAULTS = {
             "mode": "scheduled",
             "delivery_floor_24h": CANONICAL_DELIVERY_FLOOR_24H,
             "schedule_remote": dict(CANONICAL_SCHEDULE_REMOTE),
+            "automatic_fallback_title": "Canonical federation clock fallback",
+            "delivery_max_gap_s": 12 * 60 * 60,
             "source": (
-                "default: sibling-repository schedule is read remotely; one "
-                "successful scheduled run per 24 h is the fallback that proves "
-                "the gate is still alive when the read fails."
+                "default: sibling-repository schedule is read remotely; two "
+                "successful deliveries per 24 h remains the floor when that read fails."
             ),
         },
         "interrepo-peer-intelligence": {
@@ -143,6 +146,8 @@ DEFAULTS = {
             "workflow": "restored-five-durability-watchdog.yml",
             "mode": "scheduled",
             "delivery_floor_24h": None,
+            "automatic_fallback_title": "Restored watchdog peer heartbeat fallback",
+            "delivery_max_gap_s": 30 * 60,
             "source": "derived from the committed schedule during load_policy().",
         },
     },

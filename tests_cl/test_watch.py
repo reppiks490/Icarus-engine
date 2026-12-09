@@ -51,6 +51,9 @@ def test_year_old_success_with_zero_scheduled_runs_is_not_green():
                 scheduled_runs_24h={"canonical_gate": _counts(0, 0),
                                     "interrepo-peer-intelligence": _counts(0, 0),
                                     "restored-five-durability-watchdog": _counts(0, 0)})
+    st["automatic_delivery_24h"] = {"canonical_gate": {
+        "scheduled": 0, "automatic_fallback": 0, "succeeded": 0, "max_gap_s": 86400,
+    }}
     v, r = watch.assess(st, now=NOW)
     assert v == "RED"
     assert any("old" in reason for reason in r)
@@ -182,7 +185,7 @@ def test_canonical_gate_remote_failure_falls_back_visibly(monkeypatch):
     monkeypatch.setattr(watch, "_api", fake)
     st = watch.collect(str(ROOT), token="t", now=NOW)
     row = st["policy"]["delivery"]["canonical_gate"]
-    assert row["delivery_floor_24h"] == 1
+    assert row["delivery_floor_24h"] == 2
     assert row["schedule_derivation"] == "default-fallback"
     assert "HTTPError" in row["schedule_fallback_reason"]
     assert st["schedule_derivation"]["canonical_gate"]["schedule_derivation"] == "default-fallback"

@@ -1,0 +1,43 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "provider-recovery-adapters-20261209-f7956e",
+  "at_utc": "2026-12-09T21:49:48Z",
+  "category": "REPAIR",
+  "source": "CHATGPT",
+  "status": "VERIFIED_OFFLINE",
+  "severity": "MEDIUM",
+  "summary": "Restore endpoint-specific Bybit candle decoding and exchange-entity binding while preserving supplemental collector rows(data) compatibility and cold-checkout pagination. Malformed pages fail closed; existing denied-job cooldowns remain intact.",
+  "surface": [
+    "Provider collection",
+    "Research context provenance"
+  ],
+  "paths": [
+    "tools/provider_exhaustive_collection.py",
+    "tests/test_provider_exhaustive_collection.py"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "base_source_blob": "173963d230b1e6b810d1ac9cd4a74469b90b0d9c",
+      "candidate_source_blob": "b75bd66097c2697ec799c8e890eec42f79f1cd12",
+      "candidate_tests_blob": "bc6a6d65cd7b3386901e24429bd33551ffa6bbad",
+      "baseline_tests": 33,
+      "candidate_tests": 98,
+      "independent_review": "NO_BLOCKING_FINDINGS",
+      "additional_checks": {
+        "full_catalog_descriptors": 8,
+        "malformed_bybit_page_cases": 36
+      },
+      "hosted_ci": "PENDING_NEW_CANDIDATE",
+      "live_bybit_recovery_verified": false,
+      "independent_compatibility_tests": 106,
+      "hosted_regression_reproduced": "6 failures including actual supplemental cold-checkout test against pre-fix candidate",
+      "root_rerun": "102 passed: collector plus actual supplemental resilience"
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false,
+  "training_performed": false,
+  "raw_payloads_public": false,
+  "coordination_session": "chatgpt-20261209-provider-recovery-hybrids-f7956e"
+}

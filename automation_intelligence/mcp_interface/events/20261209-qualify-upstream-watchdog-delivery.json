@@ -1,0 +1,32 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-qualify-upstream-watchdog-delivery",
+  "at_utc": "2026-12-09T13:07:44.830711Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Count successful automatic upstream-triggered restored watchdog executions under their own operational delivery category. Keep native cron, bot fallback, and direct manual attempts distinct.",
+  "surface": [
+    "Restored-five durability watchdog",
+    "CL federation monitor"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    "cl_lab/watch.py",
+    "cl_lab/workflow_delivery.py",
+    "icarus_engine/federation_watch_policy.py",
+    "tests/test_federation_heartbeat_delivery.py",
+    "tests/test_federation_workflow_delivery.py",
+    "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md",
+    "automation_intelligence/mcp_interface/events/20261209-qualify-upstream-watchdog-delivery.json"
+  ],
+  "evidence": [
+    {
+      "assessment_run": 48308247163,
+      "upstream_watchdog_run": 48305152710,
+      "watchdog_event": "workflow_run",
+      "terminal_result": "success"
+    }
+  ],
+  "execution_authorized": false
+}

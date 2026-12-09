@@ -147,6 +147,7 @@ DEFAULTS = {
             "mode": "scheduled",
             "delivery_floor_24h": None,
             "automatic_fallback_title": "Restored watchdog peer heartbeat fallback",
+            "automated_upstream_title": "Restored watchdog",
             "delivery_max_gap_s": 30 * 60,
             "source": "derived from the committed schedule during load_policy().",
         },

@@ -48,8 +48,11 @@ requests it when automatic delivery has been idle for four hours.
 The health report preserves native `schedule` attempts, successes, and verdict.
 The operational verdict also counts successful fallback runs on the originating
 repository's `main` with the configured fallback title and GitHub Actions bot
-identity. It requires the same 24-hour floors of two canonical successes and
-144 watchdog successes, plus bounded completion gaps of 12 hours and 30 minutes,
+identity. The restored watchdog also counts its configured upstream-completion
+runs as a separate category. GitHub must identify the exact watchdog workflow
+and display title on Engine main. The operational verdict requires the same
+24-hour floors of two canonical successes and 144 watchdog successes, plus
+bounded completion gaps of 12 hours and 30 minutes,
 respectively. Direct manual dispatches and failed or pending attempts do not
 qualify. Use the hosted rolling window to verify recovery. An operational
 GREEN result and a native cron RED result can coexist in the same report.

@@ -40,8 +40,15 @@ PROVIDERS={
 }
 ROOT=Path('automation_intelligence/provider_collection_v1')
 SECRET=re.compile(r'(api.?key|token|password|secret|authorization)',re.I)
+EXCHANGE_NAMES={'exchange','exchange_code','exchangecode'}
 ASSET_NAMES={'underlying','symbol','symbols','ticker','tickers','identifier','stocksticker','forexticker','cryptoticker','indicesticker','optionticker','security_id','series_id','release_id','source_id','category_id','exchangecode','exchange_code','exchange','exchangecode'}
-CATALOG_PATHS={'/symbols','/v2/assets','/stocks','/forex_pairs','/cryptocurrencies','/etfs','/funds','/bonds','/commodities','/securities','/companies','/exchanges','/exchanges-list','/exchange-list','/stock-list','/etf-list','/cryptocurrency-list','/forex-list','/index-list','/v3/reference/tickers','/v3/reference/options/contracts','/v5/market/instruments-info','/sources','/releases','/tiingo/crypto','/tiingo/fx','/tiingo/fundamentals/meta','/tiingo/daily'}
+CATALOG_PATHS={'/symbols','/v2/assets','/stocks','/forex_pairs','/cryptocurrencies','/etfs','/funds','/bonds','/commodities','/securities','/companies','/exchanges','/exchanges-list','/exchange-list','/available-exchanges','/stock-list','/etf-list','/cryptocurrency-list','/forex-list','/index-list','/v3/reference/tickers','/v3/reference/options/contracts','/v5/market/instruments-info','/sources','/releases','/tiingo/crypto','/tiingo/fx','/tiingo/fundamentals/meta','/tiingo/daily'}
+BYBIT_KLINE_FIELDS={
+ '/v5/market/kline':('start_time_ms','open','high','low','close','volume','turnover'),
+ '/v5/market/mark-price-kline':('start_time_ms','open','high','low','close'),
+ '/v5/market/index-price-kline':('start_time_ms','open','high','low','close'),
+ '/v5/market/premium-index-price-kline':('start_time_ms','open','high','low','close'),
+}
 
 class ProviderFailure(Exception):
     def __init__(self,code):self.code=code
@@ -107,7 +114,30 @@ def check_response(data):
             raise ProviderFailure('PROVIDER_ERROR')
     if not isinstance(data,(dict,list)):raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
 
-def rows(data):
+def rows(data,*,provider=None,path=None):
+    # Bybit documents positional string candles only for these exact endpoints.
+    # Never infer a schema for arbitrary arrays or qualify a partly malformed page.
+    if provider=='bybit' and path in BYBIT_KLINE_FIELDS:
+        result=data.get('result') if isinstance(data,dict) else None
+        candles=result.get('list') if isinstance(result,dict) else None
+        if not isinstance(candles,list):raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
+        fields=BYBIT_KLINE_FIELDS[path];records=[]
+        for candle in candles:
+            if not isinstance(candle,list) or len(candle)!=len(fields) or not all(isinstance(value,str) for value in candle):
+                raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
+            try:
+                values=[float(value) for value in candle]
+                valid=bool(re.fullmatch(r'[0-9]+',candle[0])) and all(math.isfinite(value) for value in values)
+                if valid:
+                    opening,high,low,closing=values[1:5]
+                    valid=low<=min(opening,closing) and max(opening,closing)<=high
+                    # Premium indices are signed spreads; ordinary prices must be positive.
+                    if path!='/v5/market/premium-index-price-kline':valid=valid and low>0
+                    if len(values)==7:valid=valid and min(values[5:])>=0
+            except ValueError:valid=False
+            if not valid:raise ProviderFailure('UNSUPPORTED_RESPONSE_FORMAT')
+            records.append(dict(zip(fields,candle)))
+        return records
     if isinstance(data,list):return [r if isinstance(r,dict) else {'symbol':r} for r in data if isinstance(r,(dict,str))]
     if isinstance(data,dict):
         for name in ('symbols','results','data','values','list','securities','companies','exchanges','releases','sources','categories','seriess','observations','stock_prices','options','trades','quotes','news'):
@@ -120,12 +150,13 @@ def bind(op,asset=None):
     for p in op.get('parameters',[]):
         name=p['name'];value=p.get('example')
         if SECRET.search(name):continue
-        if name.lower() in ASSET_NAMES and asset:
+        if name.lower() in EXCHANGE_NAMES and asset:
+            value=(asset.get('identifier') or asset.get('symbol')) if asset.get('entity_kind')=='exchange' else asset.get('exchange')
+            if not isinstance(value,str) or not value.strip():value=None
+        elif name.lower() in ASSET_NAMES and asset:
             value=asset.get('identifier') if name.lower() in ('series_id','release_id','source_id','category_id','security_id') else asset.get('symbol')
             if op['provider']=='eodhd' and name.lower() in ('ticker','symbol') and asset.get('exchange') and '.' not in str(value):
                 value=str(value)+'.'+asset['exchange']
-        elif name.lower() in ('exchange','exchange_code') and asset:
-            value=asset.get('exchange') or value
         elif name=='interval' and op.get('provider')!='bybit':value='1day'
         elif name in ('limit','page_size','outputsize'):value=1000 if op['path'] in CATALOG_PATHS else 100
         elif name=='format':value='JSON'
@@ -138,12 +169,12 @@ def bind(op,asset=None):
         if isinstance(value,(dict,list)) or isinstance(value,str) and len(value)>400:
             unresolved.append(name);continue
         if p.get('location')=='path':path=path.replace('{'+name+'}',quote(str(value),safe=':.-'))
-        elif p.get('required') or name in ('limit','page_size','outputsize','interval'):
+        elif p.get('required') or name in ('limit','page_size','outputsize','interval') or (asset and name.lower() in EXCHANGE_NAMES):
             params[name]=value
     if '{' in path or '}' in path:unresolved.append('path binding')
     if op['id'].startswith('twelve:') and any(p['name']=='symbol' for p in op.get('parameters',[])) and asset:
         params['symbol']=asset['symbol']
-        if asset.get('exchange'):params['exchange']=asset['exchange']
+        if isinstance(asset.get('exchange'),str) and asset['exchange'].strip():params['exchange']=asset['exchange']
     return path,params,unresolved
 
 def database(root):
@@ -171,13 +202,29 @@ def compatible(op,asset):
     names={p['name'].lower() for p in op.get('parameters',[])}
     for name,kind in [('series_id','series'),('release_id','release'),('source_id','source'),('category_id','category')]:
         if name in names:return asset.get('entity_kind')==kind
-    if names & {'exchangecode','exchange_code'}:return asset.get('entity_kind')=='exchange'
+    required={p['name'].lower() for p in op.get('parameters',[]) if p.get('required') or p.get('location')=='path'}
+    identity_names=(required & ASSET_NAMES) or (names & ASSET_NAMES)
+    if identity_names & EXCHANGE_NAMES and not identity_names & (ASSET_NAMES-EXCHANGE_NAMES):
+        return asset.get('entity_kind')=='exchange'
     if asset.get('entity_kind') in ('exchange','release','source','series','category'):return False
     if 'options' in tags:return market=='options'
     if 'crypto' in tags:return market in ('crypto','cryptocurrencies','unknown')
     if 'fx:' in tags or 'forex' in tags:return market in ('fx','forex','forex_pairs','unknown')
     if 'indices:' in tags:return market in ('indices','unknown')
     if 'stocks:' in tags or 'fundamental' in tags:return market in ('stocks','stock','etf','etfs','unknown')
+    return True
+
+def exchange_binding_matches(op,asset,path,params):
+    """Check a pending cached exchange binding without rewriting its page or history."""
+    if not isinstance(asset,dict) or not asset or not compatible(op,asset):return False
+    bound_path,bound_params,missing=bind(op,asset)
+    for parameter in op.get('parameters',[]):
+        name=parameter['name']
+        if name.lower() not in EXCHANGE_NAMES:continue
+        if name in missing:return False
+        if parameter.get('location')=='path':
+            if path!=bound_path:return False
+        elif params.get(name)!=bound_params.get(name):return False
     return True
 
 def seed(db,operations):
@@ -196,6 +243,9 @@ def discover_assets(db,provider,op,data):
     if op['path'] not in CATALOG_PATHS and not any(s in op['path'] for s in ('exchange-symbol-list','/release/series','/source/releases','/category/children','/category/series')):return
     for row in rows(data):
         symbol=row.get('symbol') or row.get('ticker') or row.get('Code') or row.get('code')
+        if provider=='fmp' and op['path']=='/available-exchanges':
+            symbol=row.get('exchange')
+            if not isinstance(symbol,str) or not symbol.strip():continue
         identifier=row.get('id') if provider=='fred' or op['path'] in ('/securities','/companies') else None
         if not symbol and not identifier:continue
         symbol=str(symbol or identifier)
@@ -316,17 +366,27 @@ def cycle(root,operations,env,*,run_id,request_budget=20,fetch=request,delay_sec
                 job=db.execute("SELECT j.id,j.operation,j.path,j.params,j.asset,o.descriptor FROM jobs j JOIN operations o ON j.operation=o.id WHERE o.provider=? AND j.status='PENDING' ORDER BY j.id LIMIT 1",(provider,)).fetchone()
             if job is None:break
             jid,opid,path,param_raw,aid,descriptor=job;params=json.loads(param_raw);op=json.loads(descriptor)
+            if aid and any(parameter['name'].lower() in EXCHANGE_NAMES for parameter in op.get('parameters',[])):
+                saved_asset=db.execute('SELECT descriptor FROM assets WHERE id=? AND provider=?',(aid,provider)).fetchone()
+                asset=json.loads(saved_asset[0]) if saved_asset else None
+                if not exchange_binding_matches(op,asset,path,params):
+                    # Only the selected pending job is disqualified. Keep stored bindings,
+                    # prior receipts, collected jobs and denied cooldowns unchanged.
+                    db.execute("UPDATE jobs SET status='PARAMETER_BINDING_BLOCKED' WHERE id=?",(jid,))
+                    entry['blocked'].append(dict(operation=opid,asset_specific=True,failure_code='CACHED_EXCHANGE_BINDING_BLOCKED'))
+                    db.commit();continue
             entry['requests']+=1;result['requests']+=1
             db.execute('UPDATE jobs SET last_attempt=? WHERE id=?',(time.time(),jid));db.commit()
             try:
                 data=fetch(provider,path,params,key);check_response(data)
+                page_rows=rows(data,provider=provider,path=path)
                 continuation=next_page(provider,data,params)
                 discover_assets(db,provider,op,data)
                 sha=hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
                 prior=db.execute('SELECT sha FROM receipts WHERE job=? ORDER BY at DESC LIMIT 1',(jid,)).fetchone()
                 page_count=db.execute('SELECT pages FROM jobs WHERE id=?',(jid,)).fetchone()[0]
                 if continuation and page_count and prior and prior[0]==sha:raise ProviderFailure('PAGINATION_REPEAT_INCOMPLETE')
-                db.execute('INSERT INTO receipts VALUES(?,?,?,?)',(jid,time.time(),sha,len(rows(data))))
+                db.execute('INSERT INTO receipts VALUES(?,?,?,?)',(jid,time.time(),sha,len(page_rows)))
                 entry['archive_status'].append(archive(root,run_id,provider,str(jid)+'-'+str(attempt),data,env,key))
                 if continuation:
                     next_path=continuation.get('path',path);next_params=continuation['params']
@@ -334,7 +394,6 @@ def cycle(root,operations,env,*,run_id,request_budget=20,fetch=request,delay_sec
                     db.execute("UPDATE jobs SET path=?,params=?,pages=pages+1 WHERE id=?",(next_path,json.dumps(next_params),jid))
                 else:db.execute("UPDATE jobs SET status='COLLECTED',pages=pages+1 WHERE id=?",(jid,))
                 entry['collected_pages']+=1
-                page_rows=rows(data)
                 entry['collected_rows']+=len(page_rows)
                 if opid.startswith(provider+':') and substantive_rows(page_rows):
                     entry['verified_operations'].append(opid)

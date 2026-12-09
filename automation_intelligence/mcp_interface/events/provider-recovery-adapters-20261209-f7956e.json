@@ -1,0 +1,40 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "provider-recovery-adapters-20261209-f7956e",
+  "at_utc": "2026-12-09T21:36:39Z",
+  "category": "REPAIR",
+  "source": "CHATGPT",
+  "status": "VERIFIED_OFFLINE",
+  "severity": "MEDIUM",
+  "summary": "Restore endpoint-specific Bybit candle decoding and exchange-entity request binding; reject malformed pages and stale pending exchange bindings. Offline adapter repair only; provider authentication/entitlement and hosted transport remain separately verified.",
+  "surface": [
+    "Provider collection",
+    "Research context provenance"
+  ],
+  "paths": [
+    "tools/provider_exhaustive_collection.py",
+    "tests/test_provider_exhaustive_collection.py"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "base_source_blob": "173963d230b1e6b810d1ac9cd4a74469b90b0d9c",
+      "candidate_source_blob": "b06c04dafb39a8872afa1eb3439442d154fd78a3",
+      "candidate_tests_blob": "cd1db343262695e124ae030edba761541cd6cbd9",
+      "baseline_tests": 33,
+      "candidate_tests": 93,
+      "independent_review": "NO_BLOCKING_FINDINGS",
+      "additional_checks": {
+        "full_catalog_descriptors": 8,
+        "malformed_bybit_page_cases": 36
+      },
+      "hosted_ci": "PENDING",
+      "live_bybit_recovery_verified": false
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false,
+  "training_performed": false,
+  "raw_payloads_public": false,
+  "coordination_session": "chatgpt-20261209-provider-recovery-hybrids-f7956e"
+}

@@ -1,4 +1,24 @@
 {
+ "automatic_delivery_24h": {
+  "canonical_gate": {
+   "automatic_fallback": 0,
+   "latest_run_id": 48290417583,
+   "max_gap_s": 80774.0,
+   "observed_from": "2026-12-08T13:04:51+00:00",
+   "observed_through": "2026-12-09T13:04:51+00:00",
+   "scheduled": 1,
+   "succeeded": 1
+  },
+  "restored-five-durability-watchdog": {
+   "automatic_fallback": 32,
+   "latest_run_id": 48298664675,
+   "max_gap_s": 13370.0,
+   "observed_from": "2026-12-08T13:04:51+00:00",
+   "observed_through": "2026-12-09T13:04:51+00:00",
+   "scheduled": 4,
+   "succeeded": 36
+  }
+ },
  "canonical_gate": {
   "at": "2026-12-09T11:20:42Z",
   "conclusion": "success",
@@ -6,43 +26,48 @@
   "sha": "700ab60",
   "url": "https://github.com/reppiks490/Icarus/actions/runs/48290417583"
  },
- "checked_at": "2026-12-09T12:28:09.846326+00:00",
+ "checked_at": "2026-12-09T13:04:51.983258+00:00",
  "engine_event_contract": {
-  "at": "2026-12-09T05:35:19Z",
+  "at": "2026-12-09T12:40:16Z",
   "conclusion": "success",
   "event": "push",
-  "sha": "162cea9",
-  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/48237156701"
+  "sha": "ca33bff",
+  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/48303989810"
  },
  "engine_tests": {
-  "at": "2026-12-09T06:06:42Z",
+  "at": "2026-12-09T12:40:16Z",
   "conclusion": "success",
   "event": "push",
-  "sha": "068a40e",
-  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/48241138207"
+  "sha": "ca33bff",
+  "url": "https://github.com/reppiks490/Icarus-engine/actions/runs/48303989879"
  },
  "execution_authorized": false,
  "lane": "CL",
  "malformed_events": [],
+ "native_schedule_reasons": [
+  "delivery canonical_gate: 1 successful scheduled runs in 24h below floor 2 (attempted 2)",
+  "delivery restored-five-durability-watchdog: 4 successful scheduled runs in 24h below floor 144 (attempted 4)"
+ ],
+ "native_schedule_verdict": "RED",
  "peer_heartbeat_delivery_24h": {
-  "head_sha": "a331cbbd0af382fb26f9934772d7fe68649b619b",
-  "last_publication_at": "2026-12-09T12:09:17+00:00",
+  "head_sha": "14845d8a99fb1dcb9826d570f91adca7da06f1e7",
+  "last_publication_at": "2026-12-09T12:49:30+00:00",
   "max_gap_s": 1214.0,
-  "observed_from": "2026-12-08T12:28:09.846326+00:00",
-  "observed_through": "2026-12-09T12:28:09.846326+00:00",
+  "observed_from": "2026-12-08T13:04:51.983258+00:00",
+  "observed_through": "2026-12-09T13:04:51.983258+00:00",
   "publications": 76
  },
- "peer_packet_age_s": 1132.846326,
+ "peer_packet_age_s": 922.983258,
  "policy": {
   "components": {
    "canonical_gate": {
-    "delivery_floor_24h": 1,
+    "delivery_floor_24h": 2,
     "env_delivery_floor": "CL_WATCH_CANONICAL_GATE_DELIVERY_FLOOR",
     "env_max_age": "CL_WATCH_CANONICAL_GATE_MAX_AGE_S",
     "max_age_s": 93600,
     "mode": "scheduled",
     "repo": "reppiks490/Icarus",
-    "source": "default: the canonical gate lives in reppiks490/Icarus; its schedule is read remotely by the monitor, and 26 h / 1 run per 24 h is the conservative fallback when that read fails.",
+    "source": "default: the canonical gate lives in reppiks490/Icarus; its schedule is read remotely by the monitor, and 26 h / 2 runs per 24 h is the conservative fallback when that read fails.",
     "workflow": "live-engine-federation-gate.yml"
    },
    "engine_event_contract": {
@@ -76,8 +101,10 @@
   },
   "delivery": {
    "canonical_gate": {
+    "automatic_fallback_title": "Canonical federation clock fallback",
     "cadence_unknown": false,
     "delivery_floor_24h": 2,
+    "delivery_max_gap_s": 43200,
     "env_delivery_floor": "CL_WATCH_CANONICAL_GATE_DELIVERY_FLOOR",
     "env_max_age": "CL_WATCH_CANONICAL_GATE_MAX_AGE_S",
     "expected_runs_24h": 4,
@@ -111,8 +138,10 @@
     "workflow": "interrepo-peer-intelligence.yml"
    },
    "restored-five-durability-watchdog": {
+    "automatic_fallback_title": "Restored watchdog peer heartbeat fallback",
     "cadence_unknown": false,
     "delivery_floor_24h": 144,
+    "delivery_max_gap_s": 1800,
     "env_delivery_floor": "CL_WATCH_RESTORED_FIVE_DURABILITY_WATCHDOG_DELIVERY_FLOOR",
     "env_max_age": "CL_WATCH_RESTORED_FIVE_DURABILITY_WATCHDOG_MAX_AGE_S",
     "expected_runs_24h": 288,
@@ -127,8 +156,8 @@
   "policy_version": 2
  },
  "reasons": [
-  "delivery canonical_gate: 1 successful scheduled runs in 24h below floor 2 (attempted 2)",
-  "delivery restored-five-durability-watchdog: 4 successful scheduled runs in 24h below floor 144 (attempted 4)"
+  "delivery canonical_gate: 1 qualified successes in 24h below floor 2 (1 native schedule, 0 automatic fallback)",
+  "delivery restored-five-durability-watchdog: 36 qualified successes in 24h below floor 144 (4 native schedule, 32 automatic fallback)"
  ],
  "schedule_derivation": {
   "canonical_gate": {

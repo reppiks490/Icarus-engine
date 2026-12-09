@@ -20,7 +20,18 @@ Each run invents 24 never-tested compositions per asset from ~56k (wider grids �
 
 ## Federation watch (cl_lab/watch.py, `cl-federation-watch.yml`)
 
-Runs after every peer export, event-contract and tests run on main (plus hourly): canonical gate result, engine event-contract and tests results, peer-packet age vs 1800 s, malformed custom-agent events (exact legacy blobs honoured), and scheduled-run delivery. Verdict GREEN / DEGRADED / RED in `automation_intelligence/cl_lab/federation_health.json` (written only on change) and one `[CL] Federation health` issue opened, updated or closed automatically. Read-only: it never repairs or relaxes a check. First live read (2026-10-04 16:5xZ): RED — canonical gate failure, event contract failure, packet 3578 s old, 4 malformed events; peer export delivered 5 scheduled runs in 24 h against a `*/10` cron.
+The watch runs hourly and after the peer export, event-contract and test workflows complete on `main`. It writes changes to `automation_intelligence/cl_lab/federation_health.json` and maintains the `[CL] Federation health` issue. A failed gate produces **RED**. If there is no known failure but a required input cannot be assessed, the verdict is **UNKNOWN**. The watch closes the issue only on **GREEN** with an empty reasons list.
+
+| Check | Evidence used for the verdict |
+| --- | --- |
+| Workflow freshness | For the canonical gate, Engine event contract and Engine tests, the watch selects the latest eligible completed run on the originating repository’s `main`. A failed run or a success older than the component bound yields RED. A missing run or unreadable timestamp yields UNKNOWN. Default age limits are 26 hours for the canonical gate and 45 days for the two event-driven Engine jobs. |
+| Scheduled delivery | Attempted and successful main-branch scheduled runs share one 24-hour observation window. The watch compares successes to each configured floor and reports attempts alongside the shortfall. For a derivable daily cadence the default floor is half the expected count, rounded down, with a minimum of one. |
+| Peer heartbeat | For the chained exporter the watch evaluates timestamped publications from packet-file history. Zero publications or a gap above the configured peer freshness limit yields RED. Unavailable history yields UNKNOWN. It also checks the latest packet’s age. The default peer bound is 30 minutes. |
+| Event integrity | The watch scans the event corpus under its producer and consumer contracts. The exact legacy Git blob exceptions are recorded in the consumer contract. |
+
+Read the report’s `policy` and `schedule_derivation` fields for the bounds and schedule source used on that run. The shared policy implementation documents overrides and the canonical schedule fallback. [Federation watch policy](../icarus_engine/federation_watch_policy.py)
+
+The first live read on October 4, 2026 reported RED. The canonical gate and event contract failed, the peer packet was 3,578 seconds old, and the scan found four malformed events. The exporter had delivered five scheduled runs in the preceding 24 hours against its then-current ten-minute schedule.
 
 ## Causality proof (tests_cl/test_core.py)
 

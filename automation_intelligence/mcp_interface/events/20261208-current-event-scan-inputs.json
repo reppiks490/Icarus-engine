@@ -1,0 +1,25 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261208-current-event-scan-inputs",
+  "at_utc": "2026-12-08T16:58:35.571Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Integrate event scan input validation from #301 and #304 while preserving current delivery and freshness assessment.",
+  "surface": [
+    "CL federation monitor"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    "cl_lab/watch.py",
+    "tests_cl/test_watch.py",
+    "automation_intelligence/mcp_interface/events/20261208-current-event-scan-inputs.json"
+  ],
+  "evidence": [
+    {
+      "base": "50fc747c43f6632d65892bf24437250216a97f08",
+      "offline_checks": "19 passing and three new regression failures on base; all 22 directly invoked fixture-free or temporary-directory test functions passed with the repair. Five monkeypatch tests excluded from this check."
+    }
+  ],
+  "execution_authorized": false
+}

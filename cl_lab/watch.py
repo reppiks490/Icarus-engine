@@ -128,6 +128,8 @@ def packet_age(root, now):
             d = json.load(f)
     except (OSError, ValueError):
         return None
+    if not isinstance(d, dict):
+        return None
     for k in ("observed_at", "generated_at", "exported_at", "at_utc"):
         age = _age_s(d.get(k), now)
         if age is not None:
@@ -143,9 +145,6 @@ def malformed_events(root):
             consumer = json.load(f)
     except (OSError, ValueError):
         return ["contract unreadable"]
-    req = set(producer.get("required_fields") or [])
-    legacy = {s.lower() for s in consumer.get("event_validation", {}).get("legacy_relaxed_blob_shas", [])}
-    bad = []
     d = os.path.join(root, EVENTS)
     if not os.path.isdir(d):
         return ["events directory missing"]
@@ -153,12 +152,33 @@ def malformed_events(root):
         names = sorted(os.listdir(d))
     except OSError:
         return ["events directory unreadable"]
+    if not isinstance(producer, dict) or not isinstance(consumer, dict):
+        return ["contract unreadable: expected producer and consumer objects"]
+
+    required = producer.get("required_fields")
+    sources = consumer.get("accepted_sources")
+    validation = consumer.get("event_validation", {})
+    if not isinstance(validation, dict):
+        return ["contract unreadable: invalid event_validation"]
+    legacy_shas = validation.get("legacy_relaxed_blob_shas", [])
+    for key, values in (("required_fields", required), ("accepted_sources", sources),
+                        ("legacy_relaxed_blob_shas", legacy_shas)):
+        if (not isinstance(values, list) or
+                not all(isinstance(item, str) and item.strip() for item in values)):
+            return [f"contract unreadable: invalid {key}"]
+    if not required or not sources:
+        return ["contract unreadable: required_fields and accepted_sources must be nonempty"]
+    req = set(required)
+    accepted = {source.strip().upper() for source in sources}
+    legacy = {sha.lower() for sha in legacy_shas}
+    bad = []
     for name in names:
         if not name.endswith(".json"):
             continue
         p = os.path.join(d, name)
         try:
-            raw = open(p, "rb").read()
+            with open(p, "rb") as event_file:
+                raw = event_file.read()
         except OSError:
             bad.append(f"{name}: unreadable")
             continue
@@ -168,11 +188,18 @@ def malformed_events(root):
         except ValueError:
             bad.append(f"{name}: invalid JSON")
             continue
-        if str(ev.get("source") or "").upper() not in set(consumer.get("accepted_sources", [])):
+        if not isinstance(ev, dict):
+            bad.append(f"{name}: invalid event shape")
             continue
-        missing = sorted(req - set(ev))
+        source = ev.get("source")
+        source = source.strip().upper() if isinstance(source, str) else ""
+        if source and source not in accepted:
+            continue
+        missing = req.difference(ev)
+        if not source:
+            missing.add("source")
         if missing and blob not in legacy:
-            bad.append(f"{name}: missing {','.join(missing)}")
+            bad.append(f"{name}: missing {','.join(sorted(missing))}")
     return bad
 
 

@@ -21,85 +21,87 @@
     "batch": 24,
     "best": [
      {
-      "dsr": 0.0,
-      "family": "gap",
-      "id": "x284c46d9c73",
+      "dsr": 0.0003,
+      "family": "sweep",
+      "id": "x20af09ec964",
       "params": {
        "cond": "prev_down",
-       "exit": "10:30",
-       "mode": "fade",
+       "depth_ticks": 12,
+       "exit": "eod",
+       "level": "pd",
+       "mode": "reverse",
        "regime": "vol_hi",
-       "thr": "q50"
+       "window": "am"
       },
       "status": "REJECTED",
-      "tune_t": 0.926,
-      "tune_trades": 15
+      "tune_t": 0.931,
+      "tune_trades": 12
      },
      {
       "dsr": 0.0,
       "family": "noise",
-      "id": "x91b7bcb7943",
+      "id": "xb4441a46352",
       "params": {
-       "check": 30,
-       "cond": "prev_down",
-       "lookback": 5,
+       "check": 15,
+       "cond": "dow_mon",
+       "lookback": 30,
        "mult": 1.5,
-       "regime": "all",
-       "trail": "band"
-      },
-      "status": "REJECTED",
-      "tune_t": 0.115,
-      "tune_trades": 71
-     },
-     {
-      "dsr": 0.0,
-      "family": "orb",
-      "id": "x79eb28a4fe4",
-      "params": {
-       "cond": "on_narrow",
-       "entry_mode": "breakout_close",
-       "or_min": 5,
-       "regime": "vol_lo",
-       "side": "both",
-       "stop": "or_opposite",
-       "target": "eod"
-      },
-      "status": "REJECTED",
-      "tune_t": 0.011,
-      "tune_trades": 79
-     },
-     {
-      "dsr": 0.0,
-      "family": "imom",
-      "id": "x66e1a5def59",
-      "params": {
-       "base": "open",
-       "cond": "gap_up",
-       "entry": "14:30",
-       "min_abs": "q50",
        "regime": "vol_hi",
-       "t1": "11:30"
+       "trail": "band_vwap"
       },
       "status": "REJECTED",
-      "tune_t": -0.007,
-      "tune_trades": 14
+      "tune_t": 0.843,
+      "tune_trades": 2
      },
      {
-      "dsr": 0.0,
+      "dsr": 0.0004,
       "family": "sweep",
-      "id": "xde4ec9ce39c",
+      "id": "x3f11275795f",
       "params": {
-       "cond": "dow_fri",
-       "depth_ticks": 2,
-       "exit": "eod",
+       "cond": "gap_down",
+       "depth_ticks": 12,
+       "exit": "2R",
        "level": "pd",
        "mode": "reverse",
-       "regime": "all",
+       "regime": "vol_hi",
        "window": "day"
       },
       "status": "REJECTED",
-      "tune_t": -0.023,
-      "tune_trades": 31
+      "tune_t": 0.35,
+      "tune_trades": 19
+     },
+     {
+      "dsr": 0.0001,
+      "family": "sweep",
+      "id": "x827cc0e8935",
+      "params": {
+       "cond": "vix_inverted",
+       "depth_ticks": 4,
+       "exit": "2R",
+       "level": "pd",
+       "mode": "continue",
+       "regime": "vol_lo",
+       "window": "day"
+      },
+      "status": "REJECTED",
+      "tune_t": 0.051,
+      "tune_trades": 16
+     },
+     {
+      "dsr": 0.0001,
+      "family": "noise",
+      "id": "x8aab0be39c0",
+      "params": {
+       "check": 60,
+       "cond": "on_wide",
+       "lookback": 14,
+       "mult": 1.5,
+       "regime": "all",
+       "trail": "band_vwap"
+      },
+      "status": "REJECTED",
+      "tune_t": -0.163,
+      "tune_trades": 51
      }
     ],
     "diagnostics": {
@@ -107,16 +109,16 @@
      "candidates": 24,
      "forward_sessions": 47,
      "hold_sessions": 263,
-     "m_eff": 22.0,
+     "m_eff": 21.0,
      "metric": "returns",
-     "pbo": 0.5575,
-     "prior_trials": 3365,
+     "pbo": 0.5375,
+     "prior_trials": 3389,
      "reached_hold": 0,
-     "spa_p": 0.971,
+     "spa_p": 0.97,
      "tune_sessions": 282,
-     "var_sr": 0.00679439
+     "var_sr": 0.0036753
     },
-    "explored_before": 3240,
+    "explored_before": 3264,
     "promoted": [],
     "status_counts": {
      "REJECTED": 24
@@ -300,83 +302,83 @@
     "best": [
      {
       "dsr": 0.0,
+      "family": "noise",
+      "id": "x51718689d92",
+      "params": {
+       "check": 60,
+       "cond": "dow_mid",
+       "lookback": 14,
+       "mult": 1.25,
+       "regime": "vol_lo",
+       "trail": "band_vwap"
+      },
+      "status": "REJECTED",
+      "tune_t": 1.896,
+      "tune_trades": 23
+     },
+     {
+      "dsr": 0.0,
+      "family": "noise",
+      "id": "xf5658c234de",
+      "params": {
+       "check": 15,
+       "cond": "vix_inverted",
+       "lookback": 20,
+       "mult": 2.0,
+       "regime": "all",
+       "trail": "band_vwap"
+      },
+      "status": "REJECTED",
+      "tune_t": 1.843,
+      "tune_trades": 18
+     },
+     {
+      "dsr": 0.0,
       "family": "imom",
-      "id": "x68f62d55d0d",
+      "id": "xa261cec97c3",
       "params": {
        "base": "prevclose",
-       "cond": "dow_mid",
+       "cond": "gap_down",
        "entry": "15:30",
        "min_abs": "q50",
        "regime": "vol_lo",
        "t1": "10:00"
       },
       "status": "REJECTED",
-      "tune_t": 2.584,
-      "tune_trades": 15
-     },
-     {
-      "dsr": 0.0,
-      "family": "sweep",
-      "id": "xb7aa7ec32db",
-      "params": {
-       "cond": "vix_inverted",
-       "depth_ticks": 2,
-       "exit": "2R",
-       "level": "on",
-       "mode": "reverse",
-       "regime": "all",
-       "window": "day"
-      },
-      "status": "REJECTED",
-      "tune_t": 2.187,
-      "tune_trades": 36
-     },
-     {
-      "dsr": 0.0,
-      "family": "gap",
-      "id": "x7a050152a95",
-      "params": {
-       "cond": "on_narrow",
-       "exit": "10:00",
-       "mode": "fade",
-       "regime": "vol_hi",
-       "thr": "q80"
-      },
-      "status": "REJECTED",
-      "tune_t": 2.016,
-      "tune_trades": 6
+      "tune_t": 1.801,
+      "tune_trades": 14
      },
      {
       "dsr": 0.0,
       "family": "noise",
-      "id": "xc05d9c9d82f",
+      "id": "xb2cf1b8aa63",
       "params": {
-       "check": 15,
-       "cond": "prev_down",
-       "lookback": 30,
-       "mult": 2.0,
-       "regime": "all",
-       "trail": "band_vwap"
+       "check": 30,
+       "cond": "dow_mid",
+       "lookback": 5,
+       "mult": 1.0,
+       "regime": "vol_lo",
+       "trail": "band"
       },
       "status": "REJECTED",
-      "tune_t": 1.923,
-      "tune_trades": 51
+      "tune_t": 1.224,
+      "tune_trades": 42
      },
      {
       "dsr": 0.0,
-      "family": "imom",
-      "id": "x01a463e22d5",
+      "family": "noise",
+      "id": "x6b122b6f4c6",
       "params": {
-       "base": "prevclose",
+       "check": 60,
        "cond": "vix_low",
-       "entry": "15:30",
-       "min_abs": "none",
+       "lookback": 20,
+       "mult": 1.25,
        "regime": "vol_lo",
-       "t1": "11:00"
+       "trail": "band_vwap"
       },
       "status": "REJECTED",
-      "tune_t": 1.429,
-      "tune_trades": 58
+      "tune_t": 0.973,
+      "tune_trades": 33
      }
     ],
     "diagnostics": {
@@ -384,16 +386,16 @@
      "candidates": 24,
      "forward_sessions": 47,
      "hold_sessions": 263,
-     "m_eff": 20.0,
+     "m_eff": 19.0,
      "metric": "returns",
-     "pbo": 0.2138,
-     "prior_trials": 3358,
+     "pbo": 0.172,
+     "prior_trials": 3382,
      "reached_hold": 0,
-     "spa_p": 0.131,
+     "spa_p": 0.334,
      "tune_sessions": 282,
-     "var_sr": 0.00827279
+     "var_sr": 0.0061654
     },
-    "explored_before": 3240,
+    "explored_before": 3264,
     "promoted": [],
     "status_counts": {
      "REJECTED": 24
@@ -627,88 +629,87 @@
     "batch": 24,
     "best": [
      {
-      "dsr": 0.0009,
+      "dsr": 0.0252,
       "family": "orb",
-      "id": "x95914f0f6c2",
+      "id": "x5e90b3fd053",
       "params": {
-       "cond": "on_narrow",
+       "cond": "prev_up",
        "entry_mode": "breakout_close",
-       "or_min": 15,
-       "regime": "vol_hi",
-       "side": "both",
-       "stop": "or_opposite",
-       "target": "eod"
+       "or_min": 5,
+       "regime": "vol_lo",
+       "side": "long",
+       "stop": "atr10",
+       "target": "2R"
       },
       "status": "REJECTED",
-      "tune_t": 0.996,
+      "tune_t": 1.33,
       "tune_trades": 32
      },
      {
       "dsr": 0.0005,
-      "family": "sweep",
-      "id": "xcc6db80e5a1",
-      "params": {
-       "cond": "dow_fri",
-       "depth_ticks": 12,
-       "exit": "2R",
-       "level": "on",
-       "mode": "continue",
-       "regime": "vol_lo",
-       "window": "day"
-      },
-      "status": "REJECTED",
-      "tune_t": 0.832,
-      "tune_trades": 15
-     },
-     {
-      "dsr": 0.0014,
-      "family": "sweep",
-      "id": "xa4c15f1d6bd",
-      "params": {
-       "cond": "vix_contango",
-       "depth_ticks": 4,
-       "exit": "2R",
-       "level": "on",
-       "mode": "reverse",
-       "regime": "vol_lo",
-       "window": "am"
-      },
-      "status": "REJECTED",
-      "tune_t": 0.804,
-      "tune_trades": 60
-     },
-     {
-      "dsr": 0.0005,
-      "family": "orb",
-      "id": "x2d64c33e7d2",
-      "params": {
-       "cond": "prev_up",
-       "entry_mode": "breakout_close",
-       "or_min": 60,
-       "regime": "vol_hi",
-       "side": "both",
-       "stop": "or_opposite",
-       "target": "2R"
-      },
-      "status": "REJECTED",
-      "tune_t": 0.573,
-      "tune_trades": 46
-     },
-     {
-      "dsr": 0.0005,
       "family": "noise",
-      "id": "x261915616d0",
+      "id": "xd41aa63dc92",
       "params": {
        "check": 30,
-       "cond": "dow_mon",
-       "lookback": 14,
-       "mult": 1.25,
+       "cond": "vix_high",
+       "lookback": 10,
+       "mult": 2.0,
        "regime": "vol_hi",
        "trail": "band_vwap"
       },
       "status": "REJECTED",
-      "tune_t": 0.51,
-      "tune_trades": 8
+      "tune_t": 1.163,
+      "tune_trades": 20
+     },
+     {
+      "dsr": 0.0002,
+      "family": "noise",
+      "id": "xc98b70668fc",
+      "params": {
+       "check": 30,
+       "cond": "vix_inverted",
+       "lookback": 14,
+       "mult": 2.0,
+       "regime": "vol_hi",
+       "trail": "band"
+      },
+      "status": "REJECTED",
+      "tune_t": 1.076,
+      "tune_trades": 17
+     },
+     {
+      "dsr": 0.0128,
+      "family": "orb",
+      "id": "x0a67a0da048",
+      "params": {
+       "cond": "on_wide",
+       "entry_mode": "breakout_close",
+       "or_min": 10,
+       "regime": "all",
+       "side": "long",
+       "stop": "atr10",
+       "target": "eod"
+      },
+      "status": "REJECTED",
+      "tune_t": 1.068,
+      "tune_trades": 86
+     },
+     {
+      "dsr": 0.0036,
+      "family": "sweep",
+      "id": "x32c1846be3b",
+      "params": {
+       "cond": "on_narrow",
+       "depth_ticks": 0,
+       "exit": "eod",
+       "level": "on",
+       "mode": "continue",
+       "regime": "vol_hi",
+       "window": "am"
+      },
+      "status": "REJECTED",
+      "tune_t": 0.693,
+      "tune_trades": 30
      }
     ],
     "diagnostics": {
@@ -716,16 +717,16 @@
      "candidates": 24,
      "forward_sessions": 15,
      "hold_sessions": 260,
-     "m_eff": 21.0,
+     "m_eff": 20.0,
      "metric": "points",
-     "pbo": 0.6483,
-     "prior_trials": 3354,
+     "pbo": 0.5932,
+     "prior_trials": 3378,
      "reached_hold": 0,
-     "spa_p": 0.938,
+     "spa_p": 0.892,
      "tune_sessions": 264,
-     "var_sr": 0.00412156
+     "var_sr": 0.00276324
     },
-    "explored_before": 3240,
+    "explored_before": 3264,
     "promoted": [],
     "status_counts": {
      "REJECTED": 24
@@ -1470,7 +1471,7 @@
     "event_date": "2026-12-10",
     "event_key": "2d64608cd510f9e9ca838be8",
     "impact": "high",
-    "minutes_to_event": 1435.5,
+    "minutes_to_event": 1361.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2026-12-10T08:30:00-05:00",
     "scheduled_at_utc": "2026-12-10T13:30:00+00:00",
@@ -1484,7 +1485,7 @@
     "event_date": "2026-12-10",
     "event_key": "97a1d246430278bab388dd45",
     "impact": "low",
-    "minutes_to_event": 1435.5,
+    "minutes_to_event": 1361.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2026-12-10T08:30:00-05:00",
     "scheduled_at_utc": "2026-12-10T13:30:00+00:00",
@@ -1498,7 +1499,7 @@
     "event_date": "2026-12-15",
     "event_key": "decd91e0ae7113d782939767",
     "impact": "high",
-    "minutes_to_event": 8635.5,
+    "minutes_to_event": 8561.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2026-12-15T08:30:00-05:00",
     "scheduled_at_utc": "2026-12-15T13:30:00+00:00",
@@ -1512,7 +1513,7 @@
     "event_date": "2026-12-16",
     "event_key": "5b8a50b1890a0d241013a475",
     "impact": "low",
-    "minutes_to_event": 10165.5,
+    "minutes_to_event": 10091.4,
     "reference_period": "September 2026",
     "scheduled_at_et": "2026-12-16T10:00:00-05:00",
     "scheduled_at_utc": "2026-12-16T15:00:00+00:00",
@@ -1526,7 +1527,7 @@
     "event_date": "2026-12-17",
     "event_key": "cbc4baf052cab2401578b2d3",
     "impact": "medium",
-    "minutes_to_event": 11515.5,
+    "minutes_to_event": 11441.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2026-12-17T08:30:00-05:00",
     "scheduled_at_utc": "2026-12-17T13:30:00+00:00",
@@ -1540,7 +1541,7 @@
     "event_date": "2026-12-18",
     "event_key": "ba2544eb374914e29dd92d49",
     "impact": "low",
-    "minutes_to_event": 13045.5,
+    "minutes_to_event": 12971.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2026-12-18T10:00:00-05:00",
     "scheduled_at_utc": "2026-12-18T15:00:00+00:00",
@@ -1554,7 +1555,7 @@
     "event_date": "2027-01-04",
     "event_key": "ffa4cf23fe16a7e8fa70b705",
     "impact": "medium",
-    "minutes_to_event": 37525.5,
+    "minutes_to_event": 37451.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2027-01-04T10:00:00-05:00",
     "scheduled_at_utc": "2027-01-04T15:00:00+00:00",
@@ -1568,7 +1569,7 @@
     "event_date": "2027-01-07",
     "event_key": "3c4d01dfdd991e56192abdd2",
     "impact": "high",
-    "minutes_to_event": 41755.5,
+    "minutes_to_event": 41681.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2027-01-07T08:30:00-05:00",
     "scheduled_at_utc": "2027-01-07T13:30:00+00:00",
@@ -1582,7 +1583,7 @@
     "event_date": "2027-01-07",
     "event_key": "506c4cc049796b97c92d4d15",
     "impact": "low",
-    "minutes_to_event": 41845.5,
+    "minutes_to_event": 41771.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2027-01-07T10:00:00-05:00",
     "scheduled_at_utc": "2027-01-07T15:00:00+00:00",
@@ -1596,7 +1597,7 @@
     "event_date": "2027-01-08",
     "event_key": "b129afe56c9b47e7b632e0c1",
     "impact": "high",
-    "minutes_to_event": 43195.5,
+    "minutes_to_event": 43121.4,
     "reference_period": "October 2025",
     "scheduled_at_et": "2027-01-08T08:30:00-05:00",
     "scheduled_at_utc": "2027-01-08T13:30:00+00:00",
@@ -1610,7 +1611,7 @@
     "event_date": "2027-01-08",
     "event_key": "967d9fe18ef4ac43cf37da9f",
     "impact": "medium",
-    "minutes_to_event": 43285.5,
+    "minutes_to_event": 43211.4,
     "reference_period": "November 2026",
     "scheduled_at_et": "2027-01-08T10:00:00-05:00",
     "scheduled_at_utc": "2027-01-08T15:00:00+00:00",
@@ -1700,7 +1701,7 @@
   "treasury_debt_to_penny": "ok",
   "treasury_operating_cash": "ok"
  },
- "generated_at": "2026-12-09T13:34:29.691371+00:00",
+ "generated_at": "2026-12-09T14:48:34.418938+00:00",
  "integrity": {
   "basis_check": {
    "jumps": [],
@@ -1912,7 +1913,7 @@
   ]
  },
  "production_decision_authorized": false,
- "run_id": "cl-lab-ff2e1c1ff9f79d69",
+ "run_id": "cl-lab-a84eecf240ba3041",
  "schema": "cl_lab.ui_feed/1",
  "ui_state": "RESEARCH ONLY"
 }

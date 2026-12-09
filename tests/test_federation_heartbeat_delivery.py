@@ -67,11 +67,25 @@ def test_monitor_checks_publication_history_and_latest_packet_age(
             return history(path, token)
         if "/contents/" in path:
             return {"content": base64.b64encode(b'on:\n  schedule:\n    - cron: "0 0 * * *"\n').decode()}
-        if "event=schedule" in path:
-            scheduled.append(path)
-            return {"total_count": 300}
-        repo = urlsplit(path).path.split("/actions/workflows/")[0].removeprefix("/repos/")
+        url = urlsplit(path)
+        query = parse_qs(url.query)
+        repo = url.path.split("/actions/workflows/")[0].removeprefix("/repos/")
         assert repo in (watch.CANON, watch.ENGINE)
+        if query.get("event") == ["schedule"]:
+            count, interval = (2, 480) if repo == watch.CANON else (144, 10)
+            if query["per_page"] == ["1"]:
+                scheduled.append(path)
+                return {"total_count": count}
+            first = (int(query["page"][0]) - 1) * 100
+            rows = []
+            for index in range(first + 1, min(first + 100, count) + 1):
+                stamp = (START + timedelta(minutes=index * interval)).isoformat()
+                rows.append({"id": index, "event": "schedule", "status": "completed", "conclusion": "success",
+                             "created_at": stamp, "updated_at": stamp, "head_branch": "main",
+                             "head_repository": {"full_name": repo}})
+            return {"total_count": count, "workflow_runs": rows}
+        if query.get("event") == ["workflow_dispatch"]:
+            return {"total_count": 0, "workflow_runs": []}
         return {"workflow_runs": [{
             "event": "push",
             "head_branch": "main",

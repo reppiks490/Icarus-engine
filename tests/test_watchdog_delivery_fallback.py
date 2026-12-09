@@ -36,3 +36,9 @@ def test_fallback_cannot_wake_the_peer_publisher_back_up():
     assert f"inputs.origin == 'peer-heartbeat' && '{label}'" in watchdog
     assert f"github.event.workflow_run.display_title != '{label}'" in peer
     assert 'refresh_packet "$iteration"\n            ensure_watchdog' in peer
+    assert 'WATCHDOG_POLL_SECONDS: "60"' in peer
+    idle = peer.split('wait_for_refresh() {', 1)[1].split('request_health_assessment() {', 1)[0]
+    assert 'due=$((SECONDS + HEARTBEAT_SECONDS))' in idle
+    assert 'sleep "$WATCHDOG_POLL_SECONDS"\n              ensure_watchdog' in idle
+    assert 'wait_for_refresh\n            refresh_packet "$iteration"' in peer
+    assert 'gh workflow run cl-federation-watch.yml' in peer

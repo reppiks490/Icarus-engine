@@ -7,7 +7,7 @@ Reads current state only (never repairs, never relaxes a check):
   * peer packet age (automation_intelligence/interrepo/latest.json) vs the peer_packet
     bound in the shared policy table (CL_WATCH_PEER_PACKET_MAX_AGE_S);
   * custom-agent events missing contract.json required fields (minus exact legacy blobs);
-  * successful scheduled-run delivery over 24 h, with floors derived from the canonical
+  * successful automated delivery over 24 h, with floors derived from the canonical
     gate's remote schedule in reppiks490/Icarus@main and from the committed schedules in
     ``.github/workflows``; attempts are reported beside successes;
   * the largest gap in committed peer packet heartbeats over the same window.
@@ -32,6 +32,7 @@ from icarus_engine.federation_watch_policy import load_policy
 from icarus_engine.timeutil import parse_aware_utc
 
 from .heartbeat_delivery import PACKET_PATH as PEER, WINDOW, collect_heartbeat_delivery
+from .workflow_delivery import collect_workflow_delivery
 
 API = "https://api.github.com"
 ENGINE = "reppiks490/Icarus-engine"
@@ -208,6 +209,65 @@ def _finite_numeric(value):
             and (not isinstance(value, float) or math.isfinite(value)))
 
 
+def _delivery_bound(key, row):
+    if row.get("cadence_unknown"):
+        return f"delivery {key}: scheduled cadence not derivable from {row.get('schedule_source') or 'the committed workflow'}; delivery is UNKNOWN"
+    floor = row.get("delivery_floor_24h")
+    if not isinstance(floor, int) or isinstance(floor, bool) or floor < 0:
+        return f"delivery {key}: no delivery floor configured"
+    return None
+
+
+def _native_delivery(key, row, value):
+    error = _delivery_bound(key, row)
+    if error:
+        return "unknown", error
+    if not isinstance(value, dict):
+        return "unknown", f"delivery {key}: attempted/successful scheduled-run counts unavailable"
+    attempted, succeeded = value.get("attempted"), value.get("succeeded")
+    if type(succeeded) is not int:
+        observed = attempted if type(attempted) is int else "unknown"
+        return "unknown", f"delivery {key}: successful scheduled-run count unavailable (attempted {observed})"
+    if type(attempted) is not int or not 0 <= succeeded <= attempted:
+        return "unknown", f"delivery {key}: inconsistent attempted/successful counts"
+    floor = row["delivery_floor_24h"]
+    if succeeded < floor:
+        return "fail", f"delivery {key}: {succeeded} successful scheduled runs in 24h below floor {floor} (attempted {attempted})"
+    return "ok", None
+
+
+def _automatic_delivery(key, row, evidence):
+    error = _delivery_bound(key, row)
+    if error:
+        return "unknown", error
+    if not isinstance(evidence, dict) or evidence.get("error"):
+        detail = evidence.get("error") if isinstance(evidence, dict) else "missing run history"
+        return "unknown", f"delivery {key}: qualified workflow history unavailable ({detail})"
+    scheduled, fallback = evidence.get("scheduled"), evidence.get("automatic_fallback")
+    succeeded, gap = evidence.get("succeeded"), evidence.get("max_gap_s")
+    limit = row.get("delivery_max_gap_s")
+    if not (all(type(value) is int and value >= 0 for value in (scheduled, fallback, succeeded))
+            and scheduled + fallback == succeeded and _finite_numeric(gap) and 0 <= gap <= WINDOW.total_seconds()
+            and _finite_numeric(limit) and limit > 0):
+        return "unknown", f"delivery {key}: qualified run counts or gap evidence invalid"
+    floor = row["delivery_floor_24h"]
+    if succeeded < floor:
+        return "fail", (f"delivery {key}: {succeeded} qualified successes in 24h below floor {floor} "
+                        f"({scheduled} native schedule, {fallback} automatic fallback)")
+    if gap > limit:
+        return "fail", f"delivery {key}: largest qualified completion gap {gap:g}s exceeds {limit:g}s"
+    return "ok", None
+
+
+def assess_native_schedule(policy, counts):
+    """Keep the original cron verdict visible even when an automatic fallback works."""
+    checks = [_native_delivery(key, row, counts.get(key))
+              for key, row in policy["delivery"].items() if row.get("mode") == "scheduled"]
+    statuses = {status for status, _ in checks}
+    verdict = "RED" if "fail" in statuses else ("UNKNOWN" if "unknown" in statuses else "GREEN")
+    return verdict, [reason for _, reason in checks if reason]
+
+
 def assess(state, now=None, policy=None):
     """Return (verdict, reasons); GREEN requires every input present and fresh."""
     now = now or datetime.now(timezone.utc)
@@ -334,36 +394,14 @@ def assess(state, now=None, policy=None):
                 reasons.append(f"delivery {key}: {publications} heartbeat publications in 24h; "
                                f"largest gap {gap:g}s (limit {peer_bound:g}s)")
             continue
-        if row.get("cadence_unknown"):
-            statuses.append("unknown")
-            reasons.append(f"delivery {key}: scheduled cadence not derivable from "
-                           f"{row.get('schedule_source') or 'the committed workflow'}; "
-                           "delivery is UNKNOWN")
-            continue
-        floor = row.get("delivery_floor_24h")
-        if not isinstance(floor, int) or isinstance(floor, bool) or floor < 0:
-            statuses.append("unknown")
-            reasons.append(f"delivery {key}: no delivery floor configured")
-            continue
-        value = counts.get(key) if isinstance(counts, dict) else None
-        if not isinstance(value, dict):
-            statuses.append("unknown")
-            reasons.append(f"delivery {key}: attempted/successful scheduled-run counts unavailable")
-            continue
-        attempted, succeeded = value.get("attempted"), value.get("succeeded")
-        if not isinstance(succeeded, int) or isinstance(succeeded, bool):
-            statuses.append("unknown")
-            reasons.append(f"delivery {key}: successful scheduled-run count unavailable "
-                           f"(attempted {attempted if isinstance(attempted, int) and not isinstance(attempted, bool) else 'unknown'})")
-        elif (not isinstance(attempted, int) or isinstance(attempted, bool)
-              or attempted < 0 or succeeded < 0 or succeeded > attempted):
-            statuses.append("unknown")
-            reasons.append(f"delivery {key}: inconsistent attempted/successful counts")
-        elif succeeded < floor:
-            statuses.append("fail")
-            reasons.append(f"delivery {key}: {succeeded} successful scheduled runs in 24h below "
-                           f"floor {floor} (attempted "
-                           f"{attempted if isinstance(attempted, int) and not isinstance(attempted, bool) else 'unknown'})")
+        if row.get("automatic_fallback_title"):
+            evidence = state.get("automatic_delivery_24h")
+            status, reason = _automatic_delivery(key, row, evidence.get(key) if isinstance(evidence, dict) else None)
+        else:
+            status, reason = _native_delivery(key, row, counts.get(key) if isinstance(counts, dict) else None)
+        if reason:
+            statuses.append(status)
+            reasons.append(reason)
 
     verdict = "RED" if "fail" in statuses else ("UNKNOWN" if "unknown" in statuses else "GREEN")
     return verdict, reasons
@@ -387,6 +425,9 @@ def collect(root=".", token=None, now=None):
     delivery = policy.get("delivery") or {}
     counts = {key: scheduled_runs_24h(row["repo"], row["workflow"], token, now=now)
               for key, row in delivery.items() if row.get("mode") != "chained"}
+    automatic = {key: collect_workflow_delivery(_api, row["repo"], row["workflow"],
+                                                row["automatic_fallback_title"], token, now=now)
+                 for key, row in delivery.items() if row.get("automatic_fallback_title")}
     peer_delivery = delivery.get("interrepo-peer-intelligence", {})
     heartbeat = (collect_heartbeat_delivery(_api, peer_delivery["repo"], token, now=now)
                  if peer_delivery.get("peer_packet_history") is True else None)
@@ -395,7 +436,7 @@ def collect(root=".", token=None, now=None):
               engine_event_contract=latest_main_run(ENGINE, "brain-federation-contract.yml", token),
               engine_tests=latest_main_run(ENGINE, "tests.yml", token),
               peer_packet_age_s=packet_age(root, now), malformed_events=malformed_events(root),
-              scheduled_runs_24h=counts, peer_heartbeat_delivery_24h=heartbeat,
+              scheduled_runs_24h=counts, automatic_delivery_24h=automatic, peer_heartbeat_delivery_24h=heartbeat,
               policy=policy, execution_authorized=False)
     st["schedule_derivation"] = {
         key: {k: row.get(k) for k in ("schedule_derivation", "schedule_source",
@@ -404,6 +445,7 @@ def collect(root=".", token=None, now=None):
         for key, row in (policy.get("delivery") or {}).items()
     }
     st["verdict"], st["reasons"] = assess(st, now=now, policy=policy)
+    st["native_schedule_verdict"], st["native_schedule_reasons"] = assess_native_schedule(policy, counts)
     return st
 
 
@@ -416,11 +458,16 @@ def sync_issue(st, repo, token):
             "\n".join(f"- {r}" for r in reasons) +
             "\n\nResearch-only monitor: it reports, it never relaxes a check. "
             "It closes itself only on GREEN with no reasons; UNKNOWN and partial verdicts stay open.")
+    native = st.get("native_schedule_verdict")
+    if native:
+        body += f"\n\nNative GitHub cron: **{native}**."
+        for reason in st.get("native_schedule_reasons", []):
+            body += f"\n- {reason}"
     # A GREEN with reasons is not an all-clear: it means evidence was contradictory or
     # incomplete, so never let it erase the alert.
     if verdict == "GREEN" and not reasons:
         for i in mine:
-            _api(f"/repos/{repo}/issues/{i['number']}/comments", token, "POST", {"body": "GREEN again — closing."})
+            _api(f"/repos/{repo}/issues/{i['number']}/comments", token, "POST", {"body": f"Operational federation is GREEN. Native GitHub cron is {native or 'unobserved'}."})
             _api(f"/repos/{repo}/issues/{i['number']}", token, "PATCH", {"state": "closed"})
         return "closed" if mine else "none"
     if mine:
@@ -444,15 +491,22 @@ def main(argv=None):
             prev = json.load(open(a.out, encoding="utf-8"))
         except ValueError:
             prev = {}
-    changed = (prev.get("verdict"), prev.get("reasons")) != (st["verdict"], st["reasons"])
-    if changed:
+    changes = ("verdict", "reasons", "native_schedule_verdict", "native_schedule_reasons")
+    changed = any(prev.get(key) != st.get(key) for key in changes)
+    prior = parse_aware_utc(prev.get("checked_at"))
+    checked = parse_aware_utc(st["checked_at"])
+    refresh = changed or prior is None or (checked - prior) >= timedelta(hours=1)
+    if refresh:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         with open(a.out, "w", encoding="utf-8") as f:
             json.dump(st, f, indent=1, sort_keys=True)
             f.write("\n")
     if a.issue and token and changed:
         st["issue"] = sync_issue(st, ENGINE, token)
-    print(json.dumps(dict(verdict=st["verdict"], reasons=st["reasons"], changed=changed, issue=st.get("issue"))))
+    print(json.dumps(dict(checked_at=st["checked_at"], verdict=st["verdict"], reasons=st["reasons"],
+                          native_schedule_verdict=st.get("native_schedule_verdict"),
+                          automatic_delivery_24h=st.get("automatic_delivery_24h"),
+                          changed=changed, refreshed=refresh, issue=st.get("issue"))))
 
 
 if __name__ == "__main__":

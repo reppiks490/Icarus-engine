@@ -78,6 +78,7 @@ jobs:
     timeout-minutes: 350
     env:
       HEARTBEAT_SECONDS: "1200"
+      WATCHDOG_POLL_SECONDS: "60"
       MAX_REFRESHES: "15"
       CHAIN_MODE: ${{ inputs.mode != 'single' }}
     steps:
@@ -212,6 +213,26 @@ jobs:
             fi
           }
 
+          wait_for_refresh() {
+            local due=$((SECONDS + HEARTBEAT_SECONDS))
+            local remaining
+            while [ "$SECONDS" -lt "$due" ]; do
+              remaining=$((due - SECONDS))
+              if [ "$remaining" -le "$WATCHDOG_POLL_SECONDS" ]; then
+                sleep "$remaining"
+                break
+              fi
+              sleep "$WATCHDOG_POLL_SECONDS"
+              ensure_watchdog
+            done
+          }
+
+          request_health_assessment() {
+            if ! timeout 35s gh workflow run cl-federation-watch.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+              echo "::warning::Federation health assessment could not be requested."
+            fi
+          }
+
           refresh_packet 1
 
           if [ "$CHAIN_MODE" != "true" ]; then
@@ -219,11 +240,15 @@ jobs:
           fi
 
           ensure_watchdog
+          request_health_assessment
           iteration=2
           while [ "$iteration" -le "$MAX_REFRESHES" ]; do
-            sleep "$HEARTBEAT_SECONDS"
+            wait_for_refresh
             refresh_packet "$iteration"
             ensure_watchdog
+            if [ $(((iteration - 1) % 3)) -eq 0 ]; then
+              request_health_assessment
+            fi
             iteration=$((iteration + 1))
           done
 

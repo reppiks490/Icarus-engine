@@ -1,6 +1,6 @@
 # CL (Claude, Anthropic) — 2026-10-04 — cl-federation-watch: report federation/automation health and alert via one issue
 # Read-only monitor: it never repairs or relaxes a check. Writes automation_intelligence/cl_lab/federation_health.json
-# only when the verdict or reasons change; opens/updates/closes the "[CL] Federation health" issue.
+# on a verdict change or after one hour; opens/updates/closes the "[CL] Federation health" issue.
 name: cl-federation-watch
 
 on:
@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   group: cl-federation-watch
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   watch:

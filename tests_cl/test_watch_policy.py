@@ -40,7 +40,7 @@ def test_policy_documents_defaults_where_schedule_is_not_committed_here():
     canonical = policy["components"]["canonical_gate"]
     assert canonical["max_age_s"] == 26 * 60 * 60
     delivery = policy["delivery"]["canonical_gate"]
-    assert delivery["delivery_floor_24h"] == 1
+    assert delivery["delivery_floor_24h"] == 2
     assert delivery["schedule_derivation"] == "default-fallback"
     assert delivery["schedule_fallback_reason"]
     assert policy["components"]["peer_packet"]["max_age_s"] == 1800
@@ -77,7 +77,7 @@ def test_remote_read_failure_is_recorded_and_keeps_the_documented_default():
     row = policy["delivery"]["canonical_gate"]
     assert row["schedule_derivation"] == "default-fallback"
     assert "HTTPError: 503" in row["schedule_fallback_reason"]
-    assert row["delivery_floor_24h"] == 1
+    assert row["delivery_floor_24h"] == 2
 
 
 def test_weekly_cron_marks_delivery_unknown_not_ungated(tmp_path):

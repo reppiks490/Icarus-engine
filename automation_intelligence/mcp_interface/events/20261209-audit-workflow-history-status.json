@@ -1,0 +1,30 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-audit-workflow-history-status",
+  "at_utc": "2026-12-09T14:35:30Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Apply completion and success checks to the full bounded Actions history after GitHub omitted a successful watchdog run from its status-filtered listing.",
+  "surface": [
+    "Restored-five durability watchdog",
+    "CL federation monitor"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    "cl_lab/workflow_delivery.py",
+    "tests/test_federation_workflow_delivery.py",
+    "automation_intelligence/mcp_interface/events/20261209-audit-workflow-history-status.json"
+  ],
+  "evidence": [
+    {
+      "assessment_run": 48324213995,
+      "observed_through": "2026-12-09T14:28:33Z",
+      "omitted_watchdog_run": 48323342738,
+      "status_filtered_successes": 64,
+      "verified_full_history_successes": 65,
+      "watchdog_result": "success"
+    }
+  ],
+  "execution_authorized": false
+}

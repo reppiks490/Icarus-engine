@@ -12,9 +12,10 @@ PAGE_SIZE = 100
 API_LIMIT = 1000
 
 
-def _successes(read_api, path, token, event, start, end):
+def _workflow_runs(read_api, path, token, event, start, end):
     boundaries = f"{start + timedelta(seconds=1):%Y-%m-%dT%H:%M:%SZ}..{end:%Y-%m-%dT%H:%M:%SZ}"
-    query = {"branch": "main", "event": event, "status": "success", "created": boundaries, "per_page": PAGE_SIZE}
+    # GitHub's status-filtered history can omit runs that appear in the full listing.
+    query = {"branch": "main", "event": event, "created": boundaries, "per_page": PAGE_SIZE}
     seen = set()
     expected_total = None
     for page in range(1, API_LIMIT // PAGE_SIZE + 1):
@@ -52,12 +53,14 @@ def collect_workflow_delivery(read_api, repo, workflow, fallback_title, token, *
     credited = set()
     try:
         for event, kind in events.items():
-            for run in _successes(read_api, path, token, event, start, end):
+            for run in _workflow_runs(read_api, path, token, event, start, end):
                 origin = (run.get("head_repository") or {}).get("full_name")
                 if run["head_branch"] != "main" or not isinstance(origin, str) or origin.casefold() != repo.casefold():
                     continue
-                if run["event"] != event or run["status"] != "completed" or run["conclusion"] != "success":
+                if run["event"] != event:
                     raise ValueError("workflow response did not match its delivery filters")
+                if run["status"] != "completed" or run["conclusion"] != "success":
+                    continue
                 if event == "workflow_dispatch" and (
                     run.get("display_title") != fallback_title or (run.get("actor") or {}).get("id") != BOT_ID
                 ):

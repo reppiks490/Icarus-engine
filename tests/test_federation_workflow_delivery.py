@@ -24,6 +24,7 @@ def collect(scheduled, dispatched, upstream=None):
         query = parse_qs(urlsplit(path).query)
         assert token == "test-token"
         assert query["branch"] == ["main"]
+        assert "status" not in query
         assert query["created"] == ["2026-12-08T13:00:01Z..2026-12-09T13:00:00Z"]
         page = int(query["page"][0])
         size = int(query["per_page"][0])
@@ -57,6 +58,17 @@ def test_only_the_named_workflow_completion_supplies_upstream_delivery():
     assert state["automated_upstream"] == state["succeeded"] == 1
     assert state["scheduled"] == state["automatic_fallback"] == 0
     assert state["latest_run_id"] == 901
+
+
+def test_full_history_qualifies_only_completed_successes():
+    successful = run(910, minutes=4, event="workflow_dispatch", actor=41898282)
+    failed = {**successful, "id": 911, "conclusion": "failure"}
+    pending = {**successful, "id": 912, "status": "in_progress", "conclusion": None}
+    cancelled = run(913, minutes=1, conclusion="cancelled")
+    result = collect([cancelled], [pending, failed, successful])
+    assert result["scheduled"] == 0
+    assert result["automatic_fallback"] == result["succeeded"] == 1
+    assert result["latest_run_id"] == 910
 
 
 def test_incomplete_or_duplicate_api_history_does_not_pass():

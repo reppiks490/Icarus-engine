@@ -216,8 +216,11 @@ jobs:
           wait_for_refresh() {
             local due=$((SECONDS + HEARTBEAT_SECONDS))
             local remaining
-            while [ "$SECONDS" -lt "$due" ]; do
+            while true; do
               remaining=$((due - SECONDS))
+              if [ "$remaining" -le 0 ]; then
+                break
+              fi
               if [ "$remaining" -le "$WATCHDOG_POLL_SECONDS" ]; then
                 sleep "$remaining"
                 break

@@ -1,0 +1,26 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-b14-contract-compatibility",
+  "at_utc": "2026-12-09T01:14:30.555Z",
+  "category": "INTEGRATION",
+  "status": "REVIEW",
+  "severity": "LOW",
+  "summary": "B14 local event-envelope compatibility comparison for pinned revisions and selected input blobs.",
+  "surface": [
+    "Offline research evidence tooling"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    "tools/compare_event_contracts.py",
+    "tests/test_event_contract_comparison.py",
+    "automation_intelligence/mcp_interface/events/20261209-b14-contract-compatibility.json"
+  ],
+  "evidence": [
+    {
+      "test_command": "python -m unittest discover -s tests -p test_event_contract_comparison.py",
+      "result": "6 passed; real local Git objects, no network input",
+      "scope": "Envelope findings, consumer eligibility, malformed contracts, exact legacy exceptions, bounded selection and CLI reconciliation."
+    }
+  ],
+  "execution_authorized": false
+}

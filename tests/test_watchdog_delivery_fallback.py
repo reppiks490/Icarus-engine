@@ -11,16 +11,22 @@ REPO = "reppiks490/Icarus-engine"
 
 def row(*, status="completed", conclusion="success", minutes=0, repo=REPO):
     return {"head_branch": "main", "head_repository": {"full_name": repo}, "status": status,
-            "conclusion": conclusion, "updated_at": (NOW - timedelta(minutes=minutes)).isoformat()}
+            "conclusion": conclusion, "updated_at": (NOW - timedelta(minutes=minutes)).isoformat(),
+            "created_at": (NOW - timedelta(minutes=minutes + 3)).isoformat()}
 
 
 def test_requests_fallback_after_a_gap():
-    assert requires_dispatch([row(conclusion="failure"), row(minutes=6), row(repo="fork/Icarus-engine")], REPO, NOW)
+    assert requires_dispatch([row(conclusion="failure", minutes=6), row(minutes=6), row(repo="fork/Icarus-engine")], REPO, NOW)
 
 
 def test_running_and_recent_success_prevent_duplicate_dispatch():
     assert not requires_dispatch([row(status="queued", conclusion=None)], REPO, NOW)
-    assert not requires_dispatch([row(minutes=5)], REPO, NOW)
+    assert not requires_dispatch([row(minutes=1)], REPO, NOW)
+    assert not requires_dispatch([row(minutes=2, conclusion="failure")], REPO, NOW)
+
+
+def test_normal_runner_time_does_not_extend_the_intended_start_cadence():
+    assert requires_dispatch([row(minutes=3)], REPO, NOW)
 
 
 def test_invalid_success_timestamp_is_reported():

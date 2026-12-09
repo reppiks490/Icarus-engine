@@ -38,7 +38,9 @@ short crons fire only a handful of times per day and scheduled-only
 
 The peer publisher checks watchdog delivery every minute while it waits for
 its next 20-minute packet refresh. The existing fallback guard defers to an
-active watchdog or a success from the last five minutes. Every third packet
+active watchdog, a run started within five minutes, or a completion within one
+minute. This keeps ordinary runner time inside the existing five-minute cadence
+and gives failed runs the same retry spacing. Every third packet
 refresh also requests a health assessment. The canonical Icarus gate has its
 own GitHub Actions clock, which checks the usual bilateral gate hourly and
 requests it when automatic delivery has been idle for four hours.

@@ -1,0 +1,28 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261209-preserve-eligible-native-liveness",
+  "at_utc": "2026-12-09T14:48:16Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Apply native-liveness concurrency to the eligible persistence job so skipped upstream events cannot cancel the active writer.",
+  "surface": [
+    "Restored-five native liveness",
+    "Engine federation peer input"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    ".github/workflows/restored-five-native-liveness.yml",
+    "tools/test_restored_five_native_liveness.py",
+    "automation_intelligence/mcp_interface/events/20261209-preserve-eligible-native-liveness.json"
+  ],
+  "evidence": [
+    {
+      "cancelled_native_writer_run": 48327067290,
+      "ineligible_upstream_run": 48327619732,
+      "writer_job_result": "cancelled",
+      "upstream_job_result": "skipped"
+    }
+  ],
+  "execution_authorized": false
+}

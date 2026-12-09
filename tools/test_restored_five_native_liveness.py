@@ -206,6 +206,12 @@ class NativeLivenessTests(unittest.TestCase):
         self.assertIn("git rebase origin/main", workflow)
         self.assertIn("Failed to persist native-liveness receipts after 5 optimistic push attempts.", workflow)
 
+    def test_only_eligible_writer_jobs_share_concurrency(self):
+        workflow = Path(".github/workflows/restored-five-native-liveness.yml").read_text(encoding="utf-8")
+        header, writer = workflow.split("\njobs:\n  persist:\n", 1)
+        self.assertNotIn("\nconcurrency:", header)
+        self.assertIn("\n    concurrency:\n      group: restored-five-native-liveness\n", writer)
+
     def test_external_worker_404_equivalent_is_check_unavailable(self):
         lane = Lane(
             name="advanced_csv",

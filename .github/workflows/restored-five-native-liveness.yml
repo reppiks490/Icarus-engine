@@ -18,13 +18,13 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: restored-five-native-liveness
-  cancel-in-progress: true
-
 jobs:
   persist:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule')
+    # Ineligible workflow_run events skip this job before taking the writer slot.
+    concurrency:
+      group: restored-five-native-liveness
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - name: Check out main

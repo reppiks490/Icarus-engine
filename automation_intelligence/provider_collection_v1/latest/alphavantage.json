@@ -12,7 +12,7 @@
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-09T06:07:34.661442+00:00",
+  "completed_at_utc": "2026-12-09T21:38:28.618709+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
@@ -23,21 +23,61 @@
       ],
       "blocked": [],
       "collected_pages": 5,
-      "collected_rows": 65,
+      "collected_rows": 43575,
       "credential_present": true,
       "endpoint_count": 28,
       "requests": 5,
-      "research_features": [],
+      "research_features": [
+        {
+          "features": {
+            "value": {
+              "maximum": 15.84,
+              "mean": 5.80244126533885,
+              "minimum": 0.52,
+              "samples": 16217,
+              "standard_deviation": 2.9239527802745875
+            }
+          },
+          "operation": "alphavantage:get:TREASURY_YIELD"
+        },
+        {
+          "features": {
+            "value": {
+              "maximum": 22.36,
+              "mean": 4.592208783732922,
+              "minimum": 0.04,
+              "samples": 26458,
+              "standard_deviation": 3.5378477377806448
+            }
+          },
+          "operation": "alphavantage:get:FEDERAL_FUNDS_RATE"
+        },
+        {
+          "features": {
+            "value": {
+              "maximum": 13.5492019749684,
+              "mean": 3.757704479117809,
+              "minimum": -0.355546266299747,
+              "samples": 65,
+              "standard_deviation": 2.721827819168775
+            }
+          },
+          "operation": "alphavantage:get:INFLATION"
+        }
+      ],
       "status": "COLLECTED_PARTIAL",
       "substantive_work_performed": true,
       "verified_operations": [
-        "alphavantage:get:CONGRESS_TRADES"
+        "alphavantage:get:DIVIDENDS",
+        "alphavantage:get:FEDERAL_FUNDS_RATE",
+        "alphavantage:get:INFLATION",
+        "alphavantage:get:TREASURY_YIELD"
       ]
     }
   },
   "raw_payloads_public": false,
   "requests": 5,
-  "run_id": "supplemental-48240754365-alphavantage",
+  "run_id": "supplemental-48410985521-alphavantage",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-09T06:06:42.078009+00:00"
+  "started_at_utc": "2026-12-09T21:37:34.508399+00:00"
 }

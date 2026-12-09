@@ -2625,6 +2625,7 @@
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
+        ".github/workflows/ui-visual-contract.yml",
         "icarus_engine/server.py",
         "icarus_engine/subsystem-connections-ui.js",
         "icarus_engine/icarus-ii.html",
@@ -2633,6 +2634,10 @@
         "docs/icarus/ICARUS_II_BUILD_PROGRAM.md"
       ],
       "declared_targets": [
+        {
+          "path": ".github/workflows/ui-visual-contract.yml",
+          "repo": "reppiks490/Icarus"
+        },
         {
           "path": "icarus_engine/server.py",
           "repo": "reppiks490/Icarus"
@@ -2663,14 +2668,15 @@
       ],
       "goal": "Publish 20 build blueprints and 50 integration contracts, then deliver the dependency catalog to the shared Icarus dashboard.",
       "home_repo": "reppiks490/icarus-owner-actions",
-      "last_event_at_utc": "2026-12-09T12:41:10.735Z",
-      "latest_summary": "Serve the landed packaged workbench from the actual engine and link it from the existing Main/CC Subsystems view. Add safe owner-only projection of an explicitly configured archived report, preserving the static page if evidence is unavailable.",
-      "latest_type": "PLAN",
+      "last_event_at_utc": "2026-12-09T12:50:42.059Z",
+      "latest_summary": "Published and checked the native engine route and archive projection, then wired its focused browser test into the existing required Chromium job.",
+      "latest_type": "WAITING",
       "model_family": "openai",
-      "phase": "native-composition-workbench",
+      "phase": "native-workbench-visual-gate",
       "pr": null,
       "reclaimable": false,
       "reserved_paths": [
+        ".github/workflows/ui-visual-contract.yml",
         "icarus_engine/server.py",
         "icarus_engine/subsystem-connections-ui.js",
         "icarus_engine/icarus-ii.html",
@@ -2679,6 +2685,10 @@
         "docs/icarus/ICARUS_II_BUILD_PROGRAM.md"
       ],
       "reserved_targets": [
+        {
+          "path": ".github/workflows/ui-visual-contract.yml",
+          "repo": "reppiks490/Icarus"
+        },
         {
           "path": "icarus_engine/server.py",
           "repo": "reppiks490/Icarus"
@@ -2844,55 +2854,6 @@
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "tools/replay_heartbeat_delivery.py",
-        "tests/test_heartbeat_delivery_replay.py"
-      ],
-      "declared_targets": [
-        {
-          "path": "tools/replay_heartbeat_delivery.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests/test_heartbeat_delivery_replay.py",
-          "repo": "reppiks490/Icarus-engine"
-        }
-      ],
-      "dependencies": [
-        "pr:reppiks490/Icarus-engine#321"
-      ],
-      "goal": "Implement I37 B15 offline heartbeat history replay with a digest-pinned transcript and production collector.",
-      "home_repo": "reppiks490/icarus-owner-actions",
-      "last_event_at_utc": "2026-12-09T12:42:05.893Z",
-      "latest_summary": "Merged Engine #321. Current-main CI is running. Replayed two real rolling-window samples on the merged implementation, archived both pinned inputs and identity reconciliation.",
-      "latest_type": "WAITING",
-      "model_family": "openai",
-      "phase": "merge-replay",
-      "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "tools/replay_heartbeat_delivery.py",
-        "tests/test_heartbeat_delivery_replay.py"
-      ],
-      "reserved_targets": [
-        {
-          "path": "tools/replay_heartbeat_delivery.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests/test_heartbeat_delivery_replay.py",
-          "repo": "reppiks490/Icarus-engine"
-        }
-      ],
-      "session_id": "codex-20261209-b15-heartbeat-replay",
-      "stale": false,
-      "status": "active"
-    },
-    {
-      "actor": "OpenAI Codex",
-      "branch": "main",
-      "cooperates_with": [],
-      "coordination_mode": "independent",
-      "declared_paths": [
         ".github/workflows/live-engine-federation-gate.yml",
         ".github/workflows/federation-gate-clock.yml",
         "tools/federation_gate_clock.py",
@@ -2908,7 +2869,9 @@
         "tests/test_federation_heartbeat_delivery.py",
         "tests_cl/test_watch.py",
         "tests_cl/test_watch_policy.py",
-        "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md"
+        "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md",
+        "automation_intelligence/mcp_interface/events/20261209-federation-automatic-delivery-repair.json",
+        "automation_intelligence/mcp_interface/events/20261209-qualify-upstream-watchdog-delivery.json"
       ],
       "declared_targets": [
         {
@@ -2974,13 +2937,21 @@
         {
           "path": "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md",
           "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261209-federation-automatic-delivery-repair.json",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261209-qualify-upstream-watchdog-delivery.json",
+          "repo": "reppiks490/Icarus-engine"
         }
       ],
       "dependencies": [],
       "goal": "Restore operational federation delivery and obtain a hosted GREEN verdict while preserving native cron evidence and delivery floors.",
       "home_repo": "reppiks490/icarus-owner-actions",
-      "last_event_at_utc": "2026-12-09T12:41:56.422615Z",
-      "latest_summary": "Include the existing peer history integration test in the repair. Hosted logs showed its GitHub fixture returned count-only responses to the new workflow-history query. Supply paginated qualified histories so the original peer coverage assertions still run.",
+      "last_event_at_utc": "2026-12-09T13:06:49.153166Z",
+      "latest_summary": "The hosted assessment proved the new schema and revealed a delivery classification gap. The watchdog dispatcher correctly deferred to successful upstream-triggered reconciliation. Count that exact committed automatic route as a distinct operational category while keeping native cron and direct manual execution separate.",
       "latest_type": "UPDATE",
       "model_family": "openai",
       "phase": "restore-federation-delivery",
@@ -3002,7 +2973,9 @@
         "tests/test_federation_heartbeat_delivery.py",
         "tests_cl/test_watch.py",
         "tests_cl/test_watch_policy.py",
-        "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md"
+        "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md",
+        "automation_intelligence/mcp_interface/events/20261209-federation-automatic-delivery-repair.json",
+        "automation_intelligence/mcp_interface/events/20261209-qualify-upstream-watchdog-delivery.json"
       ],
       "reserved_targets": [
         {
@@ -3067,6 +3040,14 @@
         },
         {
           "path": "docs/agent-handoffs/PEER_HEARTBEAT_RUNBOOK.md",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261209-federation-automatic-delivery-repair.json",
+          "repo": "reppiks490/Icarus-engine"
+        },
+        {
+          "path": "automation_intelligence/mcp_interface/events/20261209-qualify-upstream-watchdog-delivery.json",
           "repo": "reppiks490/Icarus-engine"
         }
       ],
@@ -3155,9 +3136,9 @@
       ],
       "goal": "Implement B11 I27 optional bounded projection from a local verified B10 operator report into the existing authenticated mobile snapshot cache.",
       "home_repo": "reppiks490/icarus-owner-actions",
-      "last_event_at_utc": "2026-12-09T12:41:29.835Z",
-      "latest_summary": "Draft #601 now includes the saved UI test via a normal reviewed retry. All five local tests passed and readback matched. Await exact-head hosted CI.",
-      "latest_type": "WAITING",
+      "last_event_at_utc": "2026-12-09T13:28:29.993Z",
+      "latest_summary": "The six-file B11/I27-I28 draft is ready for independent review. All 30 hosted check records passed on head 2ac28dc, including Linux, Windows, mobile and verification receipt. Five local checks passed. Physical-device and graphical-browser validation remain open.",
+      "latest_type": "HANDOFF",
       "model_family": "openai",
       "phase": "verify-mobile-operator-ui",
       "pr": null,
@@ -3829,12 +3810,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 64,
+    "active": 63,
     "collisions": 0,
     "stale": 58,
-    "terminal": 50
+    "terminal": 51
   },
-  "generated_at_utc": "2026-12-09T12:43:15.561426Z",
+  "generated_at_utc": "2026-12-09T13:30:03.406229Z",
   "owner_status": {
     "claude": {
       "active": false,
@@ -5038,6 +5019,31 @@
       "reserved_paths": [],
       "reserved_targets": [],
       "session_id": "codex-20261209-active-build-completion",
+      "stale": false,
+      "status": "complete"
+    },
+    {
+      "actor": "OpenAI Codex",
+      "branch": "main",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [],
+      "declared_targets": [],
+      "dependencies": [
+        "pr:reppiks490/Icarus-engine#321"
+      ],
+      "goal": "Implement I37 B15 offline heartbeat history replay with a digest-pinned transcript and production collector.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-09T12:43:45.572Z",
+      "latest_summary": "Merged and verified the B15 replay change. Published two reproducible rolling-window studies and the exact post-merge CI status; full federation health remains separately tracked in #300.",
+      "latest_type": "COMPLETE",
+      "model_family": "openai",
+      "phase": "merge-replay",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261209-b15-heartbeat-replay",
       "stale": false,
       "status": "complete"
     },

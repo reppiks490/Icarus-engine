@@ -124,7 +124,7 @@ def providers(root: Path, now: datetime, policy: dict | None = None) -> list[dic
             verdict, why = "OK", f"{rows} rows"
         out.append(dict(source=f"provider:{name}", verdict=verdict, why=why, rows=rows,
                         age_h=round(dedicated_age, 1) if dedicated_support else _age_h(d.get("completed_at_utc"), now),
-                        path=str(AI / "cl_lab" / "external_data_fabric.json") if dedicated_support else str(path.relative_to(root))))
+                        path=(AI / "cl_lab" / "external_data_fabric.json").as_posix() if dedicated_support else path.relative_to(root).as_posix()))
     return out
 
 
@@ -140,6 +140,38 @@ def cl_feeds(root: Path, now: datetime) -> list[dict]:
     out = []
     for name, f in sorted(feeds.items()):
         integ = f.get("integrity") or {}
+        # A paid-feed allowlist exclusion is not a failed collection attempt.
+        # Preserve the cache's independently evaluated age and never call it live.
+        if (f.get("kind") == "databento" and f.get("selected") is False
+                and f.get("status") in ("cached", "configured_dormant")
+                and f.get("error") == "root not in CL_DATABENTO_ROOTS"):
+            rows = integ.get("rows", 0)
+            stamp = integ.get("last")
+            age = None
+            if isinstance(stamp, str):
+                try:
+                    parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                    if parsed.tzinfo is not None and parsed <= now:
+                        age = (now - parsed).total_seconds() / 3600
+                except (ValueError, OverflowError):
+                    pass
+            stale_h = WORKFLOWS["cl-lab.yml"]
+            prefix = "not selected by CL_DATABENTO_ROOTS; no refresh attempted"
+            if type(rows) is not int or rows < 0:
+                verdict, why = "UNKNOWN", f"{prefix}; invalid cache row count"
+                rows = 0
+            elif f["status"] == "configured_dormant" and rows == 0:
+                verdict, why = "BLOCKED", f"{prefix}; no cached rows"
+            elif f["status"] != "cached" or rows == 0 or age is None:
+                verdict, why = "UNKNOWN", f"{prefix}; cache evidence unverifiable"
+            elif age > stale_h:
+                verdict, why = "STALE", f"{prefix}; cache {age:.1f} h old (cadence {stale_h} h)"
+            else:
+                verdict, why = "DEGRADED", f"{prefix}; cache {age:.1f} h old, not live"
+            out.append(dict(source=f"feed:{name}", verdict=verdict, why=why,
+                            rows=rows, age_h=round(age, 1) if age is not None else None,
+                            collection_state="DORMANT_ALLOWLIST"))
+            continue
         ok = f.get("status") == "ok"
         out.append(dict(source=f"feed:{name}", verdict="OK" if ok else "FAILING",
                         why=f"{integ.get('rows', 0)} rows to {str(integ.get('last'))[:16]}" if ok
@@ -289,7 +321,7 @@ def markdown(report: dict) -> str:
 
 
 def _fingerprint(report: dict) -> list:
-    return [(s["source"], s["verdict"]) for s in report.get("sources", [])] + [
+    return [(s["source"], s["verdict"], s.get("collection_state")) for s in report.get("sources", [])] + [
         {s["source"]: s.get("rows", 0) for s in report.get("sources", [])
          if s.get("source", "").startswith("provider:")},
         report.get("depth", {}).get("vault_files"), report.get("research", {}).get("champions"),

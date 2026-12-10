@@ -127,9 +127,14 @@ GitHub restored anything. Exact bytes still have to match the pinned contract.
 Existing report files are not overwritten. New reports cannot be placed inside
 the implementation checkout, snapshot tree, or cache tree, including through a
 symlink alias. Snapshot preparation also refuses the implementation/cache trees.
+Both writers traverse from the filesystem root using retained directory handles
+and no-follow opens. Missing parents are created relative to those handles; files
+are created exclusively relative to the retained final directory. Directory
+identities are checked before and after writes, so pathname replacement is a
+refusal rather than a redirected write. There is no pathname-based write fallback.
 Input reads use retained directory descriptors, reject symlinks and nonregular
-files, and bound compressed and expanded sizes. Unsupported race-safe local file
-access is refused. Numeric values are checked in memory but never printed or
+files, and bound compressed and expanded sizes. Unsupported race-safe local read
+or write primitives are refused. Numeric values are checked in memory but never printed or
 included in the diagnostic.
 
 | Exit / status | Meaning |

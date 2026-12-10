@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+from contextlib import contextmanager
 import datetime as dt
 from fractions import Fraction
 import gzip
@@ -225,6 +226,77 @@ def _read_bounded(root, parts, limit):
             os.close(fd)
 
 
+@contextmanager
+def _write_directory(directory, *, new_leaf=False):
+    """Create and write only relative to retained, non-symlink directory handles."""
+    _require(os.open in os.supports_dir_fd and os.mkdir in os.supports_dir_fd and
+             os.stat in os.supports_dir_fd and os.stat in os.supports_follow_symlinks and
+             hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_DIRECTORY"),
+             "RACE_SAFE_LOCAL_WRITE_UNAVAILABLE")
+    directory = Path(directory)
+    parts = directory.parts[1:]
+    _require(directory.is_absolute() and 0 < len(parts) <= 64 and
+             all(p not in ("", ".", "..") for p in parts), "INVALID_OUTPUT_DIRECTORY")
+    descriptors = []
+    links = []
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+
+    def verify_chain():
+        try:
+            for parent, name, child in links:
+                current = os.stat(name, dir_fd=parent, follow_symlinks=False)
+                opened = os.fstat(child)
+                _require(stat.S_ISDIR(current.st_mode) and
+                         (current.st_dev, current.st_ino) == (opened.st_dev, opened.st_ino),
+                         "OUTPUT_DIRECTORY_CHANGED")
+        except OSError as exc:
+            raise AuditError("OUTPUT_DIRECTORY_CHANGED") from exc
+
+    def write_new(name, raw):
+        _require(isinstance(name, str) and name not in ("", ".", "..") and
+                 "/" not in name and "\\" not in name, "INVALID_OUTPUT_FILENAME")
+        _require(isinstance(raw, bytes) and len(raw) <= MAX_MANIFEST_BYTES, "OUTPUT_TOO_LARGE")
+        verify_chain()
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=descriptors[-1])
+        try:
+            _require(stat.S_ISREG(os.fstat(fd).st_mode), "OUTPUT_NOT_REGULAR")
+            verify_chain()
+            offset = 0
+            while offset < len(raw):
+                written = os.write(fd, raw[offset:])
+                _require(written > 0, "OUTPUT_WRITE_FAILED")
+                offset += written
+            os.fsync(fd)
+            verify_chain()
+        finally:
+            os.close(fd)
+
+    try:
+        descriptors.append(os.open(directory.anchor, flags))
+        for index, part in enumerate(parts):
+            parent = descriptors[-1]
+            if new_leaf and index == len(parts) - 1:
+                os.mkdir(part, 0o700, dir_fd=parent)
+                child = os.open(part, flags, dir_fd=parent)
+            else:
+                try:
+                    child = os.open(part, flags, dir_fd=parent)
+                except FileNotFoundError:
+                    os.mkdir(part, 0o700, dir_fd=parent)
+                    child = os.open(part, flags, dir_fd=parent)
+            descriptors.append(child)
+            links.append((parent, part, child))
+            verify_chain()
+        yield write_new
+        verify_chain()
+    except OSError as exc:
+        raise AuditError("OUTPUT_DIRECTORY_UNAVAILABLE_OR_UNSAFE") from exc
+    finally:
+        for fd in reversed(descriptors):
+            os.close(fd)
+
+
 def _snapshot(root, record):
     raw = _read_bounded(root, [record["commit"] + ".json"], MAX_MANIFEST_BYTES)
     _require(_blob_sha1(raw) == record["git_blob_sha1"], "MANIFEST_BLOB_MISMATCH")
@@ -374,24 +446,24 @@ def prepare_snapshots(plan, destination, *, cache_root=Path(".external_data_cach
     _validate_plan(plan)
     destination = Path(destination)
     _require(not destination.exists() and not destination.is_symlink(), "SNAPSHOT_DESTINATION_EXISTS")
-    _require(all(not destination.resolve().is_relative_to(root) for root in
+    target = destination.resolve()
+    _require(all(not target.is_relative_to(root) for root in
                  (cache_root.resolve(), Path(__file__).resolve().parents[1])), "SNAPSHOT_TARGET_OVERLAPS_INPUT")
-    destination.mkdir(parents=True)
-    for record in [*plan["feature_snapshots"], plan["outcome_snapshot"]]:
-        url = f"https://raw.githubusercontent.com/{REPOSITORY}/{record['commit']}/{MANIFEST_PATH}"
-        try:
-            request = urllib.request.Request(url, headers={"User-Agent": "icarus-aura-source-admission/1"})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                _require(response.geturl() == url, "UNEXPECTED_SOURCE_REDIRECT")
-                raw = response.read(MAX_MANIFEST_BYTES + 1)
-        except AuditError:
-            raise
-        except (OSError, ValueError, http.client.HTTPException) as exc:
-            raise AuditError("PINNED_PUBLIC_SOURCE_UNAVAILABLE") from exc
-        _require(len(raw) <= MAX_MANIFEST_BYTES, "INPUT_TOO_LARGE")
-        _require(_blob_sha1(raw) == record["git_blob_sha1"], "MANIFEST_BLOB_MISMATCH")
-        with (destination / (record["commit"] + ".json")).open("xb") as handle:
-            handle.write(raw)
+    with _write_directory(target, new_leaf=True) as write_new:
+        for record in [*plan["feature_snapshots"], plan["outcome_snapshot"]]:
+            url = f"https://raw.githubusercontent.com/{REPOSITORY}/{record['commit']}/{MANIFEST_PATH}"
+            try:
+                request = urllib.request.Request(url, headers={"User-Agent": "icarus-aura-source-admission/1"})
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    _require(response.geturl() == url, "UNEXPECTED_SOURCE_REDIRECT")
+                    raw = response.read(MAX_MANIFEST_BYTES + 1)
+            except AuditError:
+                raise
+            except (OSError, ValueError, http.client.HTTPException) as exc:
+                raise AuditError("PINNED_PUBLIC_SOURCE_UNAVAILABLE") from exc
+            _require(len(raw) <= MAX_MANIFEST_BYTES, "INPUT_TOO_LARGE")
+            _require(_blob_sha1(raw) == record["git_blob_sha1"], "MANIFEST_BLOB_MISMATCH")
+            write_new(record["commit"] + ".json", raw)
 
 
 def _identity():
@@ -461,9 +533,8 @@ def main(argv=None):
     if output_path:
         try:
             _report_destination(args.output, args.plan, args.snapshots, args.cache)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            with output_path.open("x", encoding="utf-8") as handle:
-                handle.write(output)
+            with _write_directory(output_path.parent) as write_new:
+                write_new(output_path.name, output.encode("utf-8"))
         except (OSError, AuditError):
             print(json.dumps({"schema_version": SCHEMA, "status": "AUDIT_REFUSED",
                               "error_code": "REPORT_OUTPUT_UNAVAILABLE", **AUTHORITY}))

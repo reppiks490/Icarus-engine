@@ -314,6 +314,102 @@ def test_cli_report_cannot_write_into_any_input_tree(case, tmp_path, destination
     assert after == before
 
 
+def _swap_created_directory_into_cache(monkeypatch, directory, cache):
+    """A real pathname replacement immediately after the mkdir system call."""
+    original_mkdir = admission.os.mkdir
+    triggered = []
+    def raced_mkdir(path, mode=0o777, *, dir_fd=None):
+        result = original_mkdir(path, mode, dir_fd=dir_fd)
+        if Path(path).name == directory.name and not triggered:
+            directory.rename(directory.with_name(directory.name + "-original"))
+            directory.symlink_to(cache, target_is_directory=True)
+            triggered.append(True)
+        return result
+    monkeypatch.setattr(admission.os, "mkdir", raced_mkdir)
+    monkeypatch.setattr(admission.os, "supports_dir_fd", admission.os.supports_dir_fd | {raced_mkdir})
+    return triggered
+
+
+def test_report_write_race_cannot_redirect_a_new_parent_into_cache(case, tmp_path, monkeypatch, capsys):
+    plan_path = tmp_path / "case.json"
+    plan_path.write_bytes(_bytes(case[0]))
+    output = tmp_path / "reports" / "nested" / "summary.json"
+    before = {str(p): p.read_bytes() for p in case[2].rglob("*") if p.is_file()}
+    triggered = _swap_created_directory_into_cache(monkeypatch, output.parent, case[2])
+    code = admission.main(["audit", "--plan", str(plan_path), "--snapshots", str(case[1]),
+                           "--cache", str(case[2]), "--cache-hit", "true", "--matched-key", case[0]["cache_key"],
+                           "--output", str(output)])
+    assert triggered == [True]
+    assert code == 2
+    result = json.loads(capsys.readouterr().out)
+    assert result["error_code"] == "REPORT_OUTPUT_UNAVAILABLE"
+    after = {str(p): p.read_bytes() for p in case[2].rglob("*") if p.is_file()}
+    assert after == before
+
+
+def test_snapshot_write_race_cannot_redirect_a_new_directory_into_cache(case, tmp_path, monkeypatch):
+    def open_source(request, timeout):
+        commit = request.full_url.split("/")[5]
+        response = io.BytesIO((case[1] / (commit + ".json")).read_bytes())
+        response.geturl = lambda: request.full_url
+        return response
+    monkeypatch.setattr(admission.urllib.request, "urlopen", open_source)
+    destination = tmp_path / "prepared" / "public-manifests"
+    before = {str(p): p.read_bytes() for p in case[2].rglob("*") if p.is_file()}
+    triggered = _swap_created_directory_into_cache(monkeypatch, destination, case[2])
+    with pytest.raises(admission.AuditError):
+        admission.prepare_snapshots(case[0], destination, cache_root=case[2])
+    assert triggered == [True]
+    after = {str(p): p.read_bytes() for p in case[2].rglob("*") if p.is_file()}
+    assert after == before
+
+
+@pytest.mark.parametrize("command", ["audit", "prepare-snapshots"])
+def test_open_directory_handle_survives_replacement_before_file_create(case, tmp_path, monkeypatch, capsys, command):
+    destination = tmp_path / "retained-output"
+    if command == "audit":
+        destination.mkdir()
+    plan_path = tmp_path / "case.json"
+    plan_path.write_bytes(_bytes(case[0]))
+    original_open = admission.os.open
+    triggered = []
+    def raced_open(path, flags, mode=0o777, *, dir_fd=None):
+        if flags & admission.os.O_CREAT and not triggered:
+            assert dir_fd is not None
+            destination.rename(destination.with_name("original-retained-output"))
+            destination.symlink_to(case[2], target_is_directory=True)
+            triggered.append(True)
+        return original_open(path, flags, mode, dir_fd=dir_fd)
+    def open_source(request, timeout):
+        commit = request.full_url.split("/")[5]
+        response = io.BytesIO((case[1] / (commit + ".json")).read_bytes())
+        response.geturl = lambda: request.full_url
+        return response
+    monkeypatch.setattr(admission.os, "open", raced_open)
+    monkeypatch.setattr(admission.os, "supports_dir_fd", admission.os.supports_dir_fd | {raced_open})
+    monkeypatch.setattr(admission.urllib.request, "urlopen", open_source)
+    before = {str(p): p.read_bytes() for p in case[2].rglob("*") if p.is_file()}
+    if command == "audit":
+        code = admission.main(["audit", "--plan", str(plan_path), "--snapshots", str(case[1]),
+                               "--cache", str(case[2]), "--output", str(destination / "summary.json")])
+        assert code == 2
+        assert json.loads(capsys.readouterr().out)["error_code"] == "REPORT_OUTPUT_UNAVAILABLE"
+    else:
+        with pytest.raises(admission.AuditError, match="OUTPUT_DIRECTORY_CHANGED"):
+            admission.prepare_snapshots(case[0], destination, cache_root=case[2])
+    assert triggered == [True]
+    after = {str(p): p.read_bytes() for p in case[2].rglob("*") if p.is_file()}
+    assert after == before
+
+
+def test_unsupported_write_platform_refuses_before_directory_creation(case, tmp_path, monkeypatch):
+    monkeypatch.setattr(admission.os, "supports_dir_fd", set())
+    destination = tmp_path / "new-parent" / "new-output"
+    with pytest.raises(admission.AuditError, match="RACE_SAFE_LOCAL_WRITE_UNAVAILABLE"):
+        admission.prepare_snapshots(case[0], destination, cache_root=case[2])
+    assert not destination.parent.exists()
+
+
 def test_workflow_has_only_pinned_restore_and_sanitized_outputs():
     workflow = (ROOT / ".github/workflows/aura-cache-admission.yml").read_text(encoding="utf-8")
     assert "permissions:\n  contents: read" in workflow

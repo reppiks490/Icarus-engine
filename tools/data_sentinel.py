@@ -122,13 +122,44 @@ def providers(root: Path, now: datetime, policy: dict | None = None) -> list[dic
             verdict, why = "DEGRADED", f"{rows} rows; {denied} endpoints denied by plan"
         else:
             verdict, why = "OK", f"{rows} rows"
+        evidence_path = AI / "cl_lab" / "external_data_fabric.json" if dedicated_support else path.relative_to(root)
         out.append(dict(source=f"provider:{name}", verdict=verdict, why=why, rows=rows,
                         age_h=round(dedicated_age, 1) if dedicated_support else _age_h(d.get("completed_at_utc"), now),
-                        path=str(AI / "cl_lab" / "external_data_fabric.json") if dedicated_support else str(path.relative_to(root))))
+                        path=evidence_path.as_posix()))
     return out
 
 
-def cl_feeds(root: Path, now: datetime) -> list[dict]:
+def _allowlist_cache_health(feed: dict, now: datetime, max_age_h: int | None) -> dict:
+    prefix = "not selected by CL_DATABENTO_ROOTS; no refresh attempted"
+    integrity = feed.get("integrity")
+    rows = integrity.get("rows") if isinstance(integrity, dict) else None
+    age = None
+    if type(rows) is not int or rows < 0:
+        verdict, detail = "UNKNOWN", "invalid cache row count"
+        rows = 0
+    elif feed["status"] == "configured_dormant" and rows == 0:
+        verdict, detail = "BLOCKED", "no cached rows"
+    elif feed["status"] != "cached" or rows == 0:
+        verdict, detail = "UNKNOWN", "inconsistent cache receipt"
+    else:
+        try:
+            age = _receipt_age_h(integrity.get("last"), now)
+        except OverflowError:
+            age = None
+        if age is None or age < 0:
+            verdict, detail = "UNKNOWN", "cache timestamp missing, invalid or in the future"
+            age = None
+        elif type(max_age_h) is not int or max_age_h <= 0:
+            verdict, detail = "UNKNOWN", "cache freshness bound unavailable"
+        elif age > max_age_h:
+            verdict, detail = "STALE", f"cache {age:.1f} h old, exceeds {max_age_h} h freshness bound"
+        else:
+            verdict, detail = "DEGRADED", f"cached rows are {age:.1f} h old"
+    return dict(verdict=verdict, why=f"{prefix}; {detail}", rows=rows,
+                age_h=round(age, 1) if age is not None else None, collection_state="DORMANT_ALLOWLIST")
+
+
+def cl_feeds(root: Path, now: datetime, policy: dict | None = None) -> list[dict]:
     d = _load(root / AI / "cl_lab" / "feeds_manifest.json")
     if d is None:
         return [dict(source="feed:manifest", verdict="UNKNOWN",
@@ -137,8 +168,16 @@ def cl_feeds(root: Path, now: datetime) -> list[dict]:
     if not feeds:
         return [dict(source="feed:manifest", verdict="UNKNOWN",
                      why="feeds manifest declares no feeds", rows=0, age_h=None)]
+    if policy is None:
+        policy = load_sentinel_policy()
+    max_age_h = policy.get("cl-lab", {}).get("max_age_h")
     out = []
     for name, f in sorted(feeds.items()):
+        if (f.get("kind") == "databento" and f.get("selected") is False
+                and f.get("status") in ("cached", "configured_dormant")
+                and f.get("error") == "root not in CL_DATABENTO_ROOTS"):
+            out.append(dict(source=f"feed:{name}", **_allowlist_cache_health(f, now, max_age_h)))
+            continue
         integ = f.get("integrity") or {}
         ok = f.get("status") == "ok"
         out.append(dict(source=f"feed:{name}", verdict="OK" if ok else "FAILING",
@@ -251,7 +290,7 @@ ORDER = {"FAILING": 0, "BLOCKED": 1, "STALE": 2, "DEGRADED": 3, "UNKNOWN": 4, "O
 def build(root: Path, repo: str | None = None, token: str | None = None, now: datetime | None = None) -> dict:
     now = now or _now()
     policy = load_sentinel_policy()
-    sources = (providers(root, now, policy) + cl_feeds(root, now) + manifests(root, now)
+    sources = (providers(root, now, policy) + cl_feeds(root, now, policy) + manifests(root, now)
                + workflows(repo, token, now, policy))
     sources.sort(key=lambda s: (ORDER.get(s["verdict"], 9), s["source"]))
     counts: dict[str, int] = {}
@@ -289,7 +328,7 @@ def markdown(report: dict) -> str:
 
 
 def _fingerprint(report: dict) -> list:
-    return [(s["source"], s["verdict"]) for s in report.get("sources", [])] + [
+    return [(s["source"], s["verdict"], s.get("collection_state")) for s in report.get("sources", [])] + [
         {s["source"]: s.get("rows", 0) for s in report.get("sources", [])
          if s.get("source", "").startswith("provider:")},
         report.get("depth", {}).get("vault_files"), report.get("research", {}).get("champions"),

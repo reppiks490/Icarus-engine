@@ -1,0 +1,39 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261210-sentinel-dormancy-port",
+  "at_utc": "2026-12-10T08:07:33Z",
+  "category": "REPAIR",
+  "status": "VERIFIED_OFFLINE_HOSTED_PENDING",
+  "severity": "LOW",
+  "summary": "Classify policy-excluded Databento caches using Sentinel freshness policy. The offline replay reclassified 34 stale feeds and preserved the other 20 feed observations. The published health receipt has yet to reflect this candidate.",
+  "surface": [
+    "Sentinel data health",
+    "Databento cached feed classification"
+  ],
+  "source": "OpenAI Codex",
+  "paths": [
+    "tools/data_sentinel.py",
+    "tests/test_dormant_feed_health.py",
+    "automation_intelligence/mcp_interface/events/20261210-sentinel-dormancy-port.json"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "implementation_commit": "57d4a7cec68bf15ca5ce5138dc6facee0e6322ef",
+      "implementation_base": "4aded5561bec518e37dfc46bad5b220d48ce3f8c",
+      "focused_offline_tests_passed": 60,
+      "feed_manifest_blob": "a01e0c0e6021a7934a968b8436784dbde1a1a528",
+      "prior_data_health_blob": "7659c23efbcdd38e87eebcd5ec62c787b41d6d6a",
+      "offline_replay_feed_rows": 54,
+      "offline_replay_failing_to_stale": 34,
+      "offline_replay_other_rows_unchanged": 20,
+      "provider_calls": 0,
+      "published_health_refreshed_by_candidate": false
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false,
+  "live_trading_authorized": false,
+  "provider_access_authorized": false,
+  "coordination_session": "codex-20261210-sentinel-dormancy-port"
+}

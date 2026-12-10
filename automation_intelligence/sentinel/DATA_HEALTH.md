@@ -1,6 +1,6 @@
-# Data health — 2026-12-10 09:44 UTC
+# Data health — 2026-12-10 09:58 UTC
 
-**FAILING** 37 · **BLOCKED** 7 · **STALE** 2 · **DEGRADED** 4 · **OK** 36
+**FAILING** 38 · **BLOCKED** 7 · **STALE** 1 · **DEGRADED** 4 · **OK** 36
 
 ## Needs attention
 
@@ -43,6 +43,7 @@
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/48473375435 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/48473375381 |
 | workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/48511243116 |
+| workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/48519762990 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
 | provider:finnhub | BLOCKED | BLOCKED_AUTHENTICATION |
 | provider:intrinio | BLOCKED | no key reaches the runner |
@@ -50,8 +51,7 @@
 | provider:tickstream | BLOCKED | no key reaches the runner |
 | provider:twelve | BLOCKED | BLOCKED |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| workflow:provider-supplemental-collection.yml | STALE | last success 12.1 h ago (expected within 3 h) |
-| workflow:provider-supplemental-promote.yml | STALE | last success 11.9 h ago (expected within 3 h) |
+| workflow:provider-supplemental-promote.yml | STALE | last success 12.2 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 43575 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:eodhd | DEGRADED | 2579 rows; 1 endpoints denied by plan |

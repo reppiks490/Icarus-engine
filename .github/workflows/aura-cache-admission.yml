@@ -1,0 +1,76 @@
+name: aura-cache-admission
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [chatgpt/aura-cache-admission-0a4241]
+    paths:
+      - tools/aura_cache_admission.py
+      - tests/test_aura_cache_admission.py
+      - config/aura_cache_admission_v1.json
+      - docs/AURA_CACHE_ADMISSION.md
+      - .github/workflows/aura-cache-admission.yml
+  pull_request:
+    paths:
+      - tools/aura_cache_admission.py
+      - tests/test_aura_cache_admission.py
+      - config/aura_cache_admission_v1.json
+      - docs/AURA_CACHE_ADMISSION.md
+      - .github/workflows/aura-cache-admission.yml
+
+permissions:
+  contents: read
+cache-mode: read
+
+concurrency:
+  group: aura-cache-admission-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the audited source
+        id: source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the test runner
+        run: python -m pip install "pytest>=8,<10"
+      - name: Exercise offline admission and workflow boundaries
+        run: python -m pytest tests/test_aura_cache_admission.py -q -p no:cacheprovider
+      - name: Prepare five pinned public source manifests
+        run: >-
+          python -m tools.aura_cache_admission prepare-snapshots
+          --snapshots "$RUNNER_TEMP/aura-public-snapshots"
+      - name: Restore the exact existing provider cache without acquisition or writeback
+        id: retained_cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .external_data_cache
+          key: external-data-48249409601
+          fail-on-cache-miss: true
+      - name: Verify actual cache evidence and retain scientific admission blockers
+        if: always() && steps.source.outcome == 'success'
+        env:
+          AURA_EXACT_CACHE_HIT: ${{ steps.retained_cache.outputs.cache-hit }}
+          AURA_MATCHED_CACHE_KEY: ${{ steps.retained_cache.outputs.cache-matched-key }}
+        run: >-
+          python -m tools.aura_cache_admission audit
+          --snapshots "$RUNNER_TEMP/aura-public-snapshots"
+          --cache .external_data_cache
+          --cache-hit "${AURA_EXACT_CACHE_HIT:-false}"
+          --matched-key "$AURA_MATCHED_CACHE_KEY"
+          --output "$RUNNER_TEMP/aura-admission-reports/summary.json"
+      - name: Retain only the sanitized admission diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-cache-admission-${{ github.run_id }}
+          path: ${{ runner.temp }}/aura-admission-reports/summary.json
+          if-no-files-found: warn
+          retention-days: 30

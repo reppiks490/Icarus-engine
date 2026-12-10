@@ -1,0 +1,44 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "aura-cache-admission-write-path-fix-20261210-0a4241",
+  "at_utc": "2026-12-10T02:15:37.883649Z",
+  "category": "REPAIR",
+  "source": "CHATGPT",
+  "status": "VERIFIED_OFFLINE_HOSTED_PENDING",
+  "severity": "MEDIUM",
+  "summary": "Repair both AURA admission write paths after independently reproduced directory-substitution races. Retained directory descriptors, no-follow traversal, descriptor-relative parent creation and exclusive file writes prevent redirection into cache inputs. Corrected hosted cache evidence remains pending; scientific admission remains blocked.",
+  "surface": [
+    "AURA source admission",
+    "Read-only input containment"
+  ],
+  "paths": [
+    "tools/aura_cache_admission.py",
+    "tests/test_aura_cache_admission.py",
+    "docs/AURA_CACHE_ADMISSION.md"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "reviewed_published_base": "04971b697299585b9e5f8475f755f773ffe9225a",
+      "source_blobs": {
+        "tools/aura_cache_admission.py": "9d472640a9bc95daf5541e7354704c12b6d9934a",
+        "tests/test_aura_cache_admission.py": "7e870274f56a64b5d4962ae36c0e301f07272e24",
+        "docs/AURA_CACHE_ADMISSION.md": "ca21a39113fb425b49509693299f2d86b2ac0327"
+      },
+      "module_sha256": "7042f9740f188edcee3f17a365829e623b231cf52292325ca255dd6973b47d67",
+      "original_race_regressions_failed_before_fix": 2,
+      "focused_tests_passed": 43,
+      "retained_directory_replacement_cases": 2,
+      "unsupported_write_platform_refuses": true,
+      "corrected_hosted_verification": "PENDING",
+      "raw_cache_acquisition_performed_by_fix_worker": false
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false,
+  "scientific_evaluation_performed": false,
+  "dataset_enrolled": false,
+  "labels_exported": false,
+  "raw_payloads_public": false,
+  "coordination_session": "chatgpt-20261210-aura-native-research-0a4241"
+}

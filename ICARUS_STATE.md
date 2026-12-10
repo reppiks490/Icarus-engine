@@ -38,6 +38,12 @@ Arithmetic that follows from the targets (do not re-derive):
   dependent. Needs a regime gate known in advance.
 - Order flow (D1): pre-registered in `docs/DEPTH_PREREG_D1.md`, runs automatically once 20 NQ MBP-10 days
   are vaulted.
+- AURA retained-cache admission diagnostic: `tools/aura_cache_admission.py` and its standalone
+  restore-only workflow verify pinned manifest/cache bytes, schema and timestamp coverage without
+  evaluating a hypothesis or exporting labels. The proposed December equity case has no verified
+  development enrollment, interval-boundary contract or accepted historical receiver mapping.
+  Scientific admission stays blocked; see `docs/AURA_CACHE_ADMISSION.md`. Local synthetic tests do
+  not establish current real-cache retention; that requires the workflow's exact-key receipt.
 
 ## 3. Dead ideas — do not re-test without new data
 

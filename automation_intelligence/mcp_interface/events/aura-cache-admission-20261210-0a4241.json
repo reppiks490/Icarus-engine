@@ -1,0 +1,52 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "aura-cache-admission-20261210-0a4241",
+  "at_utc": "2026-12-10T02:08:22.341864Z",
+  "category": "AUDIT",
+  "source": "CHATGPT",
+  "status": "VERIFIED_OFFLINE_HOSTED_PENDING",
+  "severity": "MEDIUM",
+  "summary": "Add bounded cache-only AURA source admission diagnostics. Offline synthetic tests and five pinned public manifest reads pass. Actual provider-cache retention and row/grid verification await exact-key hosted restore. Scientific enrollment, interval semantics and historical receiver mapping remain blocked.",
+  "surface": [
+    "AURA source admission",
+    "Retained cache evidence"
+  ],
+  "paths": [
+    "tools/aura_cache_admission.py",
+    "tests/test_aura_cache_admission.py",
+    "config/aura_cache_admission_v1.json",
+    "docs/AURA_CACHE_ADMISSION.md",
+    ".github/workflows/aura-cache-admission.yml",
+    "ICARUS_STATE.md"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "source_blobs": {
+        "tools/aura_cache_admission.py": "031f06c9302d023d27a5bfcf5d9d639d9c9d099d",
+        "tests/test_aura_cache_admission.py": "9aeaa8e90c89accacce7abf4da73c06858138f00",
+        "config/aura_cache_admission_v1.json": "a76edd6b20762f6aaccc51f57cfaefe708e01bf4",
+        "docs/AURA_CACHE_ADMISSION.md": "24f2e82fdad4bea66f111bf81572fdd53728e327",
+        ".github/workflows/aura-cache-admission.yml": "df2a0651e90211e2a6384858c0a544de816d5a1e",
+        "ICARUS_STATE.md": "60c5a6e11e65c4696499ae57261de6fc074c1191"
+      },
+      "focused_tests_passed": 38,
+      "public_manifest_blobs_verified": 5,
+      "local_exact_cache_restored": false,
+      "local_refusal": "EXACT_CACHE_RESTORE_NOT_PROVED",
+      "hosted_verification": "PENDING",
+      "scientific_admission_blockers": [
+        "NO_GOVERNING_DEVELOPMENT_ENROLLMENT",
+        "IEX_INTERVAL_BOUNDARY_UNVERIFIED",
+        "HISTORICAL_RECEIVER_MAPPING_UNAPPROVED"
+      ]
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false,
+  "scientific_evaluation_performed": false,
+  "dataset_enrolled": false,
+  "labels_exported": false,
+  "raw_payloads_public": false,
+  "coordination_session": "chatgpt-20261210-aura-native-research-0a4241"
+}

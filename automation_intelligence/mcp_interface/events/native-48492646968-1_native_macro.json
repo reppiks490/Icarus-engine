@@ -1,0 +1,92 @@
+{
+  "at_utc": "2026-12-10T07:10:51.256945Z",
+  "category": "AUDIT",
+  "event_id": "native-48492646968-1-native-macro",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "code_revision": "29deb0579048e4f9aa3e874a0164466404c9e259",
+      "evidence_sha256": "e95dcc8aa641f0ce89cde79cc3abb0b45171518f37fc700f805c871d26a95fb2",
+      "measurement": {
+        "gaps": [
+          "BLS: release feed unavailable (HTTPError)",
+          "FRED DGS10: unavailable (TimeoutError)",
+          "FRED DGS2: unavailable (TimeoutError)",
+          "FRED DTWEXBGS: unavailable (TimeoutError)",
+          "Release titles establish publication, not macro surprise or causal impact.",
+          "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+          "No consensus estimates acquired; economic surprise remains unknown."
+        ],
+        "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+        "releases": [
+          {
+            "published_epoch": 1796842800.0,
+            "retrieval_finished": 1796886605.1982677,
+            "retrieval_started": 1796886605.080172,
+            "source": "FED",
+            "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "title": "Federal Reserve issues FOMC statement"
+          },
+          {
+            "published_epoch": 1796842800.0,
+            "retrieval_finished": 1796886605.1982677,
+            "retrieval_started": 1796886605.080172,
+            "source": "FED",
+            "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+            "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting"
+          },
+          {
+            "published_epoch": 1796886000.0,
+            "retrieval_finished": 1796886605.7099848,
+            "retrieval_started": 1796886605.198583,
+            "source": "ECB",
+            "source_url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+            "title": "Frank Elderson: Interview with Milano Finanza"
+          },
+          {
+            "published_epoch": 1796837400.0,
+            "retrieval_finished": 1796886605.7099848,
+            "retrieval_started": 1796886605.198583,
+            "source": "ECB",
+            "source_url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+            "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography"
+          },
+          {
+            "published_epoch": 1796715000.0,
+            "retrieval_finished": 1796886605.7099848,
+            "retrieval_started": 1796886605.198583,
+            "source": "ECB",
+            "source_url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
+            "title": "Philip R. Lane: Interview with Le Monde"
+          }
+        ],
+        "series": [],
+        "status": "VERIFIED",
+        "summary": "5 dated official release headlines; 0 daily macro series measured."
+      }
+    }
+  ],
+  "execution_authorized": false,
+  "interpretation_authority": "UNVERIFIED_MODEL_INFERENCE",
+  "oracle": {
+    "finding": "5 dated official release headlines; 0 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "paths": [
+    "automation_intelligence/native_research_v1/cycles/native-48492646968-1/evidence.json",
+    "automation_intelligence/native_research_v1/cycles/native-48492646968-1/macro.json"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "MEDIUM",
+  "source": "MACRO_AUTOMATION",
+  "status": "VERIFIED",
+  "summary": "5 dated official release headlines; 0 daily macro series measured.",
+  "supermesh_x": {
+    "finding": "5 dated official release headlines; 0 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "surface": [
+    "macro native research"
+  ],
+  "worker": "GITHUB_NATIVE_RESEARCH_V1"
+}

@@ -4602,33 +4602,11 @@
       "model_family": "openai",
       "phase": "pinned-reader-and-recorded-cl-hosted-checks",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "tests_engine/test_engine_evidence_catalog_pin.py",
-        "tests_engine/test_workspace_engine_evidence_catalog_pin.py",
-        "icarus_engine/engine_evidence_workspace.py",
-        "docs/integrations/ENGINE_EVIDENCE_WORKSPACE_PANEL.md"
-      ],
-      "reserved_targets": [
-        {
-          "path": "tests_engine/test_engine_evidence_catalog_pin.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_workspace_engine_evidence_catalog_pin.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_engine/engine_evidence_workspace.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/integrations/ENGINE_EVIDENCE_WORKSPACE_PANEL.md",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261210-engine-evidence-pin-root-recovery",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -4823,6 +4801,153 @@
     },
     {
       "actor": "Codex",
+      "branch": "main",
+      "cooperates_with": [
+        "codex-20261210-nt-sim101-01a26080"
+      ],
+      "coordination_mode": "cooperate",
+      "declared_paths": [
+        "coordination/handoffs/codex-20261210-mffu-sim-verification-2328/MFFU-qualification.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "coordination/handoffs/codex-20261210-mffu-sim-verification-2328/MFFU-qualification.md",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "dependencies": [
+        "session:codex-20261210-nt-sim101-01a26080",
+        "external:owner-ninjatrader-editor-and-source-qualified-sim101"
+      ],
+      "goal": "Independently verify MFFU NinjaTrader compile and simulation evidence and coordinate with the existing practice session.",
+      "home_repo": "reppiks490/icarus-owner-actions",
+      "last_event_at_utc": "2026-12-11T02:10:45Z",
+      "latest_summary": "PR #640 merged at 8a368b15f9f54aeb051a40c01271ae04d2dd226a. Main still contains the same AddOn Git blob. No new owner-PC session event, advertised branch, PR #640 reply, Editor compile/load receipt or Sim101 callbacks were found. Post-merge GitHub Actions are still running. Waiting for owner-device evidence.",
+      "latest_type": "WAITING",
+      "model_family": "openai",
+      "phase": "owner-pc-native-simulation-evidence",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "coordination/handoffs/codex-20261210-mffu-sim-verification-2328/MFFU-qualification.md"
+      ],
+      "reserved_targets": [
+        {
+          "path": "coordination/handoffs/codex-20261210-mffu-sim-verification-2328/MFFU-qualification.md",
+          "repo": "reppiks490/icarus-owner-actions"
+        }
+      ],
+      "session_id": "codex-20261210-mffu-sim-verification-2328",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "Codex",
+      "branch": "codex/nt-sim101-orders-20261210",
+      "cooperates_with": [
+        "codex-20261210-mffu-sim-verification-2328"
+      ],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/mffu_ninjatrader_bridge.py",
+        "icarus_engine/mffu_command_journal.py",
+        "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+        "tests_engine/test_mffu_ninjatrader_bridge.py",
+        "tests_engine/test_mffu_command_journal.py",
+        "tests_engine/test_mffu_order_lifecycle.py",
+        "docs/integrations/MFFU.md"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/mffu_command_journal.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_command_journal.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_order_lifecycle.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/integrations/MFFU.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "main:f4438cd469f84bbda754697435ca7a495abbc2ee",
+        "external:exact-MFFU-account-agreement-and-identity",
+        "constraint:live_broker_arming=false",
+        "review:independent-slice-review-pending",
+        "external:owner-device-MFFU-Simulation-account"
+      ],
+      "goal": "Complete owner-operated NinjaTrader Sim101 trading readiness and advance MFFU plan-safe trading functionality; no live broker arming.",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-11T06:11:22Z",
+      "latest_summary": "Implemented and verified a bounded MFFU command-journal and NinjaTrader callback-correlation slice; route remains fail-closed and no MFFU command can yet be issued.",
+      "latest_type": "UPDATE",
+      "model_family": "codex",
+      "phase": "durable-command-correlation-slice-review-pending",
+      "pr": null,
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_engine/mffu_ninjatrader_bridge.py",
+        "icarus_engine/mffu_command_journal.py",
+        "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+        "tests_engine/test_mffu_ninjatrader_bridge.py",
+        "tests_engine/test_mffu_command_journal.py",
+        "tests_engine/test_mffu_order_lifecycle.py",
+        "docs/integrations/MFFU.md"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_engine/mffu_command_journal.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_command_journal.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_order_lifecycle.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "docs/integrations/MFFU.md",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "session_id": "codex-20261210-mffu-sim101-completion-01a26080",
+      "stale": false,
+      "status": "active"
+    },
+    {
+      "actor": "Codex",
       "branch": "codex/mffu-readback-store-audit-20261210",
       "cooperates_with": [],
       "coordination_mode": "independent",
@@ -4899,28 +5024,11 @@
       "model_family": "openai",
       "phase": "mffu-offline-hosted-verification",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_engine/mffu_readback_store_audit.py",
-        "tests_engine/test_mffu_readback_store_audit.py",
-        "docs/integrations/MFFU_DURABLE_READBACK_AUDIT.md"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_engine/mffu_readback_store_audit.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_mffu_readback_store_audit.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/integrations/MFFU_DURABLE_READBACK_AUDIT.md",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261210-mffu-store-audit-root-recovery",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -5000,6 +5108,43 @@
     },
     {
       "actor": "Codex",
+      "branch": "codex/nt-sim101-orders-20261210",
+      "cooperates_with": [],
+      "coordination_mode": "independent",
+      "declared_paths": [
+        "icarus_engine/nt_sim101.py",
+        "scripts/Open-IcarusPracticeTicket.ps1"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/nt_sim101.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "scripts/Open-IcarusPracticeTicket.ps1",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
+      "dependencies": [
+        "external:owner-operated-ninjatrader-simulation"
+      ],
+      "goal": "Qualify ICARUS practice order entry on the owner PC",
+      "home_repo": "reppiks490/Icarus",
+      "last_event_at_utc": "2026-12-11T03:13:43Z",
+      "latest_summary": "Resume owner-approved NinjaTrader Sim101 readiness: verify exact installed package, native compile/editor state and ATI. No orders or MFFU/live arming; preserve evaluation-default edits.",
+      "latest_type": "PLAN",
+      "model_family": "openai",
+      "phase": "practice-order-entry",
+      "pr": null,
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
+      "session_id": "codex-20261210-nt-sim101-01a26080",
+      "stale": true,
+      "status": "active"
+    },
+    {
+      "actor": "Codex",
       "branch": "codex/observatory-engine-evidence-20261210",
       "cooperates_with": [],
       "coordination_mode": "independent",
@@ -5050,43 +5195,11 @@
       "model_family": "openai",
       "phase": "main-observatory-hosted-verification",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_engine/server.py",
-        "icarus_engine/dashboard.html",
-        "tests_engine/test_federation_observatory_ui.cjs",
-        "tests_engine/test_workspace_api.py",
-        "docs/icarus/FEDERATION_OBSERVATORY_HANDOFF.md",
-        "icarus_engine/engine_evidence_catalog.py"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_engine/server.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_engine/dashboard.html",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_federation_observatory_ui.cjs",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_workspace_api.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/icarus/FEDERATION_OBSERVATORY_HANDOFF.md",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_engine/engine_evidence_catalog.py",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261210-observatory-engine-evidence-01a25d5f",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -5160,28 +5273,11 @@
       "model_family": "openai",
       "phase": "supplemental-binding-isolation",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "tools/provider_supplemental_collection.py",
-        "tests/test_supplemental_resilience.py",
-        "automation_intelligence/mcp_interface/events/20261210-supplemental-binding-isolation.json"
-      ],
-      "reserved_targets": [
-        {
-          "path": "tools/provider_supplemental_collection.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "tests/test_supplemental_resilience.py",
-          "repo": "reppiks490/Icarus-engine"
-        },
-        {
-          "path": "automation_intelligence/mcp_interface/events/20261210-supplemental-binding-isolation.json",
-          "repo": "reppiks490/Icarus-engine"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261210-provider-binding-isolation-01a25d5f",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -5746,12 +5842,12 @@
   ],
   "collisions": [],
   "counts": {
-    "active": 98,
+    "active": 101,
     "collisions": 0,
-    "stale": 94,
+    "stale": 99,
     "terminal": 61
   },
-  "generated_at_utc": "2026-12-10T16:00:16.722499Z",
+  "generated_at_utc": "2026-12-11T08:00:39.304079Z",
   "owner_status": {
     "claude": {
       "active": false,

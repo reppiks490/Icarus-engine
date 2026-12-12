@@ -4827,39 +4827,31 @@
       "model_family": "openai",
       "phase": "owner-pc-native-simulation-evidence",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "coordination/handoffs/codex-20261210-mffu-sim-verification-2328/MFFU-qualification.md"
-      ],
-      "reserved_targets": [
-        {
-          "path": "coordination/handoffs/codex-20261210-mffu-sim-verification-2328/MFFU-qualification.md",
-          "repo": "reppiks490/icarus-owner-actions"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261210-mffu-sim-verification-2328",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
       "actor": "Codex",
       "branch": "codex/nt-sim101-orders-20261210",
-      "cooperates_with": [
-        "codex-20261210-mffu-sim-verification-2328"
-      ],
+      "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "icarus_engine/mffu_ninjatrader_bridge.py",
-        "icarus_engine/mffu_command_journal.py",
         "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
-        "tests_engine/test_mffu_ninjatrader_bridge.py",
-        "tests_engine/test_mffu_command_journal.py",
+        "icarus_engine/mffu_command_journal.py",
+        "icarus_engine/mffu_ninjatrader_bridge.py",
+        "icarus_engine/mffu_simulation_route.py",
         "tests_engine/test_mffu_order_lifecycle.py",
-        "docs/integrations/MFFU.md"
+        "tests_engine/test_mffu_command_journal.py",
+        "tests_engine/test_mffu_ninjatrader_bridge.py",
+        "tests_engine/test_mffu_simulation_route.py"
       ],
       "declared_targets": [
         {
-          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
+          "path": "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
           "repo": "reppiks490/Icarus"
         },
         {
@@ -4867,15 +4859,11 @@
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
+          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_mffu_command_journal.py",
+          "path": "icarus_engine/mffu_simulation_route.py",
           "repo": "reppiks490/Icarus"
         },
         {
@@ -4883,67 +4871,38 @@
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "docs/integrations/MFFU.md",
+          "path": "tests_engine/test_mffu_command_journal.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "tests_engine/test_mffu_simulation_route.py",
           "repo": "reppiks490/Icarus"
         }
       ],
       "dependencies": [
-        "main:f4438cd469f84bbda754697435ca7a495abbc2ee",
-        "external:exact-MFFU-account-agreement-and-identity",
+        "pr:reppiks490/Icarus#643@a2f66936608091c9e51291618b538fe14b362a6d",
         "constraint:live_broker_arming=false",
-        "review:independent-slice-review-pending",
-        "external:owner-device-MFFU-Simulation-account"
+        "constraint:mffu_account_not_purchased",
+        "handoff:20261211-mffu-route-architecture-01a26080",
+        "handoff:risk-reservation-review-20261211"
       ],
       "goal": "Complete owner-operated NinjaTrader Sim101 trading readiness and advance MFFU plan-safe trading functionality; no live broker arming.",
       "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-11T06:11:22Z",
-      "latest_summary": "Implemented and verified a bounded MFFU command-journal and NinjaTrader callback-correlation slice; route remains fail-closed and no MFFU command can yet be issued.",
-      "latest_type": "UPDATE",
+      "last_event_at_utc": "2026-12-11T17:30:29Z",
+      "latest_summary": "Implement durable operation-specific broker-state acknowledgements for NinjaTrader Simulation cancel/change/flatten commands, correlated to exact command IDs and target orders. Local API CALL_RETURNED remains non-terminal; execution/admission/arming gates stay disabled.",
+      "latest_type": "PLAN",
       "model_family": "codex",
-      "phase": "durable-command-correlation-slice-review-pending",
+      "phase": "mffu-operation-specific-broker-acknowledgements",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_engine/mffu_ninjatrader_bridge.py",
-        "icarus_engine/mffu_command_journal.py",
-        "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
-        "tests_engine/test_mffu_ninjatrader_bridge.py",
-        "tests_engine/test_mffu_command_journal.py",
-        "tests_engine/test_mffu_order_lifecycle.py",
-        "docs/integrations/MFFU.md"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_engine/mffu_ninjatrader_bridge.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_engine/mffu_command_journal.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "integration/mffu-ninjatrader/IcarusMffuBridge.cs",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_mffu_ninjatrader_bridge.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_mffu_command_journal.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_mffu_order_lifecycle.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "docs/integrations/MFFU.md",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261210-mffu-sim101-completion-01a26080",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -5844,10 +5803,10 @@
   "counts": {
     "active": 101,
     "collisions": 0,
-    "stale": 99,
+    "stale": 101,
     "terminal": 61
   },
-  "generated_at_utc": "2026-12-11T08:00:39.304079Z",
+  "generated_at_utc": "2026-12-12T01:25:28.886580Z",
   "owner_status": {
     "claude": {
       "active": false,

@@ -53,12 +53,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
-        # Release the reconciliation slot if the initial history fetch stalls.
+        # Preserve the commit history without fetching unrelated file contents.
         timeout-minutes: 10
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+          sparse-checkout: |
+            tools
+            automation_intelligence/agent_fabric/robustness_guardian
+            automation_intelligence/agent_fabric/alpha_synthesis
+            automation_intelligence/flow
+            automation_intelligence/agent_fabric/apex_council
 
       - name: Set up Python
         uses: actions/setup-python@v5

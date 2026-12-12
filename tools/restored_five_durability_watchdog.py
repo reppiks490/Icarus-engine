@@ -252,6 +252,47 @@ def reconcile_lane(
     return changed
 
 
+def fetch_receipt_history(repo_root: Path, lane_roots: list[str]) -> None:
+    """Fetch historical receipt contents in a batch before reconciling a partial clone."""
+    promisor = subprocess.run(
+        ["git", "config", "--type=bool", "--get", "remote.origin.promisor"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        **background_kwargs(),
+    )
+    if promisor.returncode == 1:  # Full clones have no promisor configuration.
+        return
+    promisor.check_returncode()
+    if promisor.stdout.strip() != "true":
+        return
+
+    paths = [
+        (Path(lane_root) / name).as_posix()
+        for lane_root in lane_roots
+        for name in ("finalization_state.json", "evidence_state.json")
+    ]
+    inspect = ("rev-list", "--objects", "--missing=print", "HEAD", "--", *paths)
+    missing = [line[1:] for line in git(repo_root, *inspect).splitlines() if line.startswith("?")]
+    if not missing:
+        return
+    subprocess.run(
+        [
+            "git", "-c", "protocol.version=2", "fetch", "--quiet", "--no-tags",
+            "--no-write-fetch-head", "--no-auto-maintenance", "--recurse-submodules=no",
+            "--filter=blob:none", "--stdin", "origin",
+        ],
+        cwd=repo_root,
+        input="\n".join(missing) + "\n",
+        text=True,
+        check=True,
+        timeout=120,
+        **background_kwargs(),
+    )
+    if any(line.startswith("?") for line in git(repo_root, *inspect).splitlines()):
+        raise RuntimeError("restored watchdog receipt history is incomplete")
+
+
 def git_json_history(repo_root: Path, relpath: str, max_commits: int = 500) -> list[dict]:
     try:
         output = subprocess.check_output(
@@ -745,14 +786,19 @@ def main() -> None:
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve()
-    now = datetime.now(timezone.utc)
     monitor_after = parse_iso_utc(args.monitor_after)
-    changed: list[str] = []
 
-    for spec in args.lane:
-        parts = spec.split("|")
+    lanes = [spec.split("|") for spec in args.lane]
+    for parts in lanes:
         if len(parts) not in {3, 5}:
-            raise SystemExit(f"invalid --lane spec: {spec}")
+            raise SystemExit(f"invalid --lane spec: {'|'.join(parts)}")
+    history_roots = [parts[1] for parts in lanes if len(parts) == 5]
+    if history_roots:
+        fetch_receipt_history(repo_root, history_roots)
+
+    now = datetime.now(timezone.utc)
+    changed: list[str] = []
+    for parts in lanes:
         lane, lane_root, scheduler_id = parts[:3]
         changed.extend(
             reconcile_lane(

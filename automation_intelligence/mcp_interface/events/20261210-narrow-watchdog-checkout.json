@@ -1,0 +1,29 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261210-narrow-watchdog-checkout",
+  "at_utc": "2026-12-10T05:44:43Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Reduce the restored watchdog checkout to its reconciliation paths and verify complete relevant receipt history before inspecting or writing lane state.",
+  "surface": ["Restored-five durability watchdog", "Engine federation recovery"],
+  "source": "OpenAI Codex",
+  "paths": [
+    ".github/workflows/restored-five-durability-watchdog.yml",
+    "tools/restored_five_durability_watchdog.py",
+    "tests/test_restored_five_workflow_contract.py",
+    "automation_intelligence/mcp_interface/events/20261210-narrow-watchdog-checkout.json"
+  ],
+  "evidence": [
+    {
+      "timed_out_checkout_run": 48479318372,
+      "successful_automatic_recovery_run": 48480835904,
+      "qualified_recovery_gap_seconds": 1035,
+      "remote_branch_count": 234,
+      "probe_all_refs_blobless_fetch_seconds": 4,
+      "probe_all_refs_blobless_fetch_pack_mib": 20.96,
+      "probe_historical_receipt_blobs_hydrated": 3749
+    }
+  ],
+  "execution_authorized": false
+}

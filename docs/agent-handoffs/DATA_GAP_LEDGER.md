@@ -2,7 +2,9 @@
 
 Verified during the federation-wide ingestion audit on 2026-10-16. This ledger separates ICARUS-owned plumbing gaps from provider/account/network/licensing limitations. A source is not considered closed merely because a key exists or a workflow starts.
 
-Latest provider snapshot: `automation_intelligence/provider_collection_v1/research_context.json`, rebuilt at `2026-10-16T19:51:40Z` from exhaustive run `38957297394` and supplemental run `38957297117`. It records 20,268 rows, 53 pages, 122 requests, five providers with substantive collection, and seven blocked out of 14. All 11 exhaustive matrix jobs and the aggregation job succeeded; this is bounded, partial catalog progress, not complete provider coverage. See the per-provider rows below for exact results.
+Historical provider snapshot for this audit: `automation_intelligence/provider_collection_v1/research_context.json` as rebuilt at `2026-10-16T19:51:40Z` from exhaustive run `38957297394` and supplemental run `38957297117`. It records 20,268 rows, 53 pages, 122 requests, five providers with substantive collection, and seven blocked out of 14. All 11 exhaustive matrix jobs and the aggregation job succeeded; this is bounded, partial catalog progress, not complete provider coverage. See the historical per-provider rows below for exact results.
+
+For current observations, use the [provider research context](../../automation_intelligence/provider_collection_v1/research_context.json) and [Sentinel data health](../../automation_intelligence/sentinel/data_health.json). Check the evidence timestamps and provider-specific outcome before relying on a status; a newer observation does not establish full catalog coverage or current access for every provider.
 
 ## Status vocabulary
 

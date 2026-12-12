@@ -6,6 +6,10 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+import pytest
+
+from tools import restored_five_durability_watchdog as watchdog
+
 
 WORKFLOW = Path(".github/workflows/restored-five-durability-watchdog.yml")
 
@@ -15,6 +19,60 @@ def test_initial_history_checkout_releases_the_watchdog_slot_on_timeout() -> Non
     checkout = text.split("- name: Check out main\n", 1)[1].split("- name: Set up Python", 1)[0]
     assert "        timeout-minutes: 10\n" in checkout
     assert "          fetch-depth: 0\n" in checkout
+    sparse_roots = set(checkout.split("          sparse-checkout: |\n", 1)[1].split())
+    lane_roots = set(re.findall(r'--lane "[^|]+\|([^|]+)\|', text))
+    assert sparse_roots == {"tools", *lane_roots}
+
+
+def test_partial_checkout_preserves_historical_receipts(tmp_path) -> None:
+    source = tmp_path / "source"
+    partial = tmp_path / "partial"
+    lane = "lanes/example"
+
+    def git(root, *args):
+        return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+    source.mkdir()
+    git(source, "init", "--quiet", "-b", "main")
+    git(source, "config", "user.name", "Offline watchdog test")
+    git(source, "config", "user.email", "test@example.com")
+    git(source, "config", "uploadpack.allowFilter", "true")
+    git(source, "config", "uploadpack.allowAnySHA1InWant", "true")
+    (source / lane).mkdir(parents=True)
+    (source / "irrelevant").mkdir()
+    receipts = [f"{lane}/finalization_state.json", f"{lane}/evidence_state.json"]
+    for run_id in ("old", "new"):
+        for path in receipts:
+            (source / path).write_text(json.dumps({"RUN_ID": run_id, "file": path}), encoding="utf-8")
+        (source / "irrelevant/history.dat").write_text(run_id, encoding="utf-8")
+        git(source, "add", ".")
+        git(source, "commit", "--quiet", "-m", run_id)
+
+    git(tmp_path, "clone", "--quiet", "--no-checkout", "--filter=blob:none", source.as_uri(), str(partial))
+    git(partial, "sparse-checkout", "set", "--cone", lane)
+    git(partial, "checkout", "--quiet", "--force", "main")
+    assert git(partial, "rev-parse", "--is-shallow-repository") == "false"
+    assert "\n?" in git(partial, "rev-list", "--objects", "--missing=print", "HEAD", "--", *receipts)
+
+    git(partial, "remote", "set-url", "origin", (tmp_path / "missing.git").as_uri())
+    with pytest.raises(subprocess.CalledProcessError) as exc:
+        subprocess.run(
+            [sys.executable, str(Path(watchdog.__file__).resolve()), "--repo-root", str(partial),
+             "--lane", f"example|{lane}|scheduler|0|example"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    assert "fetch_receipt_history" in exc.value.stderr
+    assert git(partial, "status", "--porcelain") == ""
+
+    git(partial, "remote", "set-url", "origin", source.as_uri())
+    watchdog.fetch_receipt_history(partial, [lane])
+    for path in receipts:
+        index = watchdog.build_history_index(partial, path)
+        assert index == watchdog.build_history_index(source, path)
+        assert set(index) == {"old", "new"}
+    assert "\n?" in git(partial, "rev-list", "--objects", "--missing=print", "HEAD", "--", "irrelevant")
 
 
 def test_restored_five_workflow_refreshes_before_decision_and_recomputes_after_contention() -> None:

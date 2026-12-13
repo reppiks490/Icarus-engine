@@ -1,0 +1,92 @@
+{
+  "at_utc": "2026-12-13T23:17:35.068536Z",
+  "category": "AUDIT",
+  "event_id": "native-49177310944-1-native-macro",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "code_revision": "357b0a78d51c8166b8524f77ff9620e1989179e7",
+      "evidence_sha256": "8807d73fac2da90927b50aa22ad1cdb57092fae0d3038ce82e4a137158d91581",
+      "measurement": {
+        "gaps": [
+          "Release titles establish publication, not macro surprise or causal impact.",
+          "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+          "No consensus estimates acquired; economic surprise remains unknown."
+        ],
+        "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+        "releases": [
+          {
+            "published_epoch": 1797004800.0,
+            "retrieval_finished": 1797203854.1255877,
+            "retrieval_started": 1797203854.0607061,
+            "source": "FED",
+            "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+            "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank"
+          },
+          {
+            "published_epoch": 1797001262.0,
+            "retrieval_finished": 1797203854.5998409,
+            "retrieval_started": 1797203854.5167847,
+            "source": "BLS",
+            "source_url": "https://www.bls.gov/bls/",
+            "title": "Major Economic Indicators Latest Numbers"
+          }
+        ],
+        "series": [
+          {
+            "change": 0.009999999999999787,
+            "date": "2026-12-10",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-09",
+            "series": "DGS10",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+            "value": 4.93
+          },
+          {
+            "change": 0.0,
+            "date": "2026-12-10",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-09",
+            "series": "DGS2",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+            "value": 4.78
+          },
+          {
+            "change": -0.026199999999988677,
+            "date": "2026-12-04",
+            "freshness": "STALE",
+            "prior_date": "2026-12-03",
+            "series": "DTWEXBGS",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+            "value": 124.5892
+          }
+        ],
+        "status": "VERIFIED",
+        "summary": "2 dated official release headlines; 3 daily macro series measured."
+      }
+    }
+  ],
+  "execution_authorized": false,
+  "interpretation_authority": "UNVERIFIED_MODEL_INFERENCE",
+  "oracle": {
+    "finding": "2 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "paths": [
+    "automation_intelligence/native_research_v1/cycles/native-49177310944-1/evidence.json",
+    "automation_intelligence/native_research_v1/cycles/native-49177310944-1/macro.json"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "MEDIUM",
+  "source": "MACRO_AUTOMATION",
+  "status": "VERIFIED",
+  "summary": "2 dated official release headlines; 3 daily macro series measured.",
+  "supermesh_x": {
+    "finding": "2 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "surface": [
+    "macro native research"
+  ],
+  "worker": "GITHUB_NATIVE_RESEARCH_V1"
+}

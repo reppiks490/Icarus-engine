@@ -1,0 +1,84 @@
+{
+  "argus": {
+    "finding": "coinbase_spot: ORDINARY; kraken_spot: ORDINARY",
+    "status": "VERIFIED"
+  },
+  "at_utc": "2026-12-16T22:43:10.497740Z",
+  "category": "AUDIT",
+  "event_id": "native-49922646737-1-native-flow",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "code_revision": "7154c4488ada69befc5a12b9e5a583150a9eca71",
+      "evidence_sha256": "4e5bd4b2000e6b07bf36bc9b9af856b08485e9575c5c65e2d872e84acbb146dd",
+      "measurement": {
+        "conflicts": [],
+        "current": [
+          {
+            "baseline_count": 28,
+            "baseline_end": 1797454800,
+            "baseline_start": 1797354000,
+            "end": 1797458400,
+            "lane_key": "coinbase_spot",
+            "provider": "coinbase",
+            "range": 436.5900000000038,
+            "range_z": -0.4629385132994779,
+            "representation": "BTC-USD spot",
+            "start": 1797454800,
+            "state": "ORDINARY",
+            "volume": 869.64035107,
+            "volume_z": -0.13300475256569527
+          },
+          {
+            "baseline_count": 28,
+            "baseline_end": 1797454800,
+            "baseline_start": 1797354000,
+            "end": 1797458400,
+            "lane_key": "kraken_spot",
+            "provider": "kraken",
+            "range": 414.0,
+            "range_z": -0.5911494800415256,
+            "representation": "BTC-USD spot",
+            "start": 1797454800,
+            "state": "ORDINARY",
+            "volume": 272.85726006,
+            "volume_z": -0.047847076677700336
+          }
+        ],
+        "gaps": [
+          "bybit_spot: acquisition failed (HTTPError)",
+          "bybit_linear: acquisition failed (HTTPError)",
+          "Direct NQ/MNQ, GC/MGC, SI, DXY and volatility indices not acquired by this public worker.",
+          "Twelve Data and Massive connector credentials not exported; no entitlement inferred.",
+          "No historical trade signs, depth sequence, liquidations, OI, funding or basis collected."
+        ],
+        "limits": [
+          "Candle volume is representation-specific reported activity, not directional order flow.",
+          "No depth-history, liquidation, absorption or cross-asset causal claim."
+        ],
+        "provider_family_count": 2,
+        "status": "VERIFIED",
+        "summary": "coinbase_spot: ORDINARY; kraken_spot: ORDINARY"
+      }
+    }
+  ],
+  "execution_authorized": false,
+  "interpretation_authority": "UNVERIFIED_MODEL_INFERENCE",
+  "nexus": {
+    "finding": "coinbase_spot: ORDINARY; kraken_spot: ORDINARY",
+    "status": "VERIFIED"
+  },
+  "paths": [
+    "automation_intelligence/native_research_v1/cycles/native-49922646737-1/evidence.json",
+    "automation_intelligence/native_research_v1/cycles/native-49922646737-1/flow.json"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "MEDIUM",
+  "source": "FLOW_AUTOMATION",
+  "status": "VERIFIED",
+  "summary": "coinbase_spot: ORDINARY; kraken_spot: ORDINARY",
+  "surface": [
+    "flow native research"
+  ],
+  "worker": "GITHUB_NATIVE_RESEARCH_V1"
+}

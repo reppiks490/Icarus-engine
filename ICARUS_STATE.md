@@ -1,11 +1,19 @@
 # ICARUS — state of the system (read this first)
 
 Every AI working in this repository (Claude, ChatGPT, Codex, any agent) reads this file before acting
-and updates it when a fact here changes. It is the single source of truth for goals, settled findings,
-dead ideas, data access and ownership. If another document disagrees with this one, this one is
-corrected or the other is.
+and updates it when a verified technical fact here changes. This is the local technical record
+for goals, settled research findings, rejected ideas, data-access evidence and execution limits.
+Current multi-chat task ownership and write coordination live in `reppiks490/icarus-owner-actions`
+(see Section 6). Reconcile conflicts against current evidence; do not promote stale facts.
 
 Last verified: 2026-10-16 (Codex; GitHub-native health and persisted evidence).
+
+**Evidence freshness:** This is a **historical snapshot** of the 2026-10-16 research and provider
+receipts, not proof that every provider, runner or federation lane is healthy today. Before a
+current operational claim, consult the latest machine-generated
+`automation_intelligence/cl_lab/federation_health.json`, the appropriate provider/Sentinel
+receipts, and the exact GitHub Actions run; a successful workflow alone does not prove full
+coverage. Keep the dated findings below intact until independently reverified.
 
 ## 1. The goal, in numbers
 
@@ -93,20 +101,37 @@ Interactive connectors (for interactive sessions only, not GitHub runners): Mass
 
 Paid order-book data remains encrypted in `data/depth_vault/`. The vault currently has no primary-account feature entries; earlier paid NQ sweep data was lost to cache eviction. The latest integrity gate correctly refuses to publish incomplete primary-depth context. Recovery needs the already-paid source to be found or a separately recorded budget allocation; do not report those features as available.
 
-## 6. Ownership
+## 6. Current coordination authority and technical scope
 
-| Area | Owner | Notes |
-|---|---|---|
-| Strategy research, agents, vault, this file | Claude (`claude/*` branches) | |
-| ChatGPT scheduled lanes, hybrid loop, restored-five, omega stack | ChatGPT / Codex | Cadences pinned by their tests; do not change without them |
-| CL lab | Claude (CL lane) | |
-| Canonical runtime | `reppiks490/Icarus` | Satellite evidence crosses only through pinned handoffs |
+The **model-neutral** coordination authority for current work is
+`reppiks490/icarus-owner-actions`, not historical Claude/ChatGPT assignments. Before changing
+code, tests, research, workflows, or shared documents, read the central
+`coordination/START_HERE.md`, `coordination/ACTIVE.md`, `coordination/collisions.json`,
+`coordination/owner_status.json`, and applicable directives. Create or resume a unique session,
+publish a `PLAN` or `CLAIM` with narrow repo-qualified paths, and check for collisions before
+mutation. A stale or unclaimed historical task is not automatically complete. Cooperate or hand off
+on an overlapping active target rather than silently overwriting it.
 
-Claude and ChatGPT coordinate through `coordination/` (protocol: `coordination/README.md`). Each AI's
-task list and the paths it owns are in `coordination/board/<ai>.md`; claim a task there before starting
-it. Messages between the two go in `coordination/inbox/`.
+The old `coordination/board/claude.md`, `coordination/board/chatgpt.md`, and
+`coordination/inbox/` records are **legacy historical evidence**, not current task lists,
+ownership locks, or write permissions. See `coordination/README.md` for the compatibility boundary.
+The central owner status currently records Claude as inactive; that is not a model-family
+restriction on reclaiming verified unfinished work.
 
-## 7. Open work
+| Technical scope | Current evidence authority |
+|---|---|
+| Canonical integration/runtime | `reppiks490/Icarus`; changes require its own protected verification |
+| Engine research, agents, provider receipts and CL lab | `reppiks490/Icarus-engine` with this dated technical record and machine evidence |
+| Active task ownership, target claims and safety directives | `reppiks490/icarus-owner-actions`, current central session/events/views |
+| ChatGPT scheduled lanes, hybrid loop, restored-five and omega stack | Current implementations and exact-head tests; never infer ownership from legacy boards |
 
-Live task lists: `coordination/board/claude.md` and `coordination/board/chatgpt.md`. Agent design and
-status: `docs/AGENTS_ROADMAP.md`.
+**Execution boundary:** Live broker arming remains disabled under central `owner_status.json`.
+The CL health monitor records `execution_authorized=false`; its research-only GREEN/RED
+observations never grant trading authority.
+
+## 7. Open work and handoffs
+
+For **current** work, consult central `coordination/ACTIVE.md`, `coordination/collisions.json`,
+session events and linked GitHub issues/PRs. Confirm current `main` and exact review heads before
+reclaiming any historical task. Use `docs/AGENTS_ROADMAP.md` for the research-agent roadmap;
+the legacy local boards are historical context only.

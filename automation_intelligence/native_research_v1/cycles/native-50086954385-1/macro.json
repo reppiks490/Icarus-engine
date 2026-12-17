@@ -1,0 +1,116 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "Release titles establish publication, not macro surprise or causal impact.",
+    "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+    "No consensus estimates acquired; economic surprise remains unknown."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "a5168e3282ab7a3564d3701d80333e6b97bbfa95",
+  "completed_at_utc": "2026-12-17T15:43:22.415659Z",
+  "event_paths": [
+    "automation_intelligence/mcp_interface/events/native-50086954385-1_native_macro.json"
+  ],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-50086954385-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "8f31e31a22ba0618832d06504e64b9ae4d382ef0bc854c221ed1df9fa2e3024d",
+  "lane": "macro",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "model": "Qwen/Qwen3-1.7B-GGUF@90862c4:Q8_0",
+    "payload": {
+      "conflicts": [],
+      "data_gaps": [],
+      "execution_authorized": false,
+      "lane": "macro",
+      "net_new_delta": "LOCAL_NEXT_TEST_SELECTION",
+      "summary": "Does the next official release change the daily macro context?"
+    },
+    "response_id": "local-3dc1754c694e11cb5673d914",
+    "status": "GENERATED"
+  },
+  "measurements": {
+    "gaps": [
+      "Release titles establish publication, not macro surprise or causal impact.",
+      "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+      "No consensus estimates acquired; economic surprise remains unknown."
+    ],
+    "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+    "releases": [
+      {
+        "published_epoch": 1797516000.0,
+        "retrieval_finished": 1797522171.7755213,
+        "retrieval_started": 1797522170.9441202,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+        "title": "Christine Lagarde, Boris Vuj\u010di\u0107: Monetary policy statement"
+      },
+      {
+        "published_epoch": 1797513300.0,
+        "retrieval_finished": 1797522171.7755213,
+        "retrieval_started": 1797522170.9441202,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+        "title": "Monetary policy decisions"
+      },
+      {
+        "published_epoch": 1797266400.0,
+        "retrieval_finished": 1797522171.7755213,
+        "retrieval_started": 1797522170.9441202,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+        "title": "ECB selects design for new euro banknotes"
+      },
+      {
+        "published_epoch": 1797514236.0,
+        "retrieval_finished": 1797522171.893906,
+        "retrieval_started": 1797522171.7757993,
+        "source": "BLS",
+        "source_url": "https://www.bls.gov/bls/",
+        "title": "Major Economic Indicators Latest Numbers"
+      }
+    ],
+    "series": [
+      {
+        "change": -0.020000000000000462,
+        "date": "2026-12-15",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-14",
+        "series": "DGS10",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "value": 4.84
+      },
+      {
+        "change": -0.04999999999999982,
+        "date": "2026-12-15",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-14",
+        "series": "DGS2",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+        "value": 4.67
+      },
+      {
+        "change": -0.042999999999992156,
+        "date": "2026-12-11",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-10",
+        "series": "DTWEXBGS",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "value": 125.1602
+      }
+    ],
+    "status": "VERIFIED",
+    "summary": "4 dated official release headlines; 3 daily macro series measured."
+  },
+  "outcome": "MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-50003243734-1/macro.json",
+  "run_id": "native-50086954385-1-macro",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-17T15:42:52.167807Z",
+  "substantive_work_performed": true,
+  "summary": "4 dated official release headlines; 3 daily macro series measured.",
+  "worker": "GITHUB_ACTIONS"
+}

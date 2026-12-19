@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import closing
 import json
 import shutil
 from pathlib import Path
@@ -61,6 +62,25 @@ def test_finnhub_uses_header_auth_and_never_places_key_in_url(monkeypatch) -> No
     assert 'token=' not in captured['url'].lower()
     headers = {key.lower(): value for key, value in captured['headers'].items()}
     assert headers['x-finnhub-token'] == secret
+
+
+def test_supplemental_hooks_preserve_native_exchange_contract(tmp_path, monkeypatch) -> None:
+    for name in ('bind', 'seed', 'rows', 'next_page', 'check_response'):
+        monkeypatch.setattr(core, name, getattr(core, name))
+    monkeypatch.setattr(core, 'PROVIDERS', dict(core.PROVIDERS))
+    monkeypatch.setattr(core, 'CATALOG_PATHS', set(core.CATALOG_PATHS))
+    base.install_extensions()
+    operation = {
+        'id': 'fmp:get:/exchange-market-hours', 'provider': 'fmp',
+        'path': '/exchange-market-hours', 'method': 'GET',
+        'parameters': [{'name': 'exchange', 'location': 'query', 'required': True, 'example': 'NASDAQ'}],
+    }
+    instrument = {'symbol': 'AAPL', 'exchange': '', 'entity_kind': 'instrument'}
+    assert core.bind(operation, instrument) == ('/exchange-market-hours', {}, ['exchange'])
+    with closing(core.database(tmp_path)) as db:
+        core.seed(db, [operation])
+        assert db.execute('SELECT status FROM operations').fetchone() == ('ASSET_TEMPLATE',)
+        assert db.execute('SELECT COUNT(*) FROM jobs').fetchone() == (0,)
 
 
 def test_supplemental_checkpoint_recovers_after_cold_checkout(tmp_path: Path) -> None:

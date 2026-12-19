@@ -81,8 +81,8 @@
  "counts": {
   "BLOCKED": 8,
   "DEGRADED": 3,
-  "FAILING": 4,
-  "OK": 36,
+  "FAILING": 10,
+  "OK": 30,
   "STALE": 34,
   "UNKNOWN": 1
  },
@@ -155,10 +155,10 @@
   }
  },
  "execution_authorized": false,
- "generated_at": "2026-12-18T23:24:48+00:00",
+ "generated_at": "2026-12-19T00:59:14+00:00",
  "research": {
   "champions": 0,
-  "cl_last_run": "2026-12-18T07:15:55.535044+00:00",
+  "cl_last_run": "2026-12-19T00:58:36.387517+00:00",
   "pulse": {
    "CANDLES": "REJECTED",
    "HA_HA_FILLS": "ARTIFACT_REFERENCE",
@@ -186,6 +186,48 @@
  "sources": [
   {
    "age_h": null,
+   "rows": 0,
+   "source": "feed:fred_dff",
+   "verdict": "FAILING",
+   "why": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF"
+  },
+  {
+   "age_h": null,
+   "rows": 0,
+   "source": "feed:fred_dgs10",
+   "verdict": "FAILING",
+   "why": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+  },
+  {
+   "age_h": null,
+   "rows": 0,
+   "source": "feed:fred_dgs2",
+   "verdict": "FAILING",
+   "why": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+  },
+  {
+   "age_h": null,
+   "rows": 0,
+   "source": "feed:fred_nasdaq100",
+   "verdict": "FAILING",
+   "why": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQ100"
+  },
+  {
+   "age_h": null,
+   "rows": 0,
+   "source": "feed:fred_t10y2y",
+   "verdict": "FAILING",
+   "why": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y"
+  },
+  {
+   "age_h": null,
+   "rows": 0,
+   "source": "feed:fred_vixcls",
+   "verdict": "FAILING",
+   "why": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS"
+  },
+  {
+   "age_h": null,
    "source": "workflow:cl-depth-sweep.yml",
    "verdict": "FAILING",
    "why": "latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/50390608747"
@@ -200,7 +242,7 @@
    "age_h": null,
    "source": "workflow:interrepo-peer-intelligence.yml",
    "verdict": "FAILING",
-   "why": "latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/50408414229"
+   "why": "latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/50413750295"
   },
   {
    "age_h": null,
@@ -209,7 +251,7 @@
    "why": "latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/50406634631"
   },
   {
-   "age_h": 0.5,
+   "age_h": 2.1,
    "path": "automation_intelligence/provider_collection_v1/latest/alpaca.json",
    "rows": 0,
    "source": "provider:alpaca",
@@ -217,7 +259,7 @@
    "why": "no key reaches the runner"
   },
   {
-   "age_h": 0.6,
+   "age_h": 2.2,
    "path": "automation_intelligence/provider_collection_v1/latest/bybit.json",
    "rows": 0,
    "source": "provider:bybit",
@@ -225,7 +267,7 @@
    "why": "no key reaches the runner"
   },
   {
-   "age_h": 217.8,
+   "age_h": 219.4,
    "path": "automation_intelligence/provider_collection_v1/latest/finnhub.json",
    "rows": 0,
    "source": "provider:finnhub",
@@ -233,7 +275,7 @@
    "why": "BLOCKED_AUTHENTICATION"
   },
   {
-   "age_h": 0.7,
+   "age_h": 2.2,
    "path": "automation_intelligence/provider_collection_v1/latest/intrinio.json",
    "rows": 0,
    "source": "provider:intrinio",
@@ -241,7 +283,7 @@
    "why": "no key reaches the runner"
   },
   {
-   "age_h": 0.6,
+   "age_h": 2.2,
    "path": "automation_intelligence/provider_collection_v1/latest/quiver.json",
    "rows": 0,
    "source": "provider:quiver",
@@ -249,7 +291,7 @@
    "why": "no key reaches the runner"
   },
   {
-   "age_h": 0.6,
+   "age_h": 2.2,
    "path": "automation_intelligence/provider_collection_v1/latest/tickstream.json",
    "rows": 0,
    "source": "provider:tickstream",
@@ -257,7 +299,7 @@
    "why": "no key reaches the runner"
   },
   {
-   "age_h": 0.6,
+   "age_h": 2.1,
    "path": "automation_intelligence/provider_collection_v1/latest/twelve.json",
    "rows": 0,
    "source": "provider:twelve",
@@ -265,7 +307,7 @@
    "why": "BLOCKED"
   },
   {
-   "age_h": 217.8,
+   "age_h": 219.4,
    "path": "automation_intelligence/provider_collection_v1/latest/unusual_whales.json",
    "rows": 0,
    "source": "provider:unusual_whales",
@@ -273,279 +315,279 @@
    "why": "BLOCKED_AUTHENTICATION"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 152268,
    "source": "feed:databento_6a_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151842,
    "source": "feed:databento_6b_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 152554,
    "source": "feed:databento_6e_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 152485,
    "source": "feed:databento_6j_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1321.2,
+   "age_h": 1322.8,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 145073,
    "source": "feed:databento_btc_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1321.2 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1322.8 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 152013,
    "source": "feed:databento_cl_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 86129,
    "source": "feed:databento_dx_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151909,
    "source": "feed:databento_es_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151710,
    "source": "feed:databento_gc_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151574,
    "source": "feed:databento_hg_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151835,
    "source": "feed:databento_m2k_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1321.2,
+   "age_h": 1322.7,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 158216,
    "source": "feed:databento_mbt_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1321.2 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1322.7 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151162,
    "source": "feed:databento_mcl_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151909,
    "source": "feed:databento_mes_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151401,
    "source": "feed:databento_mgc_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151909,
    "source": "feed:databento_mnq_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151877,
    "source": "feed:databento_mym_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151403,
    "source": "feed:databento_ng_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151909,
    "source": "feed:databento_nq_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 132725,
    "source": "feed:databento_pa_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151058,
    "source": "feed:databento_pl_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151719,
    "source": "feed:databento_rty_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151174,
    "source": "feed:databento_si_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 150565,
    "source": "feed:databento_sil_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 125843,
    "source": "feed:databento_sr3_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 61547,
    "source": "feed:databento_vxm_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151841,
    "source": "feed:databento_ym_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 149864,
    "source": "feed:databento_zb_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1349.2,
+   "age_h": 1350.7,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 109524,
    "source": "feed:databento_zc_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1349.2 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1350.7 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 150578,
    "source": "feed:databento_zf_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 151511,
    "source": "feed:databento_zn_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1349.2,
+   "age_h": 1350.7,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 111964,
    "source": "feed:databento_zs_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1349.2 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1350.7 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1346.5,
+   "age_h": 1348.1,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 149162,
    "source": "feed:databento_zt_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1346.5 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1348.1 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 1349.2,
+   "age_h": 1350.7,
    "collection_state": "DORMANT_ALLOWLIST",
    "rows": 110367,
    "source": "feed:databento_zw_5m",
    "verdict": "STALE",
-   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1349.2 h old, exceeds 14 h freshness bound"
+   "why": "not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1350.7 h old, exceeds 14 h freshness bound"
   },
   {
-   "age_h": 217.8,
+   "age_h": 219.3,
    "path": "automation_intelligence/provider_collection_v1/latest/alphavantage.json",
    "rows": 43575,
    "source": "provider:alphavantage",
@@ -553,7 +595,7 @@
    "why": "43575 rows; 3 endpoints denied by plan"
   },
   {
-   "age_h": 21.7,
+   "age_h": 23.2,
    "path": "automation_intelligence/cl_lab/external_data_fabric.json",
    "rows": 2510,
    "source": "provider:eodhd",
@@ -561,7 +603,7 @@
    "why": "dedicated fabric live (11 calls, 2510 known rows); generic sampler blocked; 1 endpoints denied by plan"
   },
   {
-   "age_h": 21.7,
+   "age_h": 23.2,
    "path": "automation_intelligence/cl_lab/external_data_fabric.json",
    "rows": 9,
    "source": "provider:fmp",
@@ -574,21 +616,21 @@
    "why": "no completed run on main"
   },
   {
-   "age_h": 1.4,
+   "age_h": 3.0,
    "rows": 249,
    "source": "economic_events",
    "verdict": "OK",
    "why": "249 events, 109 high impact"
   },
   {
-   "age_h": 5.1,
-   "rows": 22459,
+   "age_h": 0.2,
+   "rows": 22537,
    "source": "feed:btcusd_cb_5m",
    "verdict": "OK",
-   "why": "22459 rows to 2026-12-18T18:20"
+   "why": "22537 rows to 2026-12-19T00:50"
   },
   {
-   "age_h": 23.5,
+   "age_h": 25.1,
    "rows": 241344,
    "source": "feed:btcusdt_5m",
    "verdict": "OK",
@@ -610,94 +652,52 @@
   },
   {
    "age_h": null,
-   "rows": 4339,
+   "rows": 4340,
    "source": "feed:cboe_vix3m",
    "verdict": "OK",
-   "why": "4339 rows to 2026-12-17T00:00"
+   "why": "4340 rows to 2026-12-18T00:00"
   },
   {
    "age_h": null,
-   "rows": 4013,
+   "rows": 4014,
    "source": "feed:cboe_vix9d",
    "verdict": "OK",
-   "why": "4013 rows to 2026-12-17T00:00"
+   "why": "4014 rows to 2026-12-18T00:00"
   },
   {
    "age_h": null,
-   "rows": 5170,
+   "rows": 5171,
    "source": "feed:cboe_vvix",
    "verdict": "OK",
-   "why": "5170 rows to 2026-12-17T00:00"
+   "why": "5171 rows to 2026-12-18T00:00"
   },
   {
    "age_h": null,
-   "rows": 188718,
+   "rows": 188998,
    "source": "feed:cftc_disaggregated_all",
    "verdict": "OK",
-   "why": "188718 rows to 2026-12-14T00:00"
+   "why": "188998 rows to 2026-12-16T00:00"
   },
   {
    "age_h": null,
-   "rows": 47900,
+   "rows": 47993,
    "source": "feed:cftc_tff_all",
    "verdict": "OK",
-   "why": "47900 rows to 2026-12-14T00:00"
+   "why": "47993 rows to 2026-12-16T00:00"
   },
   {
    "age_h": null,
-   "rows": 2251,
+   "rows": 2254,
    "source": "feed:cftc_tff_nasdaq",
    "verdict": "OK",
-   "why": "2251 rows to 2026-12-14T00:00"
+   "why": "2254 rows to 2026-12-16T00:00"
   },
   {
-   "age_h": 23.5,
+   "age_h": 25.1,
    "rows": 241344,
    "source": "feed:ethusdt_5m",
    "verdict": "OK",
    "why": "241344 rows to 2026-12-17T23:55"
-  },
-  {
-   "age_h": null,
-   "rows": 26467,
-   "source": "feed:fred_dff",
-   "verdict": "OK",
-   "why": "26467 rows to 2026-12-16T00:00"
-  },
-  {
-   "age_h": null,
-   "rows": 16947,
-   "source": "feed:fred_dgs10",
-   "verdict": "OK",
-   "why": "16947 rows to 2026-12-16T00:00"
-  },
-  {
-   "age_h": null,
-   "rows": 13187,
-   "source": "feed:fred_dgs2",
-   "verdict": "OK",
-   "why": "13187 rows to 2026-12-16T00:00"
-  },
-  {
-   "age_h": null,
-   "rows": 10684,
-   "source": "feed:fred_nasdaq100",
-   "verdict": "OK",
-   "why": "10684 rows to 2026-12-17T00:00"
-  },
-  {
-   "age_h": null,
-   "rows": 13188,
-   "source": "feed:fred_t10y2y",
-   "verdict": "OK",
-   "why": "13188 rows to 2026-12-17T00:00"
-  },
-  {
-   "age_h": null,
-   "rows": 9643,
-   "source": "feed:fred_vixcls",
-   "verdict": "OK",
-   "why": "9643 rows to 2026-12-17T00:00"
   },
   {
    "age_h": null,
@@ -708,27 +708,27 @@
   },
   {
    "age_h": null,
-   "rows": 8456,
+   "rows": 8457,
    "source": "feed:treasury_debt_to_penny",
    "verdict": "OK",
-   "why": "8456 rows to 2026-12-16T00:00"
+   "why": "8457 rows to 2026-12-17T00:00"
   },
   {
    "age_h": null,
-   "rows": 16866,
+   "rows": 16870,
    "source": "feed:treasury_operating_cash",
    "verdict": "OK",
-   "why": "16866 rows to 2026-12-16T00:00"
+   "why": "16870 rows to 2026-12-17T00:00"
   },
   {
-   "age_h": 5.0,
-   "rows": 197674,
+   "age_h": 0.1,
+   "rows": 197686,
    "source": "fred_alfred",
    "verdict": "OK",
    "why": "39/39 series ok"
   },
   {
-   "age_h": 0.6,
+   "age_h": 2.1,
    "path": "automation_intelligence/provider_collection_v1/latest/fred.json",
    "rows": 19,
    "source": "provider:fred",
@@ -736,7 +736,7 @@
    "why": "19 rows"
   },
   {
-   "age_h": 0.5,
+   "age_h": 2.1,
    "path": "automation_intelligence/provider_collection_v1/latest/massive.json",
    "rows": 20000,
    "source": "provider:massive",
@@ -744,7 +744,7 @@
    "why": "20000 rows"
   },
   {
-   "age_h": 21.7,
+   "age_h": 23.2,
    "path": "automation_intelligence/cl_lab/external_data_fabric.json",
    "rows": 47917,
    "source": "provider:tiingo",
@@ -752,71 +752,71 @@
    "why": "47917 rows"
   },
   {
-   "age_h": 0.1,
+   "age_h": 1.1,
    "rows": 2410,
    "source": "sec_edgar",
    "verdict": "OK",
    "why": "2410 filings"
   },
   {
-   "age_h": 5.0,
+   "age_h": 0.0,
    "source": "workflow:cl-lab.yml",
    "verdict": "OK",
-   "why": "last success 5.0 h ago"
+   "why": "last success 0.0 h ago"
+  },
+  {
+   "age_h": 5.2,
+   "source": "workflow:databento-depth-corpus.yml",
+   "verdict": "OK",
+   "why": "last success 5.2 h ago"
   },
   {
    "age_h": 3.6,
-   "source": "workflow:databento-depth-corpus.yml",
+   "source": "workflow:depth-vault.yml",
    "verdict": "OK",
    "why": "last success 3.6 h ago"
   },
   {
+   "age_h": 23.2,
+   "source": "workflow:external-data-fabric.yml",
+   "verdict": "OK",
+   "why": "last success 23.2 h ago"
+  },
+  {
+   "age_h": 1.8,
+   "source": "workflow:native-five-research.yml",
+   "verdict": "OK",
+   "why": "last success 1.8 h ago"
+  },
+  {
+   "age_h": 2.4,
+   "source": "workflow:native-provider-access.yml",
+   "verdict": "OK",
+   "why": "last success 2.4 h ago"
+  },
+  {
+   "age_h": 3.0,
+   "source": "workflow:official-economic-events.yml",
+   "verdict": "OK",
+   "why": "last success 3.0 h ago"
+  },
+  {
    "age_h": 2.0,
-   "source": "workflow:depth-vault.yml",
+   "source": "workflow:provider-exhaustive-collection.yml",
    "verdict": "OK",
    "why": "last success 2.0 h ago"
   },
   {
-   "age_h": 21.7,
-   "source": "workflow:external-data-fabric.yml",
-   "verdict": "OK",
-   "why": "last success 21.7 h ago"
-  },
-  {
-   "age_h": 0.2,
-   "source": "workflow:native-five-research.yml",
-   "verdict": "OK",
-   "why": "last success 0.2 h ago"
-  },
-  {
-   "age_h": 0.8,
-   "source": "workflow:native-provider-access.yml",
-   "verdict": "OK",
-   "why": "last success 0.8 h ago"
-  },
-  {
-   "age_h": 1.4,
-   "source": "workflow:official-economic-events.yml",
-   "verdict": "OK",
-   "why": "last success 1.4 h ago"
-  },
-  {
-   "age_h": 0.4,
-   "source": "workflow:provider-exhaustive-collection.yml",
-   "verdict": "OK",
-   "why": "last success 0.4 h ago"
-  },
-  {
-   "age_h": 0.1,
+   "age_h": 1.1,
    "source": "workflow:sec-edgar-data.yml",
    "verdict": "OK",
-   "why": "last success 0.1 h ago"
+   "why": "last success 1.1 h ago"
   },
   {
-   "age_h": 146.5,
+   "age_h": 148.1,
    "source": "workflow:tests.yml",
    "verdict": "OK",
-   "why": "last success 146.5 h ago (no freshness bound: event-driven)"
+   "why": "last success 148.1 h ago (no freshness bound: event-driven)"
   }
  ]
 }

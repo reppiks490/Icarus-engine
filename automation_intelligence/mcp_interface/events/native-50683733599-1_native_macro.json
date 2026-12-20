@@ -1,0 +1,100 @@
+{
+  "at_utc": "2026-12-20T21:46:57.430569Z",
+  "category": "AUDIT",
+  "event_id": "native-50683733599-1-native-macro",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "code_revision": "1a01a24b83c6fc584c96cff210aff8d5fa9edd2b",
+      "evidence_sha256": "1d1f3310ddf3ccd6ee53198c28b2785165f4553c049a95ea28e1a3afc55e5c91",
+      "measurement": {
+        "gaps": [
+          "Release titles establish publication, not macro surprise or causal impact.",
+          "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+          "No consensus estimates acquired; economic surprise remains unknown."
+        ],
+        "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+        "releases": [
+          {
+            "published_epoch": 1797602400.0,
+            "retrieval_finished": 1797803217.03012,
+            "retrieval_started": 1797803216.5134456,
+            "source": "ECB",
+            "source_url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+            "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)"
+          },
+          {
+            "published_epoch": 1797584400.0,
+            "retrieval_finished": 1797803217.03012,
+            "retrieval_started": 1797803216.5134456,
+            "source": "ECB",
+            "source_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+            "title": "ECB wage tracker at 2.7% in 2027"
+          },
+          {
+            "published_epoch": 1797606124.0,
+            "retrieval_finished": 1797803217.1780248,
+            "retrieval_started": 1797803217.030361,
+            "source": "BLS",
+            "source_url": "https://www.bls.gov/bls/",
+            "title": "Major Economic Indicators Latest Numbers"
+          }
+        ],
+        "series": [
+          {
+            "change": 0.08999999999999986,
+            "date": "2026-12-17",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-16",
+            "series": "DGS10",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+            "value": 4.99
+          },
+          {
+            "change": 0.09999999999999964,
+            "date": "2026-12-17",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-16",
+            "series": "DGS2",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+            "value": 4.81
+          },
+          {
+            "change": -0.042999999999992156,
+            "date": "2026-12-11",
+            "freshness": "STALE",
+            "prior_date": "2026-12-10",
+            "series": "DTWEXBGS",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+            "value": 125.1602
+          }
+        ],
+        "status": "VERIFIED",
+        "summary": "3 dated official release headlines; 3 daily macro series measured."
+      }
+    }
+  ],
+  "execution_authorized": false,
+  "interpretation_authority": "UNVERIFIED_MODEL_INFERENCE",
+  "oracle": {
+    "finding": "3 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "paths": [
+    "automation_intelligence/native_research_v1/cycles/native-50683733599-1/evidence.json",
+    "automation_intelligence/native_research_v1/cycles/native-50683733599-1/macro.json"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "MEDIUM",
+  "source": "MACRO_AUTOMATION",
+  "status": "VERIFIED",
+  "summary": "3 dated official release headlines; 3 daily macro series measured.",
+  "supermesh_x": {
+    "finding": "3 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "surface": [
+    "macro native research"
+  ],
+  "worker": "GITHUB_NATIVE_RESEARCH_V1"
+}

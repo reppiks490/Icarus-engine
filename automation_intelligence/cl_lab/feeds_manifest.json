@@ -9,18 +9,18 @@
    "integrity": {
     "dup_index": 0,
     "first": "2026-10-01T18:50:00+00:00",
-    "last": "2026-12-20T00:00:00+00:00",
+    "last": "2026-12-20T07:00:00+00:00",
     "max_gap_minutes": 5.0,
     "non_monotonic": 0,
     "nonpositive": 0,
     "ohlc_violations": 0,
-    "rows": 22815
+    "rows": 22899
    },
    "kind": "coinbase",
    "name": "btcusd_cb_5m",
    "notes": [],
    "requests": null,
-   "sha256": "8b832d86704f65e77d05aff6b72388dceb1dec8b6296e57fd3c278ece91139f2",
+   "sha256": "9e1019b0fecccc92f87d0597c9a41e9b269d7771d56c8fc9100f5236b1293912",
    "source": null,
    "status": "ok"
   },
@@ -29,20 +29,18 @@
    "integrity": {
     "dup_index": 0,
     "first": "2024-09-01T00:00:00+00:00",
-    "last": "2026-12-18T23:55:00+00:00",
+    "last": "2026-12-19T23:55:00+00:00",
     "max_gap_minutes": 5.0,
     "non_monotonic": 0,
     "nonpositive": 0,
     "ohlc_violations": 0,
-    "rows": 241632
+    "rows": 241920
    },
    "kind": "binance",
    "name": "btcusdt_5m",
-   "notes": [
-    "2026-12-19: HTTP 404 for https://data.binance.vision/data/spot/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2026-12-19.zip"
-   ],
+   "notes": [],
    "requests": 1,
-   "sha256": "5ad5826c1687aefe4990ee5839aa20c5d60ab6e955232a761d7ac73897120a91",
+   "sha256": "e93fc53684db65c4feb10dd3a2a7e92ae51bf7986500667ec199dfab4f2a5f07",
    "source": null,
    "status": "ok"
   },
@@ -132,37 +130,70 @@
    "status": "ok"
   },
   "cftc_disaggregated_all": {
-   "error": "FeedError: HTTP 503 for https://publicreporting.cftc.gov/resource/72hh-3qpy.json?%24order=report_date_as_yyyy_mm_dd%2Ccftc_contract_market_code&%24limit=50000&%24offset=0&%24where=report_date_as_yyyy_mm_dd+%3E%3D+%272026-11-11T00%3A00%3A00.000%27",
+   "error": null,
    "integrity": {
-    "rows": 0
+    "contracts": 666,
+    "duplicate_records": 0,
+    "first": "2006-06-13T00:00:00",
+    "last": "2026-12-16T00:00:00",
+    "missing_codes": 0,
+    "missing_dates": 0,
+    "report_dates": 1072,
+    "rows": 188998
    },
    "kind": "cftc_report",
    "name": "cftc_disaggregated_all",
-   "sha256": null,
+   "notes": [
+    "report=disaggregated",
+    "revision_window_start=2026-11-11"
+   ],
+   "requests": null,
+   "sha256": "04aa050b5db5ae227c12aa4684f18908e5ff67fb24e8c0e8a5b810281210acbc",
    "source": null,
-   "status": "error"
+   "status": "ok"
   },
   "cftc_tff_all": {
-   "error": "FeedError: HTTP 503 for https://publicreporting.cftc.gov/resource/gpe5-46if.json?%24order=report_date_as_yyyy_mm_dd%2Ccftc_contract_market_code&%24limit=50000&%24offset=0&%24where=report_date_as_yyyy_mm_dd+%3E%3D+%272026-11-11T00%3A00%3A00.000%27",
+   "error": null,
    "integrity": {
-    "rows": 0
+    "contracts": 152,
+    "duplicate_records": 0,
+    "first": "2006-06-13T00:00:00",
+    "last": "2026-12-16T00:00:00",
+    "missing_codes": 0,
+    "missing_dates": 0,
+    "report_dates": 1072,
+    "rows": 47993
    },
    "kind": "cftc_report",
    "name": "cftc_tff_all",
-   "sha256": null,
+   "notes": [
+    "report=tff",
+    "revision_window_start=2026-11-11"
+   ],
+   "requests": null,
+   "sha256": "39cc338df370715551beac8bcd54bf03b463070a08709c40a24a4194c6ae5f62",
    "source": null,
-   "status": "error"
+   "status": "ok"
   },
   "cftc_tff_nasdaq": {
-   "error": "FeedError: HTTP 503 for https://publicreporting.cftc.gov/resource/gpe5-46if.json?%24where=cftc_contract_market_code%3D%27209742%27+OR+cftc_contract_market_code%3D%27209747%27+OR+cftc_contract_market_code%3D%2720974%2B%27&%24order=report_date_as_yyyy_mm_dd&%24limit=20000",
+   "error": null,
    "integrity": {
-    "rows": 0
+    "contracts": 3,
+    "duplicate_records": 0,
+    "first": "2006-06-13T00:00:00",
+    "last": "2026-12-16T00:00:00",
+    "missing_codes": 0,
+    "missing_dates": 0,
+    "report_dates": 1072,
+    "rows": 2254
    },
    "kind": "cftc",
    "name": "cftc_tff_nasdaq",
-   "sha256": null,
+   "notes": [],
+   "requests": 1,
+   "sha256": "55e9d3f89a61bc7b5c5e1f2c71e1c91220874f97390aaec9aa121116e4d09e1d",
    "source": null,
-   "status": "error"
+   "status": "ok"
   },
   "databento_6a_5m": {
    "continuous_symbol": "6A.v.0",
@@ -951,20 +982,18 @@
    "integrity": {
     "dup_index": 0,
     "first": "2024-09-01T00:00:00+00:00",
-    "last": "2026-12-18T23:55:00+00:00",
+    "last": "2026-12-19T23:55:00+00:00",
     "max_gap_minutes": 5.0,
     "non_monotonic": 0,
     "nonpositive": 0,
     "ohlc_violations": 0,
-    "rows": 241632
+    "rows": 241920
    },
    "kind": "binance",
    "name": "ethusdt_5m",
-   "notes": [
-    "2026-12-19: HTTP 404 for https://data.binance.vision/data/spot/daily/klines/ETHUSDT/5m/ETHUSDT-5m-2026-12-19.zip"
-   ],
+   "notes": [],
    "requests": 1,
-   "sha256": "0d7d742947feb8c6bc0c91ec0fc942ebd61969c357caadff1a8b67aa4e905add",
+   "sha256": "3c04f1a64a3f48f4fe1d4b1cb49832ea02db125310d1dba23a825a43f0f2225c",
    "source": null,
    "status": "ok"
   },
@@ -980,21 +1009,15 @@
    "status": "error"
   },
   "fred_dgs10": {
-   "error": null,
+   "error": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
    "integrity": {
-    "dup_index": 0,
-    "first": "1962-01-02T00:00:00",
-    "last": "2026-12-17T00:00:00",
-    "non_monotonic": 0,
-    "rows": 16948
+    "rows": 0
    },
    "kind": "fred",
    "name": "fred_dgs10",
-   "notes": [],
-   "requests": 1,
-   "sha256": "be68e18e3f84340060472f283819420eb85837bd86ef561382fbbe04533644e8",
+   "sha256": null,
    "source": null,
-   "status": "ok"
+   "status": "error"
   },
   "fred_dgs2": {
    "error": "FeedError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
@@ -1119,6 +1142,6 @@
    "status": "ok"
   }
  },
- "generated_at": "2026-12-20T00:01:20.064635+00:00",
+ "generated_at": "2026-12-20T07:04:27.160539+00:00",
  "schema": "cl_lab.feeds.manifest/1"
 }

@@ -1,0 +1,94 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "FRED DGS10: unavailable (HTTPError)",
+    "FRED DGS2: unavailable (HTTPError)",
+    "FRED DTWEXBGS: unavailable (HTTPError)",
+    "Release titles establish publication, not macro surprise or causal impact.",
+    "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+    "No consensus estimates acquired; economic surprise remains unknown."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "d4db4a73f3b631c9c287b80899b424edc8edc03d",
+  "completed_at_utc": "2026-12-20T18:22:31.375983Z",
+  "event_paths": [
+    "automation_intelligence/mcp_interface/events/native-50662064279-1_native_macro.json"
+  ],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-50662064279-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "55eaae3e54f05ee1cb043a97555db08a66595d652fab258022b4e9d7e6bf462f",
+  "lane": "macro",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "model": "Qwen/Qwen3-1.7B-GGUF@90862c4:Q8_0",
+    "payload": {
+      "conflicts": [],
+      "data_gaps": [],
+      "execution_authorized": false,
+      "lane": "macro",
+      "net_new_delta": "LOCAL_NEXT_TEST_SELECTION",
+      "summary": "Does the next official release change the daily macro context?"
+    },
+    "response_id": "local-3dc1754c694e11cb5673d914",
+    "status": "GENERATED"
+  },
+  "measurements": {
+    "gaps": [
+      "FRED DGS10: unavailable (HTTPError)",
+      "FRED DGS2: unavailable (HTTPError)",
+      "FRED DTWEXBGS: unavailable (HTTPError)",
+      "Release titles establish publication, not macro surprise or causal impact.",
+      "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+      "No consensus estimates acquired; economic surprise remains unknown."
+    ],
+    "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+    "releases": [
+      {
+        "published_epoch": 1797539400.0,
+        "retrieval_finished": 1797790944.2983396,
+        "retrieval_started": 1797790944.2035587,
+        "source": "FED",
+        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+        "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy"
+      },
+      {
+        "published_epoch": 1797602400.0,
+        "retrieval_finished": 1797790945.0955575,
+        "retrieval_started": 1797790944.2985964,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+        "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)"
+      },
+      {
+        "published_epoch": 1797584400.0,
+        "retrieval_finished": 1797790945.0955575,
+        "retrieval_started": 1797790944.2985964,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+        "title": "ECB wage tracker at 2.7% in 2027"
+      },
+      {
+        "published_epoch": 1797606124.0,
+        "retrieval_finished": 1797790945.3505867,
+        "retrieval_started": 1797790945.0957713,
+        "source": "BLS",
+        "source_url": "https://www.bls.gov/bls/",
+        "title": "Major Economic Indicators Latest Numbers"
+      }
+    ],
+    "series": [],
+    "status": "VERIFIED",
+    "summary": "4 dated official release headlines; 0 daily macro series measured."
+  },
+  "outcome": "MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-50649193815-1/macro.json",
+  "run_id": "native-50662064279-1-macro",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-20T18:22:25.749649Z",
+  "substantive_work_performed": true,
+  "summary": "4 dated official release headlines; 0 daily macro series measured.",
+  "worker": "GITHUB_ACTIONS"
+}

@@ -1,18 +1,18 @@
 {
   "catalog": {
-    "asset_datasets_collected": 1,
+    "asset_datasets_collected": 0,
     "asset_templates": 109,
     "assets": 6771,
-    "collected_operations": 4,
+    "collected_operations": 3,
     "denied_operations": 3,
     "operations": 230,
-    "pending_pages": 2402,
+    "pending_pages": 2393,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 0
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-22T08:54:40.099179+00:00",
+  "completed_at_utc": "2026-12-22T16:50:41.767508+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
@@ -22,38 +22,23 @@
       "blocked": [
         {
           "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/historical-market-capitalization"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/full"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/balance-sheet-statement"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/light"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/dividend-adjusted"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/non-split-adjusted"
-        },
-        {
-          "asset_specific": true,
           "failure_code": "CACHED_EXCHANGE_BINDING_BLOCKED",
-          "operation": "fmp:get:/batch-exchange-quote"
+          "operation": "fmp:get:/holidays-by-exchange"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/institutional-ownership/symbol-positions-summary"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/batch-quote-short"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/key-executives"
         },
         {
           "asset_specific": true,
@@ -63,7 +48,17 @@
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/full"
+          "operation": "fmp:get:/key-metrics"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/balance-sheet-statement-ttm"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/key-metrics-ttm"
         },
         {
           "asset_specific": true,
@@ -73,7 +68,17 @@
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/balance-sheet-statement-as-reported"
+          "operation": "fmp:get:/levered-discounted-cash-flow"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/cash-flow-statement"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/market-capitalization"
         },
         {
           "asset_specific": true,
@@ -83,7 +88,17 @@
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/light"
+          "operation": "fmp:get:/market-capitalization-batch"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/batch-aftermarket-quote"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "402",
+          "operation": "fmp:get:/news/crypto"
         },
         {
           "asset_specific": true,
@@ -93,32 +108,17 @@
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/batch-quote"
+          "operation": "fmp:get:/news/forex"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/income-statement-ttm"
+          "operation": "fmp:get:/cash-flow-statement-as-reported"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
-          "operation": "fmp:get:/historical-price-eod/non-split-adjusted"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/insider-trading/statistics"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/balance-sheet-statement-growth"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "402",
-          "operation": "fmp:get:/institutional-ownership/extract-analytics/holder"
+          "operation": "fmp:get:/news/press-releases"
         }
       ],
       "collected_pages": 0,
@@ -134,7 +134,7 @@
   },
   "raw_payloads_public": false,
   "requests": 19,
-  "run_id": "providers-51014394947-1-fmp",
+  "run_id": "providers-51112553778-1-fmp",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-22T08:50:39.957085+00:00"
+  "started_at_utc": "2026-12-22T16:46:40.644646+00:00"
 }

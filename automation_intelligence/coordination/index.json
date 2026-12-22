@@ -5396,37 +5396,37 @@
       "cooperates_with": [],
       "coordination_mode": "independent",
       "declared_paths": [
-        "research/nq_1m_20mha_cap_sensitivity_2026-12-22.json",
-        "research/nq_1m_daily_risk_ratio_diagnostic.py",
-        "research/nq_1m_daily_risk_ratio_diagnostic_2026-12-22.json",
-        "handoffs/2026-12-22_nq_1m_daily_risk_ratio_diagnostic.md",
-        "handoffs/2026-12-22_cross_source_research_followup.md",
         "README.md",
+        "research/mnq_5m_continuation_pullback.py",
+        "research/mnq_5m_continuation_pullback.json",
+        "research/mnq_5m_continuation_trade_ledger.csv",
+        "research/test_mnq_5m_continuation_ledger_format.py",
+        "handoffs/2026-12-22_mnq_5m_continuation_pullback.md",
         "handoffs/codex-20261222-pine-cross-source-research-worklog.md"
       ],
       "declared_targets": [
         {
-          "path": "research/nq_1m_20mha_cap_sensitivity_2026-12-22.json",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "research/nq_1m_daily_risk_ratio_diagnostic.py",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "research/nq_1m_daily_risk_ratio_diagnostic_2026-12-22.json",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "handoffs/2026-12-22_nq_1m_daily_risk_ratio_diagnostic.md",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "handoffs/2026-12-22_cross_source_research_followup.md",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
           "path": "README.md",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/mnq_5m_continuation_pullback.py",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/mnq_5m_continuation_pullback.json",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/mnq_5m_continuation_trade_ledger.csv",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/test_mnq_5m_continuation_ledger_format.py",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "handoffs/2026-12-22_mnq_5m_continuation_pullback.md",
           "repo": "reppiks490/pine-script-holy-grail"
         },
         {
@@ -5437,49 +5437,50 @@
       "dependencies": [
         "constraint:no-live-broker-arming",
         "constraint:no-provider-spend-or-secret-access",
-        "preserve:preexisting-icarus-engine-dirty-files"
+        "external:TradingView-compile-and-emulator-parity-unverified",
+        "external:no-untouched-NQ-MNQ-1m-holdout"
       ],
       "goal": "Continue source-qualified Pine strategy research for regular-candle NQ/MNQ entries with confirmed higher-timeframe HA context; audit recent and high-resolution evidence without overstating edge.",
       "home_repo": "reppiks490/pine-script-holy-grail",
-      "last_event_at_utc": "2026-12-22T10:46:47Z",
-      "latest_summary": "Add the derived 20m-HA target/risk sensitivity JSON consumed by the new daily-ratio diagnostic, so the ratios are reproducible from the published aggregate without republishing raw market bars.",
+      "last_event_at_utc": "2026-12-22T12:38:40Z",
+      "latest_summary": "A final run from pine-script-holy-grail main exposed CRLF regeneration in the continuation CSV. The writer now explicitly emits LF, and a new regression checks the writer and output artifact. Test-first red was reproduced; after the fix the complete suite passes 11/11 and git diff --check is clean. The continuation replay metrics are unchanged; it remains a rejected MNQ 5m proxy, not NQ 1m evidence. Pine repo commit 786c8d97612cd7e9ced03aba7ae46bdb7e25b178 is pushed to main; seven affected result/document paths were read back from origin and matched. Current Pine is unchanged from daf09e36; hash b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b. No raw data was committed. TradingView compilation/native emulator parity remain unverified.",
       "latest_type": "UPDATE",
       "model_family": "codex",
-      "phase": "pine-session-parity-and-risk-audit",
+      "phase": "continuation-ledger-reproducibility",
       "pr": null,
       "reclaimable": false,
       "reserved_paths": [
-        "research/nq_1m_20mha_cap_sensitivity_2026-12-22.json",
-        "research/nq_1m_daily_risk_ratio_diagnostic.py",
-        "research/nq_1m_daily_risk_ratio_diagnostic_2026-12-22.json",
-        "handoffs/2026-12-22_nq_1m_daily_risk_ratio_diagnostic.md",
-        "handoffs/2026-12-22_cross_source_research_followup.md",
         "README.md",
+        "research/mnq_5m_continuation_pullback.py",
+        "research/mnq_5m_continuation_pullback.json",
+        "research/mnq_5m_continuation_trade_ledger.csv",
+        "research/test_mnq_5m_continuation_ledger_format.py",
+        "handoffs/2026-12-22_mnq_5m_continuation_pullback.md",
         "handoffs/codex-20261222-pine-cross-source-research-worklog.md"
       ],
       "reserved_targets": [
         {
-          "path": "research/nq_1m_20mha_cap_sensitivity_2026-12-22.json",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "research/nq_1m_daily_risk_ratio_diagnostic.py",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "research/nq_1m_daily_risk_ratio_diagnostic_2026-12-22.json",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "handoffs/2026-12-22_nq_1m_daily_risk_ratio_diagnostic.md",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
-          "path": "handoffs/2026-12-22_cross_source_research_followup.md",
-          "repo": "reppiks490/pine-script-holy-grail"
-        },
-        {
           "path": "README.md",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/mnq_5m_continuation_pullback.py",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/mnq_5m_continuation_pullback.json",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/mnq_5m_continuation_trade_ledger.csv",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "research/test_mnq_5m_continuation_ledger_format.py",
+          "repo": "reppiks490/pine-script-holy-grail"
+        },
+        {
+          "path": "handoffs/2026-12-22_mnq_5m_continuation_pullback.md",
           "repo": "reppiks490/pine-script-holy-grail"
         },
         {
@@ -6058,7 +6059,7 @@
     "stale": 103,
     "terminal": 62
   },
-  "generated_at_utc": "2026-12-22T10:47:53.970295Z",
+  "generated_at_utc": "2026-12-22T15:11:33.654036Z",
   "owner_status": {
     "claude": {
       "active": false,

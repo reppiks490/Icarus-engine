@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
 import json
 import math
 import os
@@ -29,6 +28,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 from icarus_engine.federation_watch_policy import load_policy
+from icarus_engine.federation_event_contract import scan as scan_events
 from icarus_engine.timeutil import parse_aware_utc
 
 from .heartbeat_delivery import PACKET_PATH as PEER, WINDOW, collect_heartbeat_delivery
@@ -139,68 +139,16 @@ def packet_age(root, now):
 
 
 def malformed_events(root):
-    try:
-        with open(os.path.join(root, "automation_intelligence/mcp_interface/contract.json")) as f:
-            producer = json.load(f)
-        with open(os.path.join(root, "automation_intelligence/mcp_interface/icarus_consumer_contract.json")) as f:
-            consumer = json.load(f)
-    except (OSError, ValueError):
+    """Apply the shared event contract before consumer source eligibility."""
+    result = scan_events(root)
+    if result["unreadable"]:
         return ["contract unreadable"]
-    d = os.path.join(root, EVENTS)
-    if not os.path.isdir(d):
+    if result["events_missing"]:
         return ["events directory missing"]
-    try:
-        names = sorted(os.listdir(d))
-    except OSError:
-        return ["events directory unreadable"]
-    if not isinstance(producer, dict) or not isinstance(consumer, dict):
-        return ["contract unreadable: expected producer and consumer objects"]
-
-    required = producer.get("required_fields")
-    sources = consumer.get("accepted_sources")
-    validation = consumer.get("event_validation", {})
-    if not isinstance(validation, dict):
-        return ["contract unreadable: invalid event_validation"]
-    legacy_shas = validation.get("legacy_relaxed_blob_shas", [])
-    for key, values in (("required_fields", required), ("accepted_sources", sources),
-                        ("legacy_relaxed_blob_shas", legacy_shas)):
-        if (not isinstance(values, list) or
-                not all(isinstance(item, str) and item.strip() for item in values)):
-            return [f"contract unreadable: invalid {key}"]
-    if not required or not sources:
-        return ["contract unreadable: required_fields and accepted_sources must be nonempty"]
-    req = set(required)
-    accepted = {source.strip().upper() for source in sources}
-    legacy = {sha.lower() for sha in legacy_shas}
-    bad = []
-    for name in names:
-        if not name.endswith(".json"):
-            continue
-        p = os.path.join(d, name)
-        try:
-            with open(p, "rb") as event_file:
-                raw = event_file.read()
-        except OSError:
-            bad.append(f"{name}: unreadable")
-            continue
-        blob = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
-        try:
-            ev = json.loads(raw)
-        except ValueError:
-            bad.append(f"{name}: invalid JSON")
-            continue
-        if not isinstance(ev, dict):
-            bad.append(f"{name}: invalid event shape")
-            continue
-        source = ev.get("source")
-        source = source.strip().upper() if isinstance(source, str) else ""
-        if source and source not in accepted:
-            continue
-        missing = req.difference(ev)
-        if not source:
-            missing.add("source")
-        if missing and blob not in legacy:
-            bad.append(f"{name}: missing {','.join(sorted(missing))}")
+    bad = list(result["problems"])
+    for record in result["events"]:
+        if record["reasons"]:
+            bad.append(f"{record['name']}: {'; '.join(record['reasons'])}")
     return bad
 
 

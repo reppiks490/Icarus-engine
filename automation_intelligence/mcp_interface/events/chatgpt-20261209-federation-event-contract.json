@@ -1,0 +1,30 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "chatgpt-20261209-federation-event-contract",
+  "at_utc": "2026-12-09T18:30:39Z",
+  "category": "REPAIR",
+  "status": "OFFLINE_VERIFIED",
+  "severity": "LOW",
+  "summary": "Integrate source-independent event validation with current federation monitoring, preserving fail-closed contract parsing and the exact legacy exemptions.",
+  "surface": ["Federation event corpus", "CL federation monitor"],
+  "source": "CHATGPT_CODEX",
+  "paths": [
+    "icarus_engine/federation_event_contract.py",
+    "cl_lab/watch.py",
+    "tests/test_mcp_federation_event_corpus.py",
+    "tests_cl/test_watch.py"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "source_commit": "775eb55c28f94fd9b85b3220ffb9842f49b0a168",
+      "prior_design": "reppiks490/Icarus-engine#307@d14dfe530c0db42c254c404adbf288661afcf0d3",
+      "failing_first": "Seven focused cases failed on current main: unlisted authority/category, strict-field scope, ambiguous or nonfinite JSON, and duplicate contract fields.",
+      "verification": "104 focused offline cases and 3 subtests passed across monitor, corpus, workflow delivery, heartbeat replay, contract comparison and MCP provenance tests.",
+      "historical_corpus": "All 3639 pre-existing event files passed; the same four exact legacy Git blobs were observed. No historical event or contract changed.",
+      "remaining_gate": "Independent review and hosted checks on the eventual published commit remain pending. This record is not operational delivery or research-performance evidence."
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false
+}

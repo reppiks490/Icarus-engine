@@ -244,7 +244,9 @@ def test_malformed_scan_honours_contract_and_exact_legacy(tmp_path):
     (mi / "icarus_consumer_contract.json").write_text(json.dumps({
         "accepted_sources": ["FLOW_AUTOMATION", "OMEGA_AUTOMATION", "AION_AUTOMATION"],
         "event_validation": {"legacy_relaxed_blob_shas": [_blob(legacy)]}}))
-    assert watch.malformed_events(str(tmp_path)) == ["b.json: missing at_utc,surface"]
+    assert watch.malformed_events(str(tmp_path)) == [
+        "b.json: missing at_utc,surface", "o.json: missing at_utc,surface",
+    ]
 
 
 def test_invalid_numeric_evidence_cannot_report_green():
@@ -314,7 +316,7 @@ def test_event_scan_reports_unattributable_and_nonobject_records(tmp_path):
         (events / f"{name}.json").write_text(json.dumps(value))
     assert watch.malformed_events(str(tmp_path)) == [
         "array.json: invalid event shape", "blank.json: missing source",
-        "missing.json: missing at_utc,source",
+        "missing.json: missing at_utc,source", "unknown.json: missing at_utc",
     ]
 
 

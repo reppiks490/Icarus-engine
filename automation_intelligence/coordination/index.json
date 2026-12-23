@@ -1803,25 +1803,79 @@
       "branch": "main",
       "cooperates_with": [],
       "coordination_mode": "independent",
-      "declared_paths": [],
-      "declared_targets": [],
+      "declared_paths": [
+        "icarus_engine/dashboard.html",
+        "mobile/App.tsx",
+        "mobile/src/api.ts",
+        "icarus_mobile_gateway/server.py",
+        "icarus_mobile_gateway/browser_observer.py"
+      ],
+      "declared_targets": [
+        {
+          "path": "icarus_engine/dashboard.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "mobile/App.tsx",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "mobile/src/api.ts",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_mobile_gateway/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_mobile_gateway/browser_observer.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
       "dependencies": [
         "external:owner-pc-and-phone-pairing",
         "external:Expo-project-link-and-signing-access"
       ],
       "goal": "Make the existing live ICARUS dashboard accessible on the owner's phone via the current secure read-only mobile path, and build/package the existing native mobile app where authorized.",
       "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-22T20:05:23Z",
-      "latest_summary": "Narrow the release evidence: the latest exact-main CI run has no uploaded artifacts and the GitHub Releases endpoint is empty. This establishes no installable release from those checked surfaces; it does not claim that every possible EAS build record was enumerated.",
-      "latest_type": "UPDATE",
+      "last_event_at_utc": "2026-12-23T03:36:14Z",
+      "latest_summary": "Source audit is complete. The full desktop dashboard remains private because it contains admin-token controls. Use the existing native mobile dashboard through the read-only gateway; the gateway-hosted /observe browser view is limited to cached telemetry. No source, Site, gateway, build, pairing, or runtime changes were made. The owner-PC device is not connected to this Cloud workspace, the gateway hostname is unavailable here, and the EAS project link is absent.",
+      "latest_type": "HANDOFF",
       "model_family": "openai",
       "phase": "owner-device-pairing",
       "pr": null,
-      "reclaimable": true,
-      "reserved_paths": [],
-      "reserved_targets": [],
+      "reclaimable": false,
+      "reserved_paths": [
+        "icarus_engine/dashboard.html",
+        "mobile/App.tsx",
+        "mobile/src/api.ts",
+        "icarus_mobile_gateway/server.py",
+        "icarus_mobile_gateway/browser_observer.py"
+      ],
+      "reserved_targets": [
+        {
+          "path": "icarus_engine/dashboard.html",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "mobile/App.tsx",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "mobile/src/api.ts",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_mobile_gateway/server.py",
+          "repo": "reppiks490/Icarus"
+        },
+        {
+          "path": "icarus_mobile_gateway/browser_observer.py",
+          "repo": "reppiks490/Icarus"
+        }
+      ],
       "session_id": "chatgpt-20261222-live-mobile-dashboard",
-      "stale": true,
+      "stale": false,
       "status": "active"
     },
     {
@@ -6045,10 +6099,10 @@
   "counts": {
     "active": 105,
     "collisions": 0,
-    "stale": 105,
+    "stale": 104,
     "terminal": 62
   },
-  "generated_at_utc": "2026-12-23T00:57:43.829759Z",
+  "generated_at_utc": "2026-12-23T06:53:01.313347Z",
   "owner_status": {
     "claude": {
       "active": false,

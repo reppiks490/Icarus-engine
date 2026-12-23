@@ -1,27 +1,45 @@
 {
   "catalog": {
-    "asset_datasets_collected": 2,
+    "asset_datasets_collected": 1,
     "asset_templates": 162,
     "assets": 76109,
-    "collected_operations": 10,
+    "collected_operations": 9,
     "denied_operations": 0,
     "operations": 185,
-    "pending_pages": 2470,
+    "pending_pages": 2473,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 4
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-23T02:24:47.603009+00:00",
+  "completed_at_utc": "2026-12-23T09:59:24.795965+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
   "providers": {
     "twelve": {
-      "archive_status": [
-        "ENCRYPTED_AES256_GCM"
-      ],
+      "archive_status": [],
       "blocked": [
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "twelve:get:/exp"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "400",
+          "operation": "twelve:get:/quote"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "400",
+          "operation": "twelve:get:/eod"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/recommendations"
+        },
         {
           "asset_specific": true,
           "failure_code": "404",
@@ -29,79 +47,94 @@
         },
         {
           "asset_specific": true,
-          "failure_code": "404",
-          "operation": "twelve:get:/percent_b"
+          "failure_code": "403",
+          "operation": "twelve:get:/revenue_estimate"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "twelve:get:/pivot_points_hl"
+          "operation": "twelve:get:/eps_revisions"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/plus_di"
+          "operation": "twelve:get:/roc"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/plus_dm"
+          "operation": "twelve:get:/floor"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/ppo"
+          "operation": "twelve:get:/rocp"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/eps_trend"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/press_releases"
+          "operation": "twelve:get:/rocr"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "twelve:get:/t3ma"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "twelve:get:/rocr100"
         },
         {
           "asset_specific": true,
           "failure_code": "400",
-          "operation": "twelve:get:/price"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "twelve:get:/price_target"
+          "operation": "twelve:get:/etfs/list"
         },
         {
           "asset_specific": true,
           "failure_code": "404",
-          "operation": "twelve:get:/ema"
+          "operation": "twelve:get:/rsi"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "twelve:get:/profile"
+          "operation": "twelve:get:/fund_holders"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/rvol"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "twelve:get:/etfs/world"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "twelve:get:/sar"
         }
       ],
-      "collected_pages": 9,
-      "collected_rows": 5319,
+      "collected_pages": 0,
+      "collected_rows": 0,
       "credential_present": true,
       "endpoint_count": 185,
       "requests": 20,
       "research_features": [],
-      "status": "COLLECTED_PARTIAL",
-      "substantive_work_performed": true,
-      "verified_operations": [
-        "twelve:get:/bonds",
-        "twelve:get:/commodities",
-        "twelve:get:/cryptocurrencies",
-        "twelve:get:/etfs",
-        "twelve:get:/exchanges",
-        "twelve:get:/forex_pairs",
-        "twelve:get:/funds",
-        "twelve:get:/stocks",
-        "twelve:get:/symbol_search"
-      ]
+      "status": "BLOCKED",
+      "substantive_work_performed": false,
+      "verified_operations": []
     }
   },
   "raw_payloads_public": false,
   "requests": 20,
-  "run_id": "providers-51226083599-1-twelve",
+  "run_id": "providers-51302418665-1-twelve",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-23T02:20:03.024945+00:00"
+  "started_at_utc": "2026-12-23T09:54:54.493555+00:00"
 }

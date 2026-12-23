@@ -111,6 +111,9 @@ def rows(data):
 
 
 def bind(op, asset=None):
+    provider = op.get("provider") or op["id"].split(":", 1)[0]
+    if provider not in EXTENDED_PROVIDERS:
+        return _ORIGINAL["bind"](op, asset)
     prepared = {**op, "parameters": []}
     for parameter in op.get("parameters", []):
         prepared["parameters"].append({**parameter, "example": _date_example(parameter.get("example"))})
@@ -134,7 +137,20 @@ def bind(op, asset=None):
 
 
 def seed(db, operations):
+    # Supplemental example bindings are intentionally bounded; native collectors
+    # must retain their catalog fan-out and cached identity semantics.
+    native_operations = []
+    supplemental_operations = []
     for op in operations:
+        provider = op.get("provider") or op["id"].split(":", 1)[0]
+        if provider in EXTENDED_PROVIDERS:
+            supplemental_operations.append(op)
+        else:
+            native_operations.append(op)
+    if native_operations:
+        _ORIGINAL["seed"](db, native_operations)
+
+    for op in supplemental_operations:
         provider = op.get("provider") or op["id"].split(":", 1)[0]
         if provider not in core.PROVIDERS:
             raise ValueError("provider is not admitted")

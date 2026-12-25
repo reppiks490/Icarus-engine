@@ -1,18 +1,18 @@
 {
   "catalog": {
-    "asset_datasets_collected": 32,
+    "asset_datasets_collected": 33,
     "asset_templates": 15,
-    "assets": 27503,
+    "assets": 27516,
     "collected_operations": 10,
     "denied_operations": 0,
     "operations": 29,
-    "pending_pages": 2656,
+    "pending_pages": 2664,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 1
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-24T23:32:42.188456+00:00",
+  "completed_at_utc": "2026-12-25T05:58:36.487625+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
@@ -23,29 +23,14 @@
       ],
       "blocked": [
         {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/funds/{ticker}/metrics"
+          "asset_specific": false,
+          "failure_code": "404",
+          "operation": "tiingo:get:/tiingo/daily"
         },
         {
           "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/distributions"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/funds/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/boats/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
+          "failure_code": "404",
+          "operation": "tiingo:get:/tiingo/daily/{ticker}"
         },
         {
           "asset_specific": true,
@@ -55,12 +40,22 @@
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/funds/{ticker}/metrics"
+          "operation": "tiingo:get:/tiingo/funds/{ticker}"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
+          "operation": "tiingo:get:/tiingo/funds/{ticker}/metrics"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "tiingo:get:/tiingo/daily/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "tiingo:get:/boats/{ticker}"
         },
         {
           "asset_specific": true,
@@ -70,21 +65,11 @@
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/distributions"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/boats/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "tiingo:get:/tiingo/corporate-actions/{ticker}/splits"
+          "operation": "tiingo:get:/boats/{ticker}/prices"
         }
       ],
-      "collected_pages": 8,
-      "collected_rows": 1,
+      "collected_pages": 11,
+      "collected_rows": 28433,
       "credential_present": true,
       "endpoint_count": 29,
       "requests": 20,
@@ -92,13 +77,15 @@
       "status": "COLLECTED_PARTIAL",
       "substantive_work_performed": true,
       "verified_operations": [
-        "tiingo:get:/tiingo/crypto/prices"
+        "tiingo:get:/tiingo/crypto",
+        "tiingo:get:/tiingo/fundamentals/meta",
+        "tiingo:get:/tiingo/fx"
       ]
     }
   },
   "raw_payloads_public": false,
   "requests": 20,
-  "run_id": "providers-51686111943-1-tiingo",
+  "run_id": "providers-51734886184-1-tiingo",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-24T23:28:33.044386+00:00"
+  "started_at_utc": "2026-12-25T05:54:24.424528+00:00"
 }

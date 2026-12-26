@@ -110,8 +110,16 @@ def test_live_icarus_schedule_block_derives_four_runs_and_floor_two():
     assert "reppiks490/Icarus@main" in row["source"]
 
 
-def test_workflow_crons_and_derivation_are_read_from_the_named_file():
-    assert workflow_crons(ROOT / ".github/workflows/restored-five-durability-watchdog.yml") == [
-        "2-52/10 * * * *", "7-57/10 * * * *"]
+def test_watchdog_triggers_cover_every_five_minute_slot_once_in_each_half_day():
+    times = []
+    for expression in workflow_crons(ROOT / ".github/workflows/restored-five-durability-watchdog.yml"):
+        minute, hours, *calendar = expression.split()
+        assert calendar == ["*", "*", "*"]
+        assert minute.isdigit(), "each native trigger must own one minute offset"
+        morning, evening = map(int, hours.split(","))
+        assert evening - morning == 12
+        times.extend(((morning, int(minute)), (evening, int(minute))))
+    expected = [(hour, minute) for hour in range(24) for minute in range(2, 60, 5)]
+    assert sorted(times) == expected
     assert scheduled_runs_per_day(ROOT, "restored-five-durability-watchdog.yml") == 288
     assert scheduled_runs_per_day(ROOT, "missing-workflow.yml") is None

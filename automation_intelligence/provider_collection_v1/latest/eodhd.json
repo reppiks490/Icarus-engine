@@ -1,79 +1,46 @@
 {
   "catalog": {
-    "asset_datasets_collected": 1,
+    "asset_datasets_collected": 2,
     "asset_templates": 28,
     "assets": 200385,
-    "collected_operations": 1,
+    "collected_operations": 2,
     "denied_operations": 1,
     "operations": 88,
-    "pending_pages": 2514,
+    "pending_pages": 2523,
     "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
     "unresolved_operations": 19
   },
   "chatgpt_tokens_used": 0,
   "checkpoint_status": "ENCRYPTED_AES256_GCM",
-  "completed_at_utc": "2026-12-25T20:03:40.413954+00:00",
+  "completed_at_utc": "2026-12-26T00:04:33.555324+00:00",
   "databento_excluded": true,
   "execution_authorized": false,
   "paid_model_calls": 0,
   "providers": {
     "eodhd": {
-      "archive_status": [],
+      "archive_status": [
+        "ENCRYPTED_AES256_GCM"
+      ],
       "blocked": [
         {
-          "asset_specific": false,
-          "failure_code": "402",
-          "operation": "eodhd:get:/exchanges-list"
-        },
-        {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "eodhd:get:/mp/praams/analyse/equity/ticker/{ticker}"
+          "operation": "eodhd:get:/logo-svg/{symbol}"
         },
         {
           "asset_specific": true,
-          "failure_code": "CACHED_EXCHANGE_BINDING_BLOCKED",
+          "failure_code": "423",
           "operation": "eodhd:get:/eod-bulk-last-day/{exchange}"
         },
         {
           "asset_specific": true,
-          "failure_code": "403",
-          "operation": "eodhd:get:/mp/praams/bank/balance_sheet/ticker/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "CACHED_EXCHANGE_BINDING_BLOCKED",
-          "operation": "eodhd:get:/eod-bulk-last-day/{exchange}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "eodhd:get:/mp/praams/bank/income_statement/ticker/{ticker}"
+          "failure_code": "422",
+          "operation": "eodhd:get:/intraday/{ticker}"
         },
         {
           "asset_specific": true,
           "failure_code": "402",
           "operation": "eodhd:get:/eod/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "eodhd:get:/mp/praams/reports/equity/ticker/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "eodhd:get:/mp/praams/reports/equity/ticker/{ticker}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "eodhd:get:/mp/unicornbay/spglobal/comp/{symbol}"
-        },
-        {
-          "asset_specific": true,
-          "failure_code": "403",
-          "operation": "eodhd:get:/exchange-details/{EXCHANGE_CODE}"
         },
         {
           "asset_specific": true,
@@ -87,54 +54,84 @@
         },
         {
           "asset_specific": true,
-          "failure_code": "402",
-          "operation": "eodhd:get:/splits/{ticker}"
+          "failure_code": "403",
+          "operation": "eodhd:get:/logo-svg/{symbol}"
         },
         {
           "asset_specific": true,
-          "failure_code": "402",
-          "operation": "eodhd:get:/exchange-symbol-list/{exchangeCode}"
+          "failure_code": "422",
+          "operation": "eodhd:get:/intraday/{ticker}"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "eodhd:get:/calendar/earnings"
+          "operation": "eodhd:get:/logo/{symbol}"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "eodhd:get:/mp/unicornbay/spglobal/comp/{symbol}"
+          "operation": "eodhd:get:/logo-svg/{symbol}"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "eodhd:get:/calendar/trends"
+          "operation": "eodhd:get:/logo/{symbol}"
         },
         {
           "asset_specific": true,
           "failure_code": "403",
-          "operation": "eodhd:get:/historical-market-cap/{ticker}"
+          "operation": "eodhd:get:/logo/{symbol}"
         },
         {
           "asset_specific": true,
-          "failure_code": "402",
-          "operation": "eodhd:get:/div/{ticker}"
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/country/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/country/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/esg/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/country/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/sector/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/esg/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/praams/analyse/equity/ticker/{ticker}"
         }
       ],
-      "collected_pages": 0,
+      "collected_pages": 1,
       "collected_rows": 0,
       "credential_present": true,
       "endpoint_count": 88,
-      "requests": 18,
+      "requests": 20,
       "research_features": [],
-      "status": "BLOCKED",
+      "status": "COLLECTED_PARTIAL",
       "substantive_work_performed": false,
       "verified_operations": []
     }
   },
   "raw_payloads_public": false,
-  "requests": 18,
-  "run_id": "providers-51838677005-1-eodhd",
+  "requests": 20,
+  "run_id": "providers-51867242494-1-eodhd",
   "schema_version": "icarus-provider-collection-cycle-v1",
-  "started_at_utc": "2026-12-25T19:58:09.246786+00:00"
+  "started_at_utc": "2026-12-25T23:58:46.707449+00:00"
 }

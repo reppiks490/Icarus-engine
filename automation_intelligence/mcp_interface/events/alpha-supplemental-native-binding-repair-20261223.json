@@ -1,0 +1,42 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "alpha-supplemental-native-binding-repair-20261223",
+  "at_utc": "2026-12-23T13:18:58Z",
+  "category": "REPAIR",
+  "source": "CHATGPT",
+  "status": "VERIFIED_OFFLINE",
+  "severity": "MEDIUM",
+  "summary": "Preserve native provider binding and catalog seeding when supplemental extensions are installed; prevent example-based exchange substitution and retain correct pending-page/history behavior.",
+  "surface": [
+    "Provider collection",
+    "Research context provenance"
+  ],
+  "paths": [
+    "tools/provider_supplemental_collection.py",
+    "tests/test_supplemental_resilience.py"
+  ],
+  "evidence": [
+    {
+      "classification": "FACT",
+      "candidate_pr": 339,
+      "candidate_head": "94b3d9d81d83f9616efb124351e12f1369b23663",
+      "base_source_blob": "6b33c5e594afa67e528b7d54b6b032480a80b7a0",
+      "candidate_source_blob": "45c10fae501255ffff36f54ef5dd242293e45dd0",
+      "candidate_tests_blob": "ae2434aac0ac1265c25b689ed7433272b732ff0c",
+      "baseline_fixture_results": {
+        "passed": 144,
+        "failed": 7
+      },
+      "candidate_fixture_results": {
+        "passed": 152,
+        "failed": 0
+      },
+      "verification_scope": "Synthetic CI-equivalent fixture suite; no live provider requests, credential access, paid calls or production deployment.",
+      "live_provider_recovery_verified": false
+    }
+  ],
+  "execution_authorized": false,
+  "production_decision_authorized": false,
+  "training_performed": false,
+  "raw_payloads_public": false
+}

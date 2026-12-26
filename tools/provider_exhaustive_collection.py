@@ -32,7 +32,7 @@ PROVIDERS={
  'eodhd':dict(base='https://eodhd.com/api',keys=['EODHD_API_TOKEN','EODHD_API_KEY'],auth='eod'),
  'tiingo':dict(base='https://api.tiingo.com',keys=['TIINGO_API_TOKEN','TIINGO_API_KEY'],auth='token'),
  'intrinio':dict(base='https://api-v2.intrinio.com',keys=['INTRINIO_API_KEY','INTRINIO_API_TOKEN'],auth='intrinio'),
- 'quiver':dict(base='https://api.quiverquant.com',keys=['QUIVER_API_KEY','QUIVER_API_TOKEN','QUIVER_QUANT_API_KEY'],auth='token'),
+ 'quiver':dict(base='https://api.quiverquant.com',keys=['QUIVER_API_KEY','QUIVER_API_TOKEN','QUIVER_QUANT_API_KEY'],auth='bearer'),
  'fred':dict(base='https://api.stlouisfed.org/fred',keys=['FRED_API_KEY'],auth='fred'),
  'alpaca':dict(base='https://data.alpaca.markets',keys=['ALPACA_API_KEY'],auth='alpaca'),
  'tickstream':dict(base='https://api.tick-stream.xyz/v1',keys=['TICKSTREAM_API_KEY','TICK_STREAM_API_KEY'],auth='bearer'),

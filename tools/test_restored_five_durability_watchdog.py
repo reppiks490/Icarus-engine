@@ -28,6 +28,33 @@ def write_json(path: Path, obj: dict) -> None:
 
 
 class WatchdogTests(unittest.TestCase):
+    def test_receipt_history_retries_only_missing_objects_after_partial_fetch(self):
+        import restored_five_durability_watchdog as watchdog
+        a, b = "a" * 40, "b" * 40
+        error = subprocess.CalledProcessError(1, ["git", "fetch"])
+        with mock.patch.object(watchdog, "git", side_effect=[f"?{a}\n?{b}", f"?{b}", ""]) as inspect:
+            with mock.patch.object(watchdog.subprocess, "run", side_effect=[
+                subprocess.CompletedProcess([], 0, stdout="true\n"),
+                error,
+                subprocess.CompletedProcess([], 0),
+            ]) as run:
+                watchdog.fetch_receipt_history(Path("."), ["lane"])
+        self.assertEqual(inspect.call_count, 3)
+        self.assertEqual([call.kwargs["input"] for call in run.call_args_list[1:]],
+                         [f"{a}\n{b}\n", f"{b}\n"])
+
+    def test_receipt_history_never_accepts_unresolved_objects(self):
+        import restored_five_durability_watchdog as watchdog
+        oid = "c" * 40
+        with mock.patch.object(watchdog, "git", return_value=f"?{oid}"):
+            with mock.patch.object(watchdog.subprocess, "run", side_effect=[
+                subprocess.CompletedProcess([], 0, stdout="true\n"),
+                *[subprocess.CompletedProcess([], 0)] * 3,
+            ]) as run:
+                with self.assertRaises(RuntimeError):
+                    watchdog.fetch_receipt_history(Path("."), ["lane"])
+        self.assertEqual(run.call_count, 4)
+
     def test_compare_run_ids(self):
         self.assertEqual(compare_run_ids("x-20260930T210500Z", "x-20260930T200500Z"), 1)
         self.assertEqual(compare_run_ids("x-20260930T200500Z", "x-20260930T210500Z"), -1)

@@ -1,0 +1,173 @@
+{
+  "catalog": {
+    "asset_datasets_collected": 5,
+    "asset_templates": 28,
+    "assets": 200341,
+    "collected_operations": 4,
+    "denied_operations": 1,
+    "operations": 88,
+    "pending_pages": 2390,
+    "qualification": "INCOMPLETE_UNTIL_EVERY_OPERATION_ASSET_PAGE_TIME_RANGE_AND_TRANSPORT_IS_VERIFIED",
+    "unresolved_operations": 19
+  },
+  "chatgpt_tokens_used": 0,
+  "checkpoint_status": "ENCRYPTED_AES256_GCM",
+  "completed_at_utc": "2026-12-22T01:29:41.261200+00:00",
+  "databento_excluded": true,
+  "execution_authorized": false,
+  "paid_model_calls": 0,
+  "providers": {
+    "eodhd": {
+      "archive_status": [
+        "ENCRYPTED_AES256_GCM"
+      ],
+      "blocked": [
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/praams/bank/income_statement/ticker/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/historical-market-cap/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "CACHED_EXCHANGE_BINDING_BLOCKED",
+          "operation": "eodhd:get:/eod-bulk-last-day/{exchange}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "422",
+          "operation": "eodhd:get:/intraday/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/praams/reports/equity/ticker/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/logo-svg/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "CACHED_EXCHANGE_BINDING_BLOCKED",
+          "operation": "eodhd:get:/eod-bulk-last-day/{exchange}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/logo/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/unicornbay/spglobal/comp/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/country/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/esg/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "PROVIDER_ERROR",
+          "operation": "eodhd:get:/real-time/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/investverte/sector/{symbol}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/praams/analyse/equity/ticker/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "eodhd:get:/splits/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/praams/bank/balance_sheet/ticker/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "404",
+          "operation": "eodhd:get:/div/{ticker}"
+        },
+        {
+          "asset_specific": true,
+          "failure_code": "403",
+          "operation": "eodhd:get:/mp/praams/bank/income_statement/ticker/{ticker}"
+        }
+      ],
+      "collected_pages": 2,
+      "collected_rows": 375,
+      "credential_present": true,
+      "endpoint_count": 88,
+      "requests": 18,
+      "research_features": [
+        {
+          "features": {
+            "close": {
+              "maximum": 565.79,
+              "mean": 508.06761904761885,
+              "minimum": 454.57,
+              "samples": 126,
+              "standard_deviation": 26.516289405851552
+            },
+            "volume": {
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 126,
+              "standard_deviation": 0.0
+            }
+          },
+          "operation": "eodhd:get:/eod/{ticker}"
+        },
+        {
+          "features": {
+            "close": {
+              "maximum": 2054.1399,
+              "mean": 1739.877630522089,
+              "minimum": 1404.51,
+              "samples": 249,
+              "standard_deviation": 166.04679918925703
+            },
+            "volume": {
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "samples": 249,
+              "standard_deviation": 0.0
+            }
+          },
+          "operation": "eodhd:get:/eod/{ticker}"
+        }
+      ],
+      "status": "COLLECTED_PARTIAL",
+      "substantive_work_performed": true,
+      "verified_operations": [
+        "eodhd:get:/eod/{ticker}"
+      ]
+    }
+  },
+  "raw_payloads_public": false,
+  "requests": 18,
+  "run_id": "providers-50943661548-1-eodhd",
+  "schema_version": "icarus-provider-collection-cycle-v1",
+  "started_at_utc": "2026-12-22T01:23:33.983684+00:00"
+}

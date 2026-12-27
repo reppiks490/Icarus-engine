@@ -1,0 +1,116 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "Release titles establish publication, not macro surprise or causal impact.",
+    "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+    "No consensus estimates acquired; economic surprise remains unknown."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "db2378508796e8950ff5ef83a3d8b08e4b4b9ad2",
+  "completed_at_utc": "2026-12-24T07:56:41.480843Z",
+  "event_paths": [
+    "automation_intelligence/mcp_interface/events/native-51539416433-1_native_macro.json"
+  ],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-51539416433-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "5486fb9a04ec6d09909bb57fd8dc1beb4b75af637b36c893cfb223aeb306ab5b",
+  "lane": "macro",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "model": "Qwen/Qwen3-1.7B-GGUF@90862c4:Q8_0",
+    "payload": {
+      "conflicts": [],
+      "data_gaps": [],
+      "execution_authorized": false,
+      "lane": "macro",
+      "net_new_delta": "LOCAL_NEXT_TEST_SELECTION",
+      "summary": "Does the next official release change the daily macro context?"
+    },
+    "response_id": "local-3dc1754c694e11cb5673d914",
+    "status": "GENERATED"
+  },
+  "measurements": {
+    "gaps": [
+      "Release titles establish publication, not macro surprise or causal impact.",
+      "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+      "No consensus estimates acquired; economic surprise remains unknown."
+    ],
+    "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+    "releases": [
+      {
+        "published_epoch": 1797886800.0,
+        "retrieval_finished": 1798098984.8628476,
+        "retrieval_started": 1798098984.794329,
+        "source": "FED",
+        "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+        "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect"
+      },
+      {
+        "published_epoch": 1798095600.0,
+        "retrieval_finished": 1798098985.2180328,
+        "retrieval_started": 1798098984.8632233,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+        "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung"
+      },
+      {
+        "published_epoch": 1797850800.0,
+        "retrieval_finished": 1798098985.2180328,
+        "retrieval_started": 1798098984.8632233,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+        "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers"
+      },
+      {
+        "published_epoch": 1797850800.0,
+        "retrieval_finished": 1798098985.2180328,
+        "retrieval_started": 1798098984.8632233,
+        "source": "ECB",
+        "source_url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+        "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework"
+      }
+    ],
+    "series": [
+      {
+        "change": 0.0,
+        "date": "2026-12-22",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-21",
+        "series": "DGS10",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "value": 5.02
+      },
+      {
+        "change": -0.010000000000000675,
+        "date": "2026-12-22",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-21",
+        "series": "DGS2",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+        "value": 4.85
+      },
+      {
+        "change": 0.0975000000000108,
+        "date": "2026-12-18",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-17",
+        "series": "DTWEXBGS",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "value": 125.8799
+      }
+    ],
+    "status": "VERIFIED",
+    "summary": "4 dated official release headlines; 3 daily macro series measured."
+  },
+  "outcome": "MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-51475804229-1/macro.json",
+  "run_id": "native-51539416433-1-macro",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-24T07:56:25.640758Z",
+  "substantive_work_performed": true,
+  "summary": "4 dated official release headlines; 3 daily macro series measured.",
+  "worker": "GITHUB_ACTIONS"
+}

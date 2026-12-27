@@ -1,0 +1,34 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261227-watchdog-receipt-retry",
+  "at_utc": "2026-12-27T15:57:00Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Retry unresolved historical receipt objects after transient promisor fetch failure; keep recovery fail-closed until history is complete. No change to execution authority or native delivery floor.",
+  "surface": [
+    "Restored-five durability watchdog",
+    "Federation receipt history"
+  ],
+  "source": "OpenAI Pepe Dot",
+  "paths": [
+    "tools/restored_five_durability_watchdog.py",
+    "tools/test_restored_five_durability_watchdog.py",
+    "automation_intelligence/mcp_interface/events/20261227-watchdog-receipt-retry.json"
+  ],
+  "evidence": [
+    {
+      "failed_run": 52131303032,
+      "failed_job": 161198580838,
+      "missing_object": "0100417ec5d519083c587ff2551428abb11ae6ce",
+      "old_regressions_failed": 2,
+      "new_watchdog_unit_tests_passed": 28,
+      "policy_tests_passed": 9,
+      "local_partial_clone_outage_refused": true,
+      "local_partial_clone_history_restored": true,
+      "hosted_acceptance": "pending",
+      "native_delivery_verified": false
+    }
+  ],
+  "execution_authorized": false
+}

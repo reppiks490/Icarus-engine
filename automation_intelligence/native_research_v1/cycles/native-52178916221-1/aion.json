@@ -1,0 +1,97 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "No strategy profitability, causal effect or model-promotion claim.",
+    "Small event samples remain unqualified; these rolling holdouts are diagnostic, not a reusable promotion holdout."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "6585b57a4101b6e83d87e4f1b1bd116c48401f08",
+  "completed_at_utc": "2026-12-27T22:26:18.043260Z",
+  "event_paths": [],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-52178916221-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "16b08878e713e05b97d5e9d12f6f01ed0ede6be66d579a934c20ce9280d89c99",
+  "lane": "aion",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "reason": "No semantic change",
+    "status": "NOT_RUN"
+  },
+  "measurements": {
+    "experiments": [
+      {
+        "baseline_hours": 28,
+        "causal_claim": false,
+        "costs": "NOT_APPLICABLE_NONTRADING_ASSOCIATION",
+        "embargo_samples": 2,
+        "fixed_threshold": 2.5,
+        "hypothesis_id": "reported-volume-z2.5-next-hour-range-v1",
+        "multiple_testing": "One fixed hypothesis per representation; repeated rolling windows overlap and are not independent confirmations.",
+        "performance_claim": false,
+        "qualification": "DESCRIPTIVE_OOS_ONLY",
+        "representation": "coinbase_spot",
+        "test": {
+          "control_count": 100,
+          "control_mean_next_range": 0.007128613280745918,
+          "difference": 0.004879649935862118,
+          "event_count": 15,
+          "event_mean_next_range": 0.012008263216608035
+        },
+        "test_first_start": 1797991200,
+        "train": {
+          "control_count": 150,
+          "control_mean_next_range": 0.010905851536888807,
+          "difference": 0.002009823652290887,
+          "event_count": 24,
+          "event_mean_next_range": 0.012915675189179694
+        },
+        "train_last_end": 1797987600
+      },
+      {
+        "baseline_hours": 28,
+        "causal_claim": false,
+        "costs": "NOT_APPLICABLE_NONTRADING_ASSOCIATION",
+        "embargo_samples": 2,
+        "fixed_threshold": 2.5,
+        "hypothesis_id": "reported-volume-z2.5-next-hour-range-v1",
+        "multiple_testing": "One fixed hypothesis per representation; repeated rolling windows overlap and are not independent confirmations.",
+        "performance_claim": false,
+        "qualification": "DESCRIPTIVE_OOS_ONLY",
+        "representation": "kraken_spot",
+        "test": {
+          "control_count": 244,
+          "control_mean_next_range": 0.008778628369742041,
+          "difference": 0.0040148220387297515,
+          "event_count": 31,
+          "event_mean_next_range": 0.012793450408471792
+        },
+        "test_first_start": 1797415200,
+        "train": {
+          "control_count": 360,
+          "control_mean_next_range": 0.012453487756797553,
+          "difference": 0.008057508879755983,
+          "event_count": 54,
+          "event_mean_next_range": 0.020510996636553536
+        },
+        "train_last_end": 1797411600
+      }
+    ],
+    "gaps": [
+      "No strategy profitability, causal effect or model-promotion claim.",
+      "Small event samples remain unqualified; these rolling holdouts are diagnostic, not a reusable promotion holdout."
+    ],
+    "status": "VERIFIED",
+    "summary": "2 temporally separated descriptive experiments measured."
+  },
+  "outcome": "NO_MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-52157020661-1/aion.json",
+  "run_id": "native-52178916221-1-aion",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-27T22:26:18.006600Z",
+  "substantive_work_performed": true,
+  "summary": "2 temporally separated descriptive experiments measured.",
+  "worker": "GITHUB_ACTIONS"
+}

@@ -1,0 +1,83 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "Release titles establish publication, not macro surprise or causal impact.",
+    "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+    "No consensus estimates acquired; economic surprise remains unknown."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "bd9a099f99c3db27cf9d26d18eddfcb8f4d345a8",
+  "completed_at_utc": "2026-12-28T23:08:16.666760Z",
+  "event_paths": [
+    "automation_intelligence/mcp_interface/events/native-52403474836-1_native_macro.json"
+  ],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-52403474836-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "3dc8e55146754423dad799e78fa7fe3452445a14719ff6c035f51d42d49a7360",
+  "lane": "macro",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "model": "Qwen/Qwen3-1.7B-GGUF@90862c4:Q8_0",
+    "payload": {
+      "conflicts": [],
+      "data_gaps": [],
+      "execution_authorized": false,
+      "lane": "macro",
+      "net_new_delta": "LOCAL_NEXT_TEST_SELECTION",
+      "summary": "Does the next official release change the daily macro context?"
+    },
+    "response_id": "local-3dc1754c694e11cb5673d914",
+    "status": "GENERATED"
+  },
+  "measurements": {
+    "gaps": [
+      "Release titles establish publication, not macro surprise or causal impact.",
+      "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+      "No consensus estimates acquired; economic surprise remains unknown."
+    ],
+    "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+    "releases": [],
+    "series": [
+      {
+        "change": 0.009999999999999787,
+        "date": "2026-12-24",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-23",
+        "series": "DGS10",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "value": 5.04
+      },
+      {
+        "change": -0.010000000000000675,
+        "date": "2026-12-24",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-23",
+        "series": "DGS2",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+        "value": 4.85
+      },
+      {
+        "change": -0.3334000000000117,
+        "date": "2026-12-24",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-23",
+        "series": "DTWEXBGS",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "value": 125.3748
+      }
+    ],
+    "status": "VERIFIED",
+    "summary": "0 dated official release headlines; 3 daily macro series measured."
+  },
+  "outcome": "MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-52378398408-1/macro.json",
+  "run_id": "native-52403474836-1-macro",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-28T23:07:59.591691Z",
+  "substantive_work_performed": true,
+  "summary": "0 dated official release headlines; 3 daily macro series measured.",
+  "worker": "GITHUB_ACTIONS"
+}

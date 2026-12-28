@@ -121,3 +121,31 @@ def test_promoter_is_main_only_and_does_not_commit_raw_archives() -> None:
     staged = text.split("git add", 1)[1]
     assert '.provider_collection_archives' not in staged
     assert 'provider_collection_v1/research_context.json' in staged
+
+
+def test_supplemental_extensions_preserve_native_binding_and_mixed_seed(tmp_path: Path, monkeypatch) -> None:
+    # Install explicitly rather than relying on earlier test modules' shared state.
+    for name in ('rows', 'bind', 'seed', 'next_page', 'check_response'):
+        monkeypatch.setattr(core, name, getattr(core, name))
+    monkeypatch.setattr(core, 'PROVIDERS', dict(core.PROVIDERS))
+    monkeypatch.setattr(core, 'CATALOG_PATHS', set(core.CATALOG_PATHS))
+    base.install_extensions()
+
+    native = dict(id='fmp:get:/exchange-market-hours', provider='fmp',
+                  path='/exchange-market-hours', method='GET', parameters=[
+                      dict(name='exchange', location='query', required=True, example='NASDAQ')])
+    supplemental = dict(id='alphavantage:get:/query', provider='alphavantage',
+                        path='/query', method='GET', parameters=[
+                            dict(name='symbol', location='query', required=True, example='IBM'),
+                            dict(name='interval', location='query', required=False, example='5min')])
+    assert core.bind(native, dict(symbol='AAPL', entity_kind='instrument')) == (
+        '/exchange-market-hours', {}, ['exchange'])
+    assert core.bind(supplemental) == ('/query', {'symbol': 'IBM', 'interval': '5min'}, [])
+    db = core.database(tmp_path)
+    try:
+        core.seed(db, iter([native, supplemental]))
+        assert dict(db.execute('SELECT id,status FROM operations')) == {
+            native['id']: 'ASSET_TEMPLATE', supplemental['id']: 'QUEUED'}
+        assert db.execute('SELECT operation FROM jobs').fetchall() == [(supplemental['id'],)]
+    finally:
+        db.close()

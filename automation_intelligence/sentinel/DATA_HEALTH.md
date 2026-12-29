@@ -1,6 +1,6 @@
-# Data health — 2026-12-29 14:05 UTC
+# Data health — 2026-12-29 14:07 UTC
 
-**FAILING** 5 · **BLOCKED** 7 · **STALE** 36 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 33
+**FAILING** 5 · **BLOCKED** 7 · **STALE** 35 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 34
 
 ## Needs attention
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52536479727 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52508384262 |
-| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/52065948339 |
+| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/52537268657 |
 | workflow:provider-exhaustive-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52504423564 |
 | workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52535146017 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
@@ -22,14 +22,14 @@
 | feed:databento_6b_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_6e_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_6j_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
-| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1575.9 h old, exceeds 14 h freshness bound |
+| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1576.0 h old, exceeds 14 h freshness bound |
 | feed:databento_cl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_dx_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_es_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_gc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_hg_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_m2k_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
-| feed:databento_mbt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1575.8 h old, exceeds 14 h freshness bound |
+| feed:databento_mbt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1575.9 h old, exceeds 14 h freshness bound |
 | feed:databento_mcl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_mes_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_mgc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
@@ -46,13 +46,12 @@
 | feed:databento_vxm_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_ym_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_zb_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
-| feed:databento_zc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1603.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1603.9 h old, exceeds 14 h freshness bound |
 | feed:databento_zf_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
 | feed:databento_zn_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
-| feed:databento_zs_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1603.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zs_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1603.9 h old, exceeds 14 h freshness bound |
 | feed:databento_zt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1601.2 h old, exceeds 14 h freshness bound |
-| feed:databento_zw_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1603.8 h old, exceeds 14 h freshness bound |
-| workflow:native-five-research.yml | STALE | last success 3.1 h ago (expected within 3 h) |
+| feed:databento_zw_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1603.9 h old, exceeds 14 h freshness bound |
 | workflow:sec-edgar-data.yml | STALE | last success 3.1 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 43575 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
@@ -62,7 +61,7 @@
 
 ## Delivering
 
-economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-provider-access.yml, workflow:official-economic-events.yml, workflow:tests.yml
+economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:native-five-research.yml, workflow:native-provider-access.yml, workflow:official-economic-events.yml, workflow:tests.yml
 
 ## Order-book data
 

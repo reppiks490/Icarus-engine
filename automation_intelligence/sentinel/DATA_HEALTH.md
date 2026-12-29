@@ -1,6 +1,6 @@
-# Data health — 2026-12-29 17:48 UTC
+# Data health — 2026-12-29 17:49 UTC
 
-**FAILING** 5 · **BLOCKED** 7 · **STALE** 38 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 31
+**FAILING** 5 · **BLOCKED** 7 · **STALE** 37 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 32
 
 ## Needs attention
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52536479727 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52508384262 |
-| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/52578176953 |
+| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/52578581159 |
 | workflow:provider-exhaustive-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52504423564 |
 | workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52535146017 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
@@ -22,7 +22,7 @@
 | feed:databento_6b_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
 | feed:databento_6e_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
 | feed:databento_6j_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
-| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1579.6 h old, exceeds 14 h freshness bound |
+| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1579.7 h old, exceeds 14 h freshness bound |
 | feed:databento_cl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
 | feed:databento_dx_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
 | feed:databento_es_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
@@ -52,7 +52,6 @@
 | feed:databento_zs_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1607.6 h old, exceeds 14 h freshness bound |
 | feed:databento_zt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1604.9 h old, exceeds 14 h freshness bound |
 | feed:databento_zw_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1607.6 h old, exceeds 14 h freshness bound |
-| workflow:depth-vault.yml | STALE | last success 77.8 h ago (expected within 26 h) |
 | workflow:native-five-research.yml | STALE | last success 3.7 h ago (expected within 3 h) |
 | workflow:native-provider-access.yml | STALE | last success 10.0 h ago (expected within 8 h) |
 | workflow:official-economic-events.yml | STALE | last success 10.7 h ago (expected within 8 h) |
@@ -64,7 +63,7 @@
 
 ## Delivering
 
-economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:external-data-fabric.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
+economic_events, feed:btcusd_cb_5m, feed:btcusdt_5m, feed:cboe_skew, feed:cboe_vix, feed:cboe_vix3m, feed:cboe_vix9d, feed:cboe_vvix, feed:cftc_disaggregated_all, feed:cftc_tff_all, feed:cftc_tff_nasdaq, feed:ethusdt_5m, feed:fred_dff, feed:fred_dgs10, feed:fred_dgs2, feed:fred_nasdaq100, feed:fred_t10y2y, feed:fred_vixcls, feed:treasury_auctions, feed:treasury_debt_to_penny, feed:treasury_operating_cash, fred_alfred, provider:fred, provider:massive, provider:tiingo, sec_edgar, workflow:cl-lab.yml, workflow:databento-depth-corpus.yml, workflow:depth-vault.yml, workflow:external-data-fabric.yml, workflow:sec-edgar-data.yml, workflow:tests.yml
 
 ## Order-book data
 

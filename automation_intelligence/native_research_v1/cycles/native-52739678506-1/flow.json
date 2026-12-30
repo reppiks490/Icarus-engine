@@ -1,0 +1,83 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "bybit_spot: acquisition failed (HTTPError)",
+    "bybit_linear: acquisition failed (HTTPError)",
+    "Direct NQ/MNQ, GC/MGC, SI, DXY and volatility indices not acquired by this public worker.",
+    "Twelve Data and Massive connector credentials not exported; no entitlement inferred.",
+    "No historical trade signs, depth sequence, liquidations, OI, funding or basis collected."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "2c2ffa8f359200006f110850819b5a77630301ed",
+  "completed_at_utc": "2026-12-30T11:28:56.931400Z",
+  "event_paths": [],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-52739678506-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "ba19165a7a589233d21457a04f50cc284c5fee3f55533498aa5c3578693c6faf",
+  "lane": "flow",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "reason": "No semantic change",
+    "status": "NOT_RUN"
+  },
+  "measurements": {
+    "conflicts": [],
+    "current": [
+      {
+        "baseline_count": 28,
+        "baseline_end": 1798624800,
+        "baseline_start": 1798524000,
+        "end": 1798628400,
+        "lane_key": "coinbase_spot",
+        "provider": "coinbase",
+        "range": 305.0500000000029,
+        "range_z": -0.1127662505979923,
+        "representation": "BTC-USD spot",
+        "start": 1798624800,
+        "state": "ORDINARY",
+        "volume": 155.61483533,
+        "volume_z": -0.720130131266968
+      },
+      {
+        "baseline_count": 28,
+        "baseline_end": 1798624800,
+        "baseline_start": 1798524000,
+        "end": 1798628400,
+        "lane_key": "kraken_spot",
+        "provider": "kraken",
+        "range": 291.8000000000029,
+        "range_z": -0.12367019956627934,
+        "representation": "BTC-USD spot",
+        "start": 1798624800,
+        "state": "ORDINARY",
+        "volume": 43.43049041,
+        "volume_z": -0.9524506096053523
+      }
+    ],
+    "gaps": [
+      "bybit_spot: acquisition failed (HTTPError)",
+      "bybit_linear: acquisition failed (HTTPError)",
+      "Direct NQ/MNQ, GC/MGC, SI, DXY and volatility indices not acquired by this public worker.",
+      "Twelve Data and Massive connector credentials not exported; no entitlement inferred.",
+      "No historical trade signs, depth sequence, liquidations, OI, funding or basis collected."
+    ],
+    "limits": [
+      "Candle volume is representation-specific reported activity, not directional order flow.",
+      "No depth-history, liquidation, absorption or cross-asset causal claim."
+    ],
+    "provider_family_count": 2,
+    "status": "VERIFIED",
+    "summary": "coinbase_spot: ORDINARY; kraken_spot: ORDINARY"
+  },
+  "outcome": "NO_MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-52724630279-1/flow.json",
+  "run_id": "native-52739678506-1-flow",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2026-12-30T11:28:56.890921Z",
+  "substantive_work_performed": true,
+  "summary": "coinbase_spot: ORDINARY; kraken_spot: ORDINARY",
+  "worker": "GITHUB_ACTIONS"
+}

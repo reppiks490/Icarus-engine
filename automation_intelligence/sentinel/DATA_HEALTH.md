@@ -1,6 +1,6 @@
-# Data health — 2026-12-31 19:01 UTC
+# Data health — 2026-12-31 19:02 UTC
 
-**FAILING** 5 · **BLOCKED** 7 · **STALE** 38 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 31
+**FAILING** 4 · **BLOCKED** 7 · **STALE** 39 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 31
 
 ## Needs attention
 
@@ -8,9 +8,8 @@
 |---|---|---|
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52973520063 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52954037111 |
-| workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/53021444310 |
-| workflow:provider-exhaustive-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52949852732 |
-| workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52068566466 |
+| workflow:provider-exhaustive-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/53018639767 |
+| workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52992453426 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
 | provider:finnhub | BLOCKED | BLOCKED_AUTHENTICATION |
 | provider:intrinio | BLOCKED | no key reaches the runner |
@@ -53,7 +52,8 @@
 | feed:databento_zt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
 | feed:databento_zw_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1656.8 h old, exceeds 14 h freshness bound |
 | workflow:cl-lab.yml | STALE | last success 17.0 h ago (expected within 14 h) |
-| workflow:native-five-research.yml | STALE | last success 3.1 h ago (expected within 3 h) |
+| workflow:interrepo-peer-intelligence.yml | STALE | last success 38.6 h ago (expected within 1 h) |
+| workflow:native-five-research.yml | STALE | last success 3.2 h ago (expected within 3 h) |
 | workflow:native-provider-access.yml | STALE | last success 11.4 h ago (expected within 8 h) |
 | workflow:official-economic-events.yml | STALE | last success 12.6 h ago (expected within 8 h) |
 | provider:alphavantage | DEGRADED | 43575 rows; 3 endpoints denied by plan |

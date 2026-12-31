@@ -1,6 +1,6 @@
-# Data health — 2026-12-31 19:00 UTC
+# Data health — 2026-12-31 19:01 UTC
 
-**FAILING** 4 · **BLOCKED** 7 · **STALE** 39 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 31
+**FAILING** 5 · **BLOCKED** 7 · **STALE** 38 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 31
 
 ## Needs attention
 
@@ -9,6 +9,7 @@
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52973520063 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52954037111 |
 | workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/53021444310 |
+| workflow:provider-exhaustive-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52949852732 |
 | workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/52068566466 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
 | provider:finnhub | BLOCKED | BLOCKED_AUTHENTICATION |
@@ -21,7 +22,7 @@
 | feed:databento_6b_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
 | feed:databento_6e_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
 | feed:databento_6j_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
-| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1628.8 h old, exceeds 14 h freshness bound |
+| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1628.9 h old, exceeds 14 h freshness bound |
 | feed:databento_cl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
 | feed:databento_dx_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
 | feed:databento_es_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.1 h old, exceeds 14 h freshness bound |
@@ -55,7 +56,6 @@
 | workflow:native-five-research.yml | STALE | last success 3.1 h ago (expected within 3 h) |
 | workflow:native-provider-access.yml | STALE | last success 11.4 h ago (expected within 8 h) |
 | workflow:official-economic-events.yml | STALE | last success 12.6 h ago (expected within 8 h) |
-| workflow:provider-exhaustive-collection.yml | STALE | last success 133.0 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 43575 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:eodhd | DEGRADED | dedicated fabric live (11 calls, 2510 known rows); generic sampler blocked; 1 endpoints denied by plan |

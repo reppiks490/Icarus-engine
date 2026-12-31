@@ -5515,7 +5515,6 @@
       "coordination_mode": "independent",
       "declared_paths": [
         "icarus_engine/feeds/yahoo.py",
-        "icarus_engine/runtime.py",
         "tests_engine/test_yahoo_request_pacing.py"
       ],
       "declared_targets": [
@@ -5524,45 +5523,27 @@
           "repo": "reppiks490/Icarus"
         },
         {
-          "path": "icarus_engine/runtime.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
           "path": "tests_engine/test_yahoo_request_pacing.py",
           "repo": "reppiks490/Icarus"
         }
       ],
-      "dependencies": [],
+      "dependencies": [
+        "external:owner-PC-runtime-access",
+        "pr:reppiks490/Icarus#670"
+      ],
       "goal": "Restore usable Yahoo futures candles and preserve truthful Icarus paper feed health",
       "home_repo": "reppiks490/Icarus",
-      "last_event_at_utc": "2026-12-31T05:02:14Z",
-      "latest_summary": "Reproduced metadata-only Yahoo futures responses. Repair bounded same-provider candle recovery and runtime health, then verify a private paper smoke.",
-      "latest_type": "CLAIM",
+      "last_event_at_utc": "2026-12-31T05:20:06Z",
+      "latest_summary": "Verified bounded recovery from Yahoo HTTP 422 and published the updated PR.",
+      "latest_type": "HANDOFF",
       "model_family": "openai",
-      "phase": "yahoo-paper-feed-repair",
+      "phase": "owner-rollout-blocked",
       "pr": null,
-      "reclaimable": false,
-      "reserved_paths": [
-        "icarus_engine/feeds/yahoo.py",
-        "icarus_engine/runtime.py",
-        "tests_engine/test_yahoo_request_pacing.py"
-      ],
-      "reserved_targets": [
-        {
-          "path": "icarus_engine/feeds/yahoo.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "icarus_engine/runtime.py",
-          "repo": "reppiks490/Icarus"
-        },
-        {
-          "path": "tests_engine/test_yahoo_request_pacing.py",
-          "repo": "reppiks490/Icarus"
-        }
-      ],
+      "reclaimable": true,
+      "reserved_paths": [],
+      "reserved_targets": [],
       "session_id": "codex-20261231-yahoo-feed-recovery",
-      "stale": false,
+      "stale": true,
       "status": "active"
     },
     {
@@ -6129,10 +6110,10 @@
   "counts": {
     "active": 106,
     "collisions": 0,
-    "stale": 105,
+    "stale": 106,
     "terminal": 62
   },
-  "generated_at_utc": "2026-12-31T05:03:02.445904Z",
+  "generated_at_utc": "2026-12-31T09:41:01.420902Z",
   "owner_status": {
     "claude": {
       "active": false,

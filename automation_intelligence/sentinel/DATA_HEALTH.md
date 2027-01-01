@@ -1,6 +1,6 @@
-# Data health — 2027-01-01 20:32 UTC
+# Data health — 2027-01-01 20:45 UTC
 
-**FAILING** 5 · **BLOCKED** 6 · **STALE** 37 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 33
+**FAILING** 6 · **BLOCKED** 6 · **STALE** 36 · **DEGRADED** 4 · **UNKNOWN** 1 · **OK** 33
 
 ## Needs attention
 
@@ -9,6 +9,7 @@
 | workflow:cl-depth-sweep.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/53148480422 |
 | workflow:databento-depth-research-context.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/53130854349 |
 | workflow:interrepo-peer-intelligence.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/53191122991 |
+| workflow:native-provider-access.yml | FAILING | latest run cancelled: https://github.com/reppiks490/Icarus-engine/actions/runs/53195978312 |
 | workflow:provider-exhaustive-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/53167485443 |
 | workflow:provider-supplemental-collection.yml | FAILING | latest run failure: https://github.com/reppiks490/Icarus-engine/actions/runs/53194542594 |
 | provider:alpaca | BLOCKED | no key reaches the runner |
@@ -17,43 +18,42 @@
 | provider:quiver | BLOCKED | no key reaches the runner |
 | provider:tickstream | BLOCKED | no key reaches the runner |
 | provider:unusual_whales | BLOCKED | BLOCKED_AUTHENTICATION |
-| feed:databento_6a_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_6b_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_6e_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_6j_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.4 h old, exceeds 14 h freshness bound |
-| feed:databento_cl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_dx_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_es_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_gc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_hg_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_m2k_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_mbt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.3 h old, exceeds 14 h freshness bound |
-| feed:databento_mcl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_mes_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_mgc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_mnq_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_mym_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_ng_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_nq_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_pa_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_pl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_rty_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_si_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_sil_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_sr3_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_vxm_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_ym_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_zb_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_zc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1682.3 h old, exceeds 14 h freshness bound |
-| feed:databento_zf_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_zn_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_zs_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1682.3 h old, exceeds 14 h freshness bound |
-| feed:databento_zt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.6 h old, exceeds 14 h freshness bound |
-| feed:databento_zw_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1682.3 h old, exceeds 14 h freshness bound |
-| workflow:cl-lab.yml | STALE | last success 18.4 h ago (expected within 14 h) |
-| workflow:native-provider-access.yml | STALE | last success 12.7 h ago (expected within 8 h) |
-| workflow:sec-edgar-data.yml | STALE | last success 3.5 h ago (expected within 3 h) |
+| feed:databento_6a_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_6b_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_6e_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_6j_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_btc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.6 h old, exceeds 14 h freshness bound |
+| feed:databento_cl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_dx_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_es_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_gc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_hg_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_m2k_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_mbt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1654.5 h old, exceeds 14 h freshness bound |
+| feed:databento_mcl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_mes_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_mgc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_mnq_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_mym_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_ng_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_nq_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_pa_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_pl_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_rty_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_si_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_sil_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_sr3_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_vxm_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_ym_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zb_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zc_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1682.5 h old, exceeds 14 h freshness bound |
+| feed:databento_zf_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zn_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zs_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1682.5 h old, exceeds 14 h freshness bound |
+| feed:databento_zt_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1679.8 h old, exceeds 14 h freshness bound |
+| feed:databento_zw_5m | STALE | not selected by CL_DATABENTO_ROOTS; no refresh attempted; cache 1682.5 h old, exceeds 14 h freshness bound |
+| workflow:cl-lab.yml | STALE | last success 18.6 h ago (expected within 14 h) |
+| workflow:sec-edgar-data.yml | STALE | last success 3.7 h ago (expected within 3 h) |
 | provider:alphavantage | DEGRADED | 43575 rows; 3 endpoints denied by plan |
 | provider:bybit | DEGRADED | no key; keyless endpoints only, none ready |
 | provider:eodhd | DEGRADED | dedicated fabric live (11 calls, 2510 known rows); generic sampler blocked; 1 endpoints denied by plan |

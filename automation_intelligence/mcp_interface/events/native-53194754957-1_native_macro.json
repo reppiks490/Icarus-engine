@@ -1,0 +1,92 @@
+{
+  "at_utc": "2027-01-01T20:32:03.890932Z",
+  "category": "AUDIT",
+  "event_id": "native-53194754957-1-native-macro",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "code_revision": "5e0cd71228168d108b3a3175cab731b76dab3301",
+      "evidence_sha256": "92dd19d8a9a4d655490a595c709bc953b47ab74e63317fb48c40b9801255b5de",
+      "measurement": {
+        "gaps": [
+          "Release titles establish publication, not macro surprise or causal impact.",
+          "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+          "No consensus estimates acquired; economic surprise remains unknown."
+        ],
+        "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+        "releases": [
+          {
+            "published_epoch": 1798657200.0,
+            "retrieval_finished": 1798835523.2583098,
+            "retrieval_started": 1798835523.2218058,
+            "source": "FED",
+            "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+            "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+          },
+          {
+            "published_epoch": 1798642924.0,
+            "retrieval_finished": 1798835523.6389277,
+            "retrieval_started": 1798835523.593624,
+            "source": "BLS",
+            "source_url": "https://www.bls.gov/bls/",
+            "title": "Major Economic Indicators Latest Numbers"
+          }
+        ],
+        "series": [
+          {
+            "change": -0.010000000000000675,
+            "date": "2026-12-30",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-29",
+            "series": "DGS10",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+            "value": 5.06
+          },
+          {
+            "change": -0.019999999999999574,
+            "date": "2026-12-30",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-29",
+            "series": "DGS2",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+            "value": 4.83
+          },
+          {
+            "change": -0.3334000000000117,
+            "date": "2026-12-24",
+            "freshness": "STALE",
+            "prior_date": "2026-12-23",
+            "series": "DTWEXBGS",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+            "value": 125.3748
+          }
+        ],
+        "status": "VERIFIED",
+        "summary": "2 dated official release headlines; 3 daily macro series measured."
+      }
+    }
+  ],
+  "execution_authorized": false,
+  "interpretation_authority": "UNVERIFIED_MODEL_INFERENCE",
+  "oracle": {
+    "finding": "2 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "paths": [
+    "automation_intelligence/native_research_v1/cycles/native-53194754957-1/evidence.json",
+    "automation_intelligence/native_research_v1/cycles/native-53194754957-1/macro.json"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "MEDIUM",
+  "source": "MACRO_AUTOMATION",
+  "status": "VERIFIED",
+  "summary": "2 dated official release headlines; 3 daily macro series measured.",
+  "supermesh_x": {
+    "finding": "2 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "surface": [
+    "macro native research"
+  ],
+  "worker": "GITHUB_NATIVE_RESEARCH_V1"
+}

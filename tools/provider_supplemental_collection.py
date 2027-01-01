@@ -111,6 +111,9 @@ def rows(data):
 
 
 def bind(op, asset=None):
+    if op.get("provider") not in EXTENDED_PROVIDERS:
+        return _ORIGINAL["bind"](op, asset)
+
     prepared = {**op, "parameters": []}
     for parameter in op.get("parameters", []):
         prepared["parameters"].append({**parameter, "example": _date_example(parameter.get("example"))})
@@ -134,11 +137,21 @@ def bind(op, asset=None):
 
 
 def seed(db, operations):
+    native, supplemental = [], []
     for op in operations:
         provider = op.get("provider") or op["id"].split(":", 1)[0]
         if provider not in core.PROVIDERS:
             raise ValueError("provider is not admitted")
         op = {**op, "provider": provider}
+        if provider in EXTENDED_PROVIDERS:
+            supplemental.append(op)
+        else:
+            native.append(op)
+
+    if native:
+        _ORIGINAL["seed"](db, native)
+
+    for op in supplemental:
         asset_parameters = [
             p for p in op.get("parameters", []) if p["name"].lower() in core.ASSET_NAMES
         ]
@@ -159,7 +172,7 @@ def seed(db, operations):
         )
         db.execute(
             "INSERT INTO operations VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET descriptor=excluded.descriptor,status=excluded.status",
-            (op["id"], provider, json.dumps(op), status),
+            (op["id"], op["provider"], json.dumps(op), status),
         )
         if status == "QUEUED":
             db.execute(

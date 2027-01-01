@@ -1,34 +1,31 @@
 {
   "causality": "schedule_history records the first observed version of each scheduled event; use only versions first_seen_at <= decision time",
-  "current_events": 249,
-  "current_sha256": "2111c17033906956c2907b956c770e20af4bf0de2886fecbd2be2fde8bced9e3",
-  "generated_at": "2026-12-31T19:51:24.997288+00:00",
-  "high_impact_current": 109,
-  "history_sha256": "1e86294a1356224b48af92a7906fceefdefd5397d4f7be6686a5e53e213c1fa9",
-  "schedule_versions": 474,
+  "current_events": 205,
+  "current_sha256": "cb156a6f845d9228066ec282bf3bd5522950d06f2d93d306cc08464f0f714c00",
+  "generated_at": "2027-01-01T06:56:09.150112+00:00",
+  "high_impact_current": 94,
+  "history_sha256": "5b63fb6d1f1c986a275d0b08a210a26f442542467b24a05893250981821406b2",
+  "schedule_versions": 530,
   "schema": "icarus.economic_events/1",
   "sources": {
     "BEA": {
-      "rows": 67,
+      "rows": 47,
       "status": "ok"
     },
     "BLS": {
-      "error": "live BLS transports unavailable: ICS FeedError: HTTP 403 for https://www.bls.gov/schedule/news_release/bls.ics; HTML FeedError: HTTP 403 for https://www.bls.gov/schedule/2026/",
-      "rows": 25,
-      "snapshot_as_of": "2026-10-06",
-      "source_url": "https://www.bls.gov/schedule/2026/",
-      "status": "degraded",
-      "transport": "official_snapshot"
+      "error": "FeedError: BLS ICS failed (FeedError: HTTP 403 for https://www.bls.gov/schedule/news_release/bls.ics); BLS HTML failed (FeedError: HTTP 403 for https://www.bls.gov/schedule/2027/); no official snapshot exists for this year",
+      "rows": 0,
+      "status": "error"
     },
     "CENSUS": {
       "rows": 149,
       "status": "ok"
     },
     "FOMC": {
-      "rows": 8,
+      "rows": 9,
       "status": "ok"
     }
   },
-  "time_known_current": 241,
-  "upcoming_rows": 71
+  "time_known_current": 196,
+  "upcoming_rows": 66
 }

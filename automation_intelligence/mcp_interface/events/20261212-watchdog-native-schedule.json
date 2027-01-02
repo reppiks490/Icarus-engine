@@ -1,0 +1,30 @@
+{
+  "schema_version": "icarus-mcp-event-v1",
+  "event_id": "20261212-watchdog-native-schedule",
+  "at_utc": "2026-12-12T20:50:00Z",
+  "category": "REPAIR",
+  "status": "REVIEW",
+  "severity": "MEDIUM",
+  "summary": "Assign the existing watchdog slots to independent half-day pairs and verify complete, non-overlapping coverage. Native delivery still requires successful GitHub schedule events.",
+  "surface": ["Restored-five durability watchdog", "Federation schedule delivery"],
+  "source": "OpenAI Codex",
+  "paths": [
+    ".github/workflows/restored-five-durability-watchdog.yml",
+    "tests_cl/test_watch_policy.py",
+    "automation_intelligence/mcp_interface/events/20261212-watchdog-native-schedule.json"
+  ],
+  "evidence": [
+    {
+      "baseline_query": "repos/reppiks490/Icarus-engine/actions/runs?event=schedule&branch=main&created=2026-11-28..2026-12-11&per_page=100",
+      "distinct_repository_schedule_runs": 589,
+      "watchdog_attempts": 62,
+      "watchdog_successes": 60,
+      "watchdog_cancellations": 2,
+      "scheduled_slots_per_utc_day": 288,
+      "required_successes_24h": 144,
+      "operational_max_gap_s": 1800,
+      "baseline_monitor_run": 49018977723
+    }
+  ],
+  "execution_authorized": false
+}

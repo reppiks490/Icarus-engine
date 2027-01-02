@@ -273,23 +273,40 @@ def fetch_receipt_history(repo_root: Path, lane_roots: list[str]) -> None:
         for name in ("finalization_state.json", "evidence_state.json")
     ]
     inspect = ("rev-list", "--objects", "--missing=print", "HEAD", "--", *paths)
-    missing = [line[1:] for line in git(repo_root, *inspect).splitlines() if line.startswith("?")]
-    if not missing:
-        return
-    subprocess.run(
-        [
-            "git", "-c", "protocol.version=2", "fetch", "--quiet", "--no-tags",
-            "--no-write-fetch-head", "--no-auto-maintenance", "--recurse-submodules=no",
-            "--filter=blob:none", "--stdin", "origin",
-        ],
-        cwd=repo_root,
-        input="\n".join(missing) + "\n",
-        text=True,
-        check=True,
-        timeout=120,
-        **background_kwargs(),
-    )
-    if any(line.startswith("?") for line in git(repo_root, *inspect).splitlines()):
+    def missing_objects() -> list[str]:
+        return sorted({line[1:] for line in git(repo_root, *inspect).splitlines()
+                       if line.startswith("?")})
+
+    missing = missing_objects()
+    # A promisor fetch can deliver some objects before failing (for example
+    # "bad revision" / "did not send all necessary objects"). Re-enumerate
+    # against the same HEAD, retry only unresolved objects, and never use an
+    # incomplete history to publish a recovery decision.
+    last_error = None
+    for attempt in range(3):
+        if not missing:
+            return
+        try:
+            subprocess.run(
+                [
+                    "git", "-c", "protocol.version=2", "fetch", "--quiet", "--no-tags",
+                    "--no-write-fetch-head", "--no-auto-maintenance", "--recurse-submodules=no",
+                    "--filter=blob:none", "--stdin", "origin",
+                ],
+                cwd=repo_root,
+                input="\n".join(missing) + "\n",
+                text=True,
+                check=True,
+                timeout=120,
+                **background_kwargs(),
+            )
+            last_error = None
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            last_error = exc
+        missing = missing_objects()
+    if missing:
+        if last_error is not None:
+            raise last_error
         raise RuntimeError("restored watchdog receipt history is incomplete")
 
 

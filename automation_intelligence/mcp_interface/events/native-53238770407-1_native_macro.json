@@ -1,0 +1,85 @@
+{
+  "at_utc": "2027-01-02T03:04:38.354905Z",
+  "category": "AUDIT",
+  "event_id": "native-53238770407-1-native-macro",
+  "evidence": [
+    {
+      "classification": "FACT",
+      "code_revision": "40172e9c9c499fc9a95534dbf0e43cb31f277e7d",
+      "evidence_sha256": "937717b7b8b95c8e82fe4baf479c54aa342eb55cfc636c10d86c8982c591b392",
+      "measurement": {
+        "gaps": [
+          "FED: release feed unavailable (HTTPError)",
+          "Release titles establish publication, not macro surprise or causal impact.",
+          "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+          "No consensus estimates acquired; economic surprise remains unknown."
+        ],
+        "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+        "releases": [
+          {
+            "published_epoch": 1798642924.0,
+            "retrieval_finished": 1798859078.115959,
+            "retrieval_started": 1798859077.8562965,
+            "source": "BLS",
+            "source_url": "https://www.bls.gov/bls/",
+            "title": "Major Economic Indicators Latest Numbers"
+          }
+        ],
+        "series": [
+          {
+            "change": -0.010000000000000675,
+            "date": "2026-12-30",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-29",
+            "series": "DGS10",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+            "value": 5.06
+          },
+          {
+            "change": -0.019999999999999574,
+            "date": "2026-12-30",
+            "freshness": "DAILY_OBSERVATION",
+            "prior_date": "2026-12-29",
+            "series": "DGS2",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+            "value": 4.83
+          },
+          {
+            "change": -0.3334000000000117,
+            "date": "2026-12-24",
+            "freshness": "STALE",
+            "prior_date": "2026-12-23",
+            "series": "DTWEXBGS",
+            "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+            "value": 125.3748
+          }
+        ],
+        "status": "VERIFIED",
+        "summary": "1 dated official release headlines; 3 daily macro series measured."
+      }
+    }
+  ],
+  "execution_authorized": false,
+  "interpretation_authority": "UNVERIFIED_MODEL_INFERENCE",
+  "oracle": {
+    "finding": "1 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "paths": [
+    "automation_intelligence/native_research_v1/cycles/native-53238770407-1/evidence.json",
+    "automation_intelligence/native_research_v1/cycles/native-53238770407-1/macro.json"
+  ],
+  "schema_version": "icarus-mcp-event-v1",
+  "severity": "MEDIUM",
+  "source": "MACRO_AUTOMATION",
+  "status": "VERIFIED",
+  "summary": "1 dated official release headlines; 3 daily macro series measured.",
+  "supermesh_x": {
+    "finding": "1 dated official release headlines; 3 daily macro series measured.",
+    "status": "VERIFIED"
+  },
+  "surface": [
+    "macro native research"
+  ],
+  "worker": "GITHUB_NATIVE_RESEARCH_V1"
+}

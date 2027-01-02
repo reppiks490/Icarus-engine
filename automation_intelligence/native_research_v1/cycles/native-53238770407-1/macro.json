@@ -1,0 +1,94 @@
+{
+  "automation_id": "github-native-research-v1",
+  "blockers": [
+    "FED: release feed unavailable (HTTPError)",
+    "Release titles establish publication, not macro surprise or causal impact.",
+    "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+    "No consensus estimates acquired; economic surprise remains unknown."
+  ],
+  "chatgpt_tokens_used": 0,
+  "code_revision": "40172e9c9c499fc9a95534dbf0e43cb31f277e7d",
+  "completed_at_utc": "2027-01-02T03:05:07.206394Z",
+  "event_paths": [
+    "automation_intelligence/mcp_interface/events/native-53238770407-1_native_macro.json"
+  ],
+  "evidence": [
+    "automation_intelligence/native_research_v1/cycles/native-53238770407-1/evidence.json"
+  ],
+  "execution_authorized": false,
+  "input_sha256": "937717b7b8b95c8e82fe4baf479c54aa342eb55cfc636c10d86c8982c591b392",
+  "lane": "macro",
+  "local_interpretation": {
+    "authority": "UNVERIFIED_MODEL_INFERENCE",
+    "model": "Qwen/Qwen3-1.7B-GGUF@90862c4:Q8_0",
+    "payload": {
+      "conflicts": [],
+      "data_gaps": [],
+      "execution_authorized": false,
+      "lane": "macro",
+      "net_new_delta": "LOCAL_NEXT_TEST_SELECTION",
+      "summary": "Does the next official release change the daily macro context?"
+    },
+    "response_id": "local-3dc1754c694e11cb5673d914",
+    "status": "GENERATED"
+  },
+  "measurements": {
+    "gaps": [
+      "FED: release feed unavailable (HTTPError)",
+      "Release titles establish publication, not macro surprise or causal impact.",
+      "DGS10/DGS2/DTWEXBGS are daily series; no synchronous intraday macro inference.",
+      "No consensus estimates acquired; economic surprise remains unknown."
+    ],
+    "limits": "Publication and daily change are facts; surprise, causality and intraday propagation remain unverified.",
+    "releases": [
+      {
+        "published_epoch": 1798642924.0,
+        "retrieval_finished": 1798859078.115959,
+        "retrieval_started": 1798859077.8562965,
+        "source": "BLS",
+        "source_url": "https://www.bls.gov/bls/",
+        "title": "Major Economic Indicators Latest Numbers"
+      }
+    ],
+    "series": [
+      {
+        "change": -0.010000000000000675,
+        "date": "2026-12-30",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-29",
+        "series": "DGS10",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "value": 5.06
+      },
+      {
+        "change": -0.019999999999999574,
+        "date": "2026-12-30",
+        "freshness": "DAILY_OBSERVATION",
+        "prior_date": "2026-12-29",
+        "series": "DGS2",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+        "value": 4.83
+      },
+      {
+        "change": -0.3334000000000117,
+        "date": "2026-12-24",
+        "freshness": "STALE",
+        "prior_date": "2026-12-23",
+        "series": "DTWEXBGS",
+        "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "value": 125.3748
+      }
+    ],
+    "status": "VERIFIED",
+    "summary": "1 dated official release headlines; 3 daily macro series measured."
+  },
+  "outcome": "MATERIAL_DELTA",
+  "paid_model_calls": 0,
+  "prior_receipt_path": "automation_intelligence/native_research_v1/cycles/native-53230234621-1/macro.json",
+  "run_id": "native-53238770407-1-macro",
+  "schema_version": "icarus-research-run-v1",
+  "started_at_utc": "2027-01-02T03:04:38.354905Z",
+  "substantive_work_performed": true,
+  "summary": "1 dated official release headlines; 3 daily macro series measured.",
+  "worker": "GITHUB_ACTIONS"
+}
